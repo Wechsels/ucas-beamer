@@ -2,7 +2,7 @@
 
 **一套为国科大学生准备的 LaTeX Beamer 模板。**
 
-很多国科同学在做课程汇报、组会和答辩时，要么从零调整 Beamer，要么套用通用模板，经常遇到学校标识不规范、中文字体不稳定、封面和目录风格不统一等问题。UCAS Beamer 的目标很简单：提供一个**开箱即用、中英文稳定、符合国科大视觉习惯**的 Beamer 模板，让大家把时间留在内容上，而不是排版上。
+很多国科大同学在做课程汇报、组会和答辩时，要么从零调整 Beamer，要么套用通用模板，经常遇到学校标识不规范、中文字体不稳定、封面和目录风格不统一等问题。UCAS Beamer 的目标很简单：提供一个**开箱即用、中英文稳定、符合国科大视觉习惯**的 Beamer 模板，让大家把时间留在内容上，而不是排版上。
 
 [English README](README_EN.md) · [完整 PDF 预览](assets/ucas-beamer-template.pdf) · [中文示例](pre-zh.tex)
 
@@ -10,7 +10,7 @@
 
 ### 默认手绘封面
 
-封面使用科学与艺术大楼手绘石墨素描，搭配官方横式院徽与校名。素描保留真实笔触、排线和明暗，不是简单的单色照片滤镜。
+封面使用科学与艺术大楼手绘素描，搭配官方横式院徽与校名。
 
 ![默认手绘封面](assets/ucas-beamer-template-preview.png)
 
@@ -177,7 +177,7 @@ assets/                 # PDF 和 README 预览图
 
 - 主题代码采用 [CC BY 4.0](LICENSE.md)。
 - 中国科学院大学院徽、校名和标准色归学校所有，使用时请遵守学校品牌规范。
-- 科学与艺术大楼原照片由用户提供；手绘素描和封面合成为模板配图，并非学校官方发布图。
+- 科学与艺术大楼原照片归学校所有，使用时请遵守学校品牌规范。
 - `sources/` 仅保留制作源素材，公开发布前请确认原照片和生成素材的使用权限。
 
 ## 参考
@@ -186,5 +186,3 @@ assets/                 # PDF 和 README 预览图
 
 - [SINTEF Presentation](https://www.overleaf.com/latex/templates/sintef-presentation/jhbhdffczpnx)
 - [College Beamer](https://github.com/liu-qilong/college-beamer)
-
-国科大院徽、横式校名和标准蓝来自用户提供的「中国科学院大学官方标识」素材。
