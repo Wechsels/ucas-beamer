@@ -67,7 +67,6 @@ See [pre-zh.tex](pre-zh.tex) for the complete Chinese example.
 - **Automatic navigation:** section overviews, subsection dividers, appendix and bibliography styles.
 - **Common layouts:** equations, three-line tables, figures, columns, code, color blocks, statement pages, Q&A and motto pages.
 - **Flexible options:** 16:9/4:3, page numbers, compact layout and three cover presets.
-- **Automated tests:** GitHub Actions covers Chinese, English and the main compilation paths.
 
 ## Quick start
 
@@ -161,7 +160,6 @@ src/UCAS/               # Required artwork: backgrounds, seal and complete horiz
 gallery/img.jpg         # Sample side image
 sources/                # Optional source photo and hand-drawn sketch
 tests/options.tex       # Smoke test for 4:3, page numbers and the minimal cover
-.github/workflows/      # Automated compilation tests
 assets/                 # PDF and README preview images
 ```
 
