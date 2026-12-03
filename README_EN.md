@@ -104,13 +104,13 @@ latexmk -norc -xelatex -outdir=build/options tests/options.tex
 | `\subsection{...}` | Numbered subsection divider |
 | `\titleimage{...}` / `\titleimage*{...}` | Side image / full-page background |
 | `\settitlewidth{0.6\paperwidth}` | Change title width on the cover |
-| `\divider[image][text colour]{left}{right}{title}` | Custom gradient divider |
+| `\divider[image][text color]{left}{right}{title}` | Custom gradient divider |
 | `\themecolor{white\|blue\|colorbg}` | Switch content-page palette |
 | `\centerstate{...}` | Centred statement |
 | `\QApage` | Q&A page |
 | `\setmotto{...}` + `\backmatter` | Motto closing page |
 | `\ucaslabel{...}`, `\ucascaption{...}` | Label and caption helpers |
-| `\hrefcol{url}{text}`, `\bhref{url}{text}` | Coloured links |
+| `\hrefcol{url}{text}`, `\bhref{url}{text}` | Colored links |
 
 ## Minimal example
 

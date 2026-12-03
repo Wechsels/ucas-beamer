@@ -121,7 +121,7 @@
   \begin{columns}
     \begin{column}{0.3\textwidth}
       \begin{block}{Standard Blocks}
-        These have a colour coordinated with the theme.
+        These have a color coordinated with the theme.
         {\footnotesize
         \begin{verbatim}
 \begin{block}{title}
@@ -131,9 +131,9 @@ content...
       \end{block}
     \end{column}
     \begin{column}{0.7\textwidth}
-      The standard template has blocks with four colours; these can be realised with the
-      \verb|colorblock| environment, which takes three arguments (first optional): font colour
-      (default \verb|ucasblue|), block colour and block title.
+      The standard template has blocks with four colors; these can be realised with the
+      \verb|colorblock| environment, which takes three arguments (first optional): font color
+      (default \verb|ucasblue|), block color and block title.
       \small
       {\footnotesize
       \begin{verbatim}
@@ -141,7 +141,7 @@ content...
 content...
 \end{colorblock}
       \end{verbatim}}
-      The ``official'' colours of colour blocks are:
+      The ``official'' colors of color blocks are:
       \testcolor{ucaslightrose},
       \testcolor{ucaslightgold},
       \testcolor{ucaslightgreen}, and
@@ -150,7 +150,7 @@ content...
   \end{columns}
 \end{frame}
 
-\begin{frame}{Colour blocks: standard colours}
+\begin{frame}{Color blocks: standard colors}
   \begin{columns}
     \begin{column}{0.22\textwidth}
       \begin{colorblock}[black]{ucaslightrose}{%
@@ -186,23 +186,23 @@ content...
   \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Using Colours}
+\begin{frame}[fragile]{Using Colors}
   \begin{itemize}[<alert@2>]
-    \item You can use colours with the
+    \item You can use colors with the
       \verb|\textcolor{<color name>}{text}| command
-    \item The colours are defined in \texttt{ucas.sty}:
+    \item The colors are defined in \texttt{ucas.sty}:
       \begin{itemize}
-        \item Primary colours: \testcolor{ucasblue} and its sidekick
+        \item Primary colors: \testcolor{ucasblue} and its sidekick
           \testcolor{ucasgrey}
         \item Greens: \testcolor{ucasgreen} and \testcolor{ucasmint}
-        \item Additional colours: \testcolor{ucasgold},
+        \item Additional colors: \testcolor{ucasgold},
           \testcolor{ucasrose}, \testcolor{ucasred},
           \testcolor{ucassky}
           \begin{itemize}
             \item Each also has a \verb|light| tint for blocks
           \end{itemize}
       \end{itemize}
-    \item Do \emph{not} abuse colours: \verb|\emph{}| is usually enough
+    \item Do \emph{not} abuse colors: \verb|\emph{}| is usually enough
     \item Use \verb|\alert{}| to bring the \alert<2->{focus} somewhere
     \item<2-| alert@2> If you highlight too much, you don't highlight at all!
   \end{itemize}
@@ -301,15 +301,15 @@ content...
   \begin{itemize}
     \item When splitting up a very long presentation
     \item You must specify a gradient, a title, and may add an image
-    \item The ``official'' colour pairs are:
+    \item The ``official'' color pairs are:
       \begin{itemize}
         \item \testcolor{ucasdeep} and \testcolor{ucaslight}
         \item \testcolor{ucasblue} and \testcolor{ucasmint}
         \item \testcolor{ucasgreen} and \testcolor{ucasgold}
         \item \testcolor{ucasmint} and \testcolor{ucaslightblue}
       \end{itemize}
-    \item Usage: \verb|\divider[image][text colour]{colour 1}{colour 2}{Title}|
-    \item If you have a particularly light colour (like the last pair above),
+    \item Usage: \verb|\divider[image][text color]{color 1}{color 2}{Title}|
+    \item If you have a particularly light color (like the last pair above),
       remember to use the \verb|white| theme
   \end{itemize}
 \end{frame}
@@ -323,7 +323,7 @@ content...
   \begin{itemize}
     \item Implemented as an environment; you can specify:
       \begin{itemize}
-        \item Colour gradients with \texttt{left} and \texttt{right}
+        \item Color gradients with \texttt{left} and \texttt{right}
         \item A background image with \texttt{image}; it will be centred unless
           you pass \texttt{fullscreen}
         \item The \emph{absolute} position of the title with \texttt{titlex}
@@ -353,18 +353,25 @@ content...
 
 \themecolor{white}
 \begin{statement}[left=ucaslightblue, right=ucasgrey]{Another example}
-  Default text positions, white theme, light colour gradient.
+  Default text positions, white theme, light color gradient.
 \end{statement}
 
 \section{Look}
 
 \begin{frame}[fragile]{Cover variants}
-  The next two pages use these commands before \verb|\maketitle|:
-  \begin{lstlisting}[language=TeX,numbers=none]
-\titleimage{gallery/img.jpg}            % right-hand image
-\titleimage*{src/UCAS/background.png}   % full-page image
-  \end{lstlisting}
-  Choose one, or omit both for the default UCAS cover.
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      The next two pages use these commands before \verb|\maketitle|:
+      \begin{lstlisting}[language=TeX,numbers=none,basicstyle=\ttfamily\tiny]
+\titleimage{gallery/img.jpg}
+\titleimage*{src/UCAS/background.png}
+      \end{lstlisting}
+      Choose one, or omit both for the default UCAS cover.
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \includegraphics[width=\columnwidth]{gallery/img.jpg}
+    \end{column}
+  \end{columns}
 \end{frame}
 {\title{Side image}\subtitle{}\titleimage{gallery/img.jpg}\maketitle}
 {\title{Full-page image}\subtitle{}\titleimage*{src/UCAS/background.png}\maketitle}
@@ -382,7 +389,7 @@ content...
 \begin{frame}[fragile]{Text helpers}
   \ucaslabel{EXAMPLE}
   \begin{tabular}{@{}lll@{}}
-    & Current link colour & Green accent \\ \midrule
+    & Current link color & Green accent \\ \midrule
     Bold & \ctextbf{ctextbf} & \btextbf{btextbf} \\
     Slanted & \ctextsl{ctextsl} & \btextsl{btextsl} \\
     Emphasis & \cemph{cemph} & \bemph{bemph} \\
@@ -460,7 +467,7 @@ content...
         \item If you \emph{really} know what you are doing, look for the
           \texttt{geometry} call in the theme
       \end{itemize}
-    \item Whitespace, block colours and spacing are controlled in
+    \item Whitespace, block colors and spacing are controlled in
       \texttt{ucas.sty}, not in this document
   \end{itemize}
 \end{frame}

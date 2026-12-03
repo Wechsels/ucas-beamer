@@ -123,7 +123,7 @@
 \colorlet{ucassky}{ucaslink}               % light blue accent
 \colorlet{maincolor}{ucasblue}
 
-% Tints used by colour blocks and statement pages.
+% Tints used by color blocks and statement pages.
 \colorlet{ucaslighterblue}{ucasblue!10!white}
 \colorlet{ucaslightblue}{ucasblue!22!white}
 \colorlet{ucaslightgreen}{ucasgreen!25!white}
@@ -236,7 +236,7 @@
         \vspace*{0.12cm}\hfill\pgfuseimage{colorlogosmall}\hspace*{0.023\textwidth}}%
     }%
   }%
-  \usebeamercolor[fg]{normal text}% Beamer quirk: refreshes the normal text colour
+  \usebeamercolor[fg]{normal text}% Beamer quirk: refreshes the normal text color
 }
 
 % --- fonts ---
@@ -294,7 +294,7 @@
 % No automatic section subtitles on content pages: SINTEF shows only the
 % frame title unless \framesubtitle is set explicitly.
 
-% --- blocks: SINTEF white-theme colours (title bar grey, body saturated) ---
+% --- blocks: SINTEF white-theme colors (title bar grey, body saturated) ---
 \setbeamercolor{block title alerted}{fg=ucasred,bg=ucasgrey}
 \setbeamercolor{block body alerted}{fg=white,bg=ucasred}
 \setbeamercolor{block title example}{fg=ucasgreen,bg=ucasgrey}
@@ -316,7 +316,7 @@
   \begingroup
   \setbeamertemplate{footline}{}%
   \themecolor{colorbg}%
-  \setbeamertemplate{headline}{}%
+  \setbeamertemplate{headline}{\vspace*{0.35cm}}%
   \begin{frame}{\tocStr}%
     \tableofcontents[currentsection]%
   \end{frame}%
@@ -452,7 +452,7 @@
   \endgroup
 }
 
-% --- colour blocks ---
+% --- color blocks ---
 \newenvironment{colorblock}[3][ucasblue]{%
   \begingroup
   \setbeamercolor{block title}{fg=#1,bg=#2}%
@@ -463,7 +463,7 @@
   \endgroup
 }
 
-% --- divider page: \divider[image][text colour]{left colour}{right colour}{title} ---
+% --- divider page: \divider[image][text color]{left color}{right color}{title} ---
 \NewDocumentCommand{\divider}{O{} O{white} m m m}{%
   \begingroup
   \setbeamertemplate{background canvas}{\CanvasShade{#3}{#4}}%
@@ -559,6 +559,7 @@
 \newcommand{\backmatter}{%
   \begingroup
   \themecolor{colorbg}%
+  \setbeamertemplate{headline}{}%
   \setbeamertemplate{footline}{%
     \begin{center}
       \scriptsize \scshape ucas.ac.cn
