@@ -1,0 +1,97 @@
+%! TeX program = xelatex
+% 从仓库根目录编译：latexmk -norc -xelatex -outdir=build/zh pre-zh.tex
+\documentclass{beamer}
+
+\usepackage[zh,compact,pagenumbers]{ucas}
+
+\title{中国科学院大学 Beamer 模板}
+\subtitle{中文示例：常用页面与主题命令}
+\author{测试用户}
+\institute{中国科学院大学}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{模板简介}
+
+\begin{frame}{欢迎使用 UCAS Beamer}
+  \begin{itemize}
+    \item 16:9 画布，支持中英文排版
+    \item 默认白底、国科大蓝标题、右上角院徽
+    \item 封面使用科学与艺术大楼手绘素描
+    \item 开启 \texttt{pagenumbers} 后显示页码
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{颜色与字体}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{官方蓝}
+        \textcolor{ucasblue}{博学笃志，格物致知}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{提示}
+        正式汇报建议控制每页信息量。
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{常用页面}
+\subsection{公式与表格}
+
+\begin{frame}{公式与三线表}
+  \begin{equation*}
+    E = mc^2
+  \end{equation*}
+  \vspace{0.5em}
+  \begin{tabular}{@{}lr@{}}
+    \toprule 方法 & 得分 \\ \midrule
+    基线 & 72 \\
+    改进 & 81 \\ \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}[fragile]{代码示例}
+  \begin{lstlisting}[language=TeX]
+\begin{frame}{A simple slide}
+  \begin{itemize}
+    \item First point
+    \item Second point
+  \end{itemize}
+\end {frame}
+  \end{lstlisting}
+\end{frame}
+
+\subsection{分栏与分隔页}
+
+\begin{frame}{分栏页面}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.55\textwidth}
+      \begin{block}{左侧内容}
+        左侧可以放置文字、公式或图片。
+      \end{block}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{exampleblock}{示例}
+        右侧可以放置示例或补充说明。
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\divider{ucasdeep}{ucaslight}{分隔页示例}
+
+\section{结束页}
+
+\begin{frame}{谢谢}
+  \centering
+  \Large 感谢聆听，欢迎批评指正
+\end{frame}
+
+\QApage
+\backmatter
+
+\end{document}

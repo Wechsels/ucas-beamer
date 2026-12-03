@@ -1,0 +1,625 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ucas}[2026/12/03 UCAS Beamer theme with a SINTEF-style layout]
+% Standalone theme. Load with en or zh; add compact for dense presentations.
+% Typography follows beamerthemesintef.sty; the cover, section overview and
+% Q&A pages use the official UCAS seal and wordmark artwork.
+
+\newif\ifucaszh
+\newif\ifucascompact
+\newif\ifucaspagenumbers
+\newcommand{\ucasaspectratio}{169}
+\newcommand{\ucascover}{sketch}
+\DeclareOption{en}{\ucaszhfalse}
+\DeclareOption{zh}{\ucaszhtrue}
+\DeclareOption{compact}{\ucascompacttrue}
+\DeclareOption{pagenumbers}{\ucaspagenumberstrue}
+\DeclareOption{43}{\renewcommand{\ucasaspectratio}{43}}
+\DeclareOption{169}{\renewcommand{\ucasaspectratio}{169}}
+\DeclareOption{cover=sketch}{\renewcommand{\ucascover}{sketch}}
+\DeclareOption{cover=minimal}{\renewcommand{\ucascover}{minimal}}
+\DeclareOption{cover=photo}{\renewcommand{\ucascover}{photo}}
+\DeclareOption{ucas}{} % accepted for compatibility with collegebeamer option lists
+\ProcessOptions\relax
+
+% If loaded after collegebeamer[zh], inherit its language choice.
+\makeatletter
+\@ifundefined{collegebeamer@zh}{}{%
+  \ifcollegebeamer@zh\ucaszhtrue\fi
+}
+\makeatother
+
+% --- package requirements ---
+\RequirePackage{etoolbox}
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+\RequirePackage{geometry}
+\RequirePackage{amsfonts}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{bm}
+\RequirePackage{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{booktabs}
+\RequirePackage{listings}
+\RequirePackage{environ}
+\RequirePackage{keyval}
+\RequirePackage{iftex}
+\RequirePackage{xparse}
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage{libertinus}
+\else
+  \RequirePackage{fontspec}
+  \setmainfont{LibertinusSerif-Regular.otf}[
+    BoldFont=LibertinusSerif-Bold.otf,
+    ItalicFont=LibertinusSerif-Italic.otf,
+    BoldItalicFont=LibertinusSerif-BoldItalic.otf]
+  \setsansfont{LibertinusSans-Regular.otf}[
+    BoldFont=LibertinusSans-Bold.otf,
+    ItalicFont=LibertinusSans-Italic.otf,
+    BoldItalicFont=LibertinusSans-Italic.otf]
+  \ifxetex
+    \setmonofont{LibertinusMono-Regular.otf}[AutoFakeBold=true,AutoFakeSlant=true]
+  \else
+    \setmonofont{LibertinusMono-Regular.otf}[BoldFont=*,ItalicFont=*]
+  \fi
+\fi
+\renewcommand{\familydefault}{\sfdefault}
+\usefonttheme[onlymath]{serif}
+\usefonttheme{default}
+
+% --- language strings and Chinese fonts ---
+\newcommand{\tocStr}{Table of Contents}
+\newcommand{\qaStr}{\textsl{Thank you for listening! \\ Your feedback will be highly appreciated!}}
+\newcommand{\ucasmotto}{Broad learning and steadfast purpose, investigating things to gain knowledge}
+
+\AtEndOfPackage{%
+  \ifucaszh
+    \ifxetex\else
+      \PackageError{ucas}{请使用 XeLaTeX 或 LuaLaTeX 编译中文模板！}{}%
+    \fi
+    \RequirePackage{xeCJK}%
+    \IfFontExistsTF{Songti SC}{%
+      \setCJKmainfont[BoldFont={Songti SC Bold}]{Songti SC}%
+      \setCJKsansfont[BoldFont={Songti SC Bold}]{Songti SC}%
+      \setCJKmonofont[BoldFont={Songti SC Bold}]{Songti SC}%
+    }{%
+      \IfFontExistsTF{SimSun}{%
+        \setCJKmainfont[AutoFakeBold=true]{SimSun}%
+        \setCJKsansfont[AutoFakeBold=true]{SimSun}%
+        \setCJKmonofont[AutoFakeBold=true]{SimSun}%
+      }{%
+        \IfFontExistsTF{Noto Serif CJK SC}{%
+          \setCJKmainfont[BoldFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}%
+          \setCJKsansfont[BoldFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}%
+          \setCJKmonofont[BoldFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}%
+        }{%
+          \PackageError{ucas}{未找到可用的中文字体，请安装 Songti SC、SimSun 或 Noto Serif CJK SC。}{}%
+        }%
+      }%
+    }%
+    \renewcommand{\tocStr}{目录}%
+    \renewcommand{\qaStr}{\textbf{感谢您的聆听和反馈}}%
+    \renewcommand{\ucasmotto}{博学笃志，格物致知}%
+  \fi
+  \ifucascompact
+    \ifucaszh\else
+      \renewcommand{\tocStr}{Outline}%
+    \fi
+  \fi
+}
+
+% --- palette ---
+\definecolor{ucasblue}{RGB}{23,73,148}     % UCAS primary blue
+\definecolor{ucasdeep}{RGB}{12,45,96}       % dark UCAS blue gradient start
+\definecolor{ucaslight}{RGB}{23,73,148}     % UCAS blue gradient end
+\definecolor{ucasgrey}{RGB}{235,235,230}   % warm grey panels
+\definecolor{ucaslink}{RGB}{153,213,255}   % links on dark pages
+\definecolor{ucasmint}{RGB}{90,237,179}    % SINTEF-style green accent
+\definecolor{ucasgold}{RGB}{244,221,150}   % warm highlight
+\definecolor{ucasrose}{RGB}{235,160,155}   % alerted text on dark pages
+\definecolor{ucasred}{RGB}{190,60,55}      % alerts and alert blocks
+\definecolor{ucasgreen}{RGB}{11,122,85}     % accessible green for text and blocks
+\colorlet{ucassky}{ucaslink}               % light blue accent
+\colorlet{maincolor}{ucasblue}
+
+% Tints used by colour blocks and statement pages.
+\colorlet{ucaslighterblue}{ucasblue!10!white}
+\colorlet{ucaslightblue}{ucasblue!22!white}
+\colorlet{ucaslightgreen}{ucasgreen!25!white}
+\colorlet{ucaslightgold}{ucasgold!45!white}
+\colorlet{ucaslightrose}{ucasrose!45!white}
+
+% Text used inside white content frames (default).
+\colorlet{ucasink}{ucasblue}
+\colorlet{ucasmuted}{ucasblue!60}
+\definecolor{ucasrule}{RGB}{216,214,208}
+\colorlet{ucaslinkcurrent}{ucasblue}
+
+% --- canvas ---
+\ifnum\ucasaspectratio=43\relax
+  \geometry{paperwidth=12.8cm,paperheight=9.6cm}%
+\else
+  \geometry{paperwidth=16cm,paperheight=9cm}%
+\fi
+
+% --- artwork ---
+\newcommand{\ucasbackgroundPath}{src/UCAS/background.png}
+\newcommand{\ucasphotobackgroundPath}{src/UCAS/photo-background.png}
+\newcommand{\ucascolorlogoPath}{src/UCAS/color-logo.png}
+\newcommand{\ucastranslogoPath}{src/UCAS/trans-logo.png}
+\newcommand{\ucaslogoblue}{src/UCAS/ucas-logo-blue.png}
+\newcommand{\ucaslogowhite}{src/UCAS/ucas-logo-white.png}
+
+\pgfdeclareimage[width=0.07\paperwidth]{colorlogo}{\ucascolorlogoPath}
+\pgfdeclareimage[width=0.07\paperwidth]{translogo}{\ucastranslogoPath}
+\pgfdeclareimage[width=0.061\paperwidth]{colorlogosmall}{\ucascolorlogoPath}
+\pgfdeclareimage[width=0.061\paperwidth]{translogosmall}{\ucastranslogoPath}
+
+% Official horizontal lockup, used on the cover and the Q&A page.
+\newcommand{\ucasbrandheadline}[1]{%
+  \vspace*{0.22cm}%
+  \hspace{0.06\textwidth}%
+  \includegraphics[width=5.0cm]{#1}%
+}
+
+% --- background canvas ---
+\newcommand{\CanvasShade}[2]{%
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+    \shade[left color=#1, right color=#2, shading angle=45]
+      (0,0) rectangle (\paperwidth,\paperheight);
+  \end{tikzpicture}%
+}
+
+% --- theme switching ---
+% white  : light content pages (default, SINTEF white theme)
+% blue   : gradient content pages (SINTEF blue theme)
+% colorbg: solid UCAS blue pages for the overview and Q&A artwork
+\newcommand{\themecolor}[1]{%
+  \ifstrequal{#1}{colorbg}{%
+    \setbeamertemplate{background canvas}{%
+      \begin{tikzpicture}
+        \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+        \fill[ucasblue] (0,0) rectangle (\paperwidth,\paperheight);
+      \end{tikzpicture}}%
+    \setbeamercolor{normal text}{fg=white,bg=ucasblue}%
+    \setbeamercolor{structure}{fg=white}%
+    \setbeamercolor{frametitle}{fg=white}%
+    \setbeamercolor{framesubtitle}{fg=white!75}%
+    \setbeamercolor{itemize item}{fg=white}%
+    \setbeamercolor{itemize subitem}{fg=white}%
+    \setbeamercolor{itemize subsubitem}{fg=white}%
+    \setbeamercolor{alerted text}{fg=ucasgold}%
+    \setbeamercolor{block title}{fg=white,bg=ucasblue}%
+    \setbeamercolor{block body}{fg=ucasblue,bg=ucasgrey}%
+    \setbeamercolor{statement title}{fg=white,bg=ucasblue}%
+    \setbeamercolor{statement body}{fg=white,bg=ucasblue}%
+    \colorlet{ucaslinkcurrent}{ucaslink}%
+    \setbeamertemplate{headline}{%
+      \vspace*{0.12cm}\hfill\pgfuseimage{translogosmall}\hspace*{0.023\textwidth}}%
+  }{%
+    \ifstrequal{#1}{blue}{%
+      \setbeamertemplate{background canvas}{%
+        \CanvasShade{ucasdeep}{ucaslight}}%
+      \setbeamercolor{normal text}{fg=white,bg=ucasblue}%
+      \setbeamercolor{structure}{fg=white}%
+      \setbeamercolor{frametitle}{fg=white}%
+      \setbeamercolor{framesubtitle}{fg=white!75}%
+      \setbeamercolor{itemize item}{fg=ucasmint}%
+      \setbeamercolor{itemize subitem}{fg=ucasmint}%
+      \setbeamercolor{itemize subsubitem}{fg=ucasmint}%
+      \setbeamercolor{alerted text}{fg=ucasrose}%
+      \setbeamercolor{block title}{fg=white,bg=ucasblue}%
+      \setbeamercolor{block body}{fg=ucasblue,bg=ucasgrey}%
+      \setbeamercolor{statement title}{fg=white,bg=ucasblue}%
+      \setbeamercolor{statement body}{fg=white,bg=ucasblue}%
+      \colorlet{ucaslinkcurrent}{ucaslink}%
+      \setbeamertemplate{headline}{%
+        \vspace*{0.12cm}\hfill\pgfuseimage{translogosmall}\hspace*{0.023\textwidth}}%
+    }{%
+      \setbeamertemplate{background canvas}{}%
+      \setbeamercolor{normal text}{fg=ucasblue,bg=white}%
+      \setbeamercolor{structure}{fg=ucasblue}%
+      \setbeamercolor{frametitle}{fg=ucasblue}%
+      \setbeamercolor{framesubtitle}{fg=ucasmuted}%
+      \setbeamercolor{itemize item}{fg=ucasgreen}%
+      \setbeamercolor{itemize subitem}{fg=ucasgreen}%
+      \setbeamercolor{itemize subsubitem}{fg=ucasgreen}%
+      \setbeamercolor{alerted text}{fg=ucasred}%
+      \setbeamercolor{block title}{fg=ucasblue,bg=ucasgrey}%
+      \setbeamercolor{block body}{fg=white,bg=ucasblue}%
+      \setbeamercolor{statement title}{fg=white,bg=ucasblue}%
+      \setbeamercolor{statement body}{fg=ucasblue,bg=ucaslightblue}%
+      \colorlet{ucaslinkcurrent}{ucasgreen!55!black}%
+      \setbeamertemplate{headline}{%
+        \vspace*{0.12cm}\hfill\pgfuseimage{colorlogosmall}\hspace*{0.023\textwidth}}%
+    }%
+  }%
+  \usebeamercolor[fg]{normal text}% Beamer quirk: refreshes the normal text colour
+}
+
+% --- fonts ---
+\setbeamerfont{title}{series=\bfseries}
+\setbeamerfont{subtitle}{series=\mdseries,size=\footnotesize}
+\setbeamerfont{author}{size=\scriptsize}
+\setbeamerfont{institute}{size=\tiny}
+\setbeamerfont{date}{size=\tiny}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamerfont{framesubtitle}{series=\mdseries,size=\small}
+\setbeamerfont{block title}{series=\centering\bfseries}
+
+% RL project typography: keep headings unchanged and shrink body/list text.
+\ifucascompact
+  \setbeamerfont{normal text}{size=\small}
+  \setbeamerfont{itemize/enumerate body}{size=\small}
+  \setbeamerfont{itemize/enumerate subbody}{size=\footnotesize}
+  % Beamer does not apply the normal-text size to frame bodies by default.
+  \AtBeginEnvironment{beamer@framepauses}{\usebeamerfont{normal text}}
+\fi
+
+% --- frame elements ---
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded]
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{\textemdash}
+\setbeamertemplate{itemize subsubitem}{\ensuremath{\circ}}
+\setbeamertemplate{theorems}[numbered]
+\setbeamertemplate{frametitle continuation}{}
+
+% Optional page numbers; section, cover and closing pages keep a clean footline.
+\setbeamerfont{footline}{size=\scriptsize}
+\ifucaspagenumbers
+  \setbeamertemplate{footline}{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1.2ex,leftskip=.3cm,rightskip=.3cm]{normal text}%
+      \usebeamerfont{footline}\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace*{0.3cm}%
+    \end{beamercolorbox}}%
+\else
+  \setbeamertemplate{footline}{}
+\fi
+
+% SINTEF-style frame title: bold title and an optional subtitle.
+%% Plain frames add their own top margin; regular frames sit under the headline.
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \ifbeamer@plainframe\vspace*{0.4cm}\else\vspace*{-2ex}\fi
+  \begin{beamercolorbox}{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle%
+    \ifx\insertframesubtitle\@empty\else
+      \\\usebeamerfont{framesubtitle}\insertframesubtitle
+    \fi
+  \end{beamercolorbox}%
+}
+
+% No automatic section subtitles on content pages: SINTEF shows only the
+% frame title unless \framesubtitle is set explicitly.
+
+% --- blocks: SINTEF white-theme colours (title bar grey, body saturated) ---
+\setbeamercolor{block title alerted}{fg=ucasred,bg=ucasgrey}
+\setbeamercolor{block body alerted}{fg=white,bg=ucasred}
+\setbeamercolor{block title example}{fg=ucasgreen,bg=ucasgrey}
+\setbeamercolor{block body example}{fg=white,bg=ucasgreen}
+
+% --- section overview ---
+\setbeamertemplate{section in toc}{$\blacktriangleright$~\inserttocsection}
+\setbeamertemplate{subsection in toc}{}
+\setbeamerfont{section in toc}{size=\large}
+
+% --- bibliography ---
+\setbeamertemplate{bibliography item}[text]
+\setbeamercolor{bibliography entry author}{fg=ucasmuted}
+\setbeamercolor{bibliography entry title}{fg=ucasblue}
+\setbeamercolor{bibliography entry location}{fg=ucasmuted}
+\setbeamercolor{bibliography entry note}{fg=ucasmuted}
+
+\AtBeginSection[]{%
+  \begingroup
+  \setbeamertemplate{footline}{}%
+  \themecolor{colorbg}%
+  \setbeamertemplate{headline}{}%
+  \begin{frame}{\tocStr}%
+    \tableofcontents[currentsection]%
+  \end{frame}%
+  \endgroup
+}
+
+% Subsection intros become SINTEF-style divider pages.
+\AtBeginSubsection[]{%
+  \begingroup
+  \setbeamertemplate{footline}{}%
+  \themecolor{blue}%
+  \begin{frame}{}%
+    \vspace*{0.8cm}%
+    \begin{minipage}{0.8\textwidth}
+      {\huge\bfseries\thesection.\thesubsection\quad\subsecname\par}
+    \end{minipage}%
+  \end{frame}%
+  \endgroup
+}
+
+% --- title page ---
+% Optional \titleimage (right half) or \titleimage* (full background).
+\newif\ifucasbgtitle
+\newcommand{\ucastitleimagepath}{}
+\newcommand{\ucastitlewidth}{0.58\paperwidth}
+\newcommand{\settitlewidth}[1]{\renewcommand{\ucastitlewidth}{#1}}
+\makeatletter
+\newcommand{\titleimage}{\@ifstar{\ucas@BackgroundTitleImage}{\ucas@SideTitleImage}}
+\newcommand{\ucas@SideTitleImage}[1]{%
+  \ucasbgtitlefalse
+  \renewcommand{\ucastitleimagepath}{#1}}
+\newcommand{\ucas@BackgroundTitleImage}[1]{%
+  \ucasbgtitletrue
+  \renewcommand{\ucastitleimagepath}{#1}}
+
+\setbeamertemplate{title page}{%
+  \normalsize
+  \vskip0pt plus 1filll
+  % The artwork occupies the right side; keep text in the clear left area.
+  \begin{minipage}{\ucastitlewidth}%
+    \raggedright
+    {\usebeamerfont{title}\inserttitle\par}
+    \vskip0.4em
+    \ifx\insertsubtitle\@empty\else
+      {\usebeamerfont{subtitle}\insertsubtitle\par}
+      \vskip0.4em
+    \fi
+    {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
+    \vskip0.2em
+    {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}
+    \vskip0.2em
+    {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
+    % Keep the title at the same height when the optional subtitle is absent.
+    \ifx\insertsubtitle\@empty
+      {\usebeamerfont{subtitle}\vspace*{\baselineskip}}%
+      \vspace*{0.4em}%
+    \fi
+  \end{minipage}%
+  \vskip2.1cm
+}
+
+\renewcommand{\maketitle}{%
+  \begingroup
+    \setbeamercolor{normal text}{fg=ucasblue,bg=white}%
+    \setbeamercolor{structure}{fg=ucasblue}%
+    \setbeamercolor{title}{fg=ucasblue}%
+    \setbeamercolor{subtitle}{fg=ucasblue}%
+    \setbeamercolor{author}{fg=ucasblue}%
+    \setbeamercolor{institute}{fg=ucasblue}%
+    \setbeamercolor{date}{fg=ucasblue}%
+    \usebeamercolor[fg]{normal text}%
+    \setbeamertemplate{footline}{}%
+    \setbeamertemplate{background canvas}{}%
+    \ifdefempty{\ucastitleimagepath}{%
+      \ifdefstring{\ucascover}{minimal}{%
+        \setbeamertemplate{background}{}%
+      }{%
+        \ifdefstring{\ucascover}{photo}{%
+          \setbeamertemplate{background}{%
+            \includegraphics[width=\paperwidth,height=\paperheight,
+              keepaspectratio=true]{\ucasphotobackgroundPath}}%
+        }{%
+          \setbeamertemplate{background}{%
+            \includegraphics[width=\paperwidth,height=\paperheight,
+              keepaspectratio=true]{\ucasbackgroundPath}}%
+        }%
+      }%
+    }{%
+      \ifucasbgtitle
+        \setbeamertemplate{background}{%
+          \begin{tikzpicture}
+            \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+            \node[anchor=center] at (0.5\paperwidth,0.5\paperheight) {%
+              \includegraphics[width=\paperwidth,height=\paperheight,
+                keepaspectratio=true]{\ucastitleimagepath}};
+          \end{tikzpicture}}%
+      \else
+        \setbeamertemplate{background}{%
+          \vbox to \paperheight{%
+            \vfill
+            \hspace*{0.5\paperwidth}%
+            \includegraphics[width=0.375\paperwidth,height=0.75\paperheight,
+              keepaspectratio=true]{\ucastitleimagepath}%
+            \vfill}}%
+      \fi
+    }%
+    \setbeamertemplate{headline}{%
+      \ucasbrandheadline{\ucaslogoblue}}%
+    \begin{frame}%
+      \titlepage%
+    \end{frame}%
+  \endgroup
+  \renewcommand{\ucastitleimagepath}{}%
+  \ucasbgtitlefalse
+}
+
+% --- Q&A page ---
+\newcommand{\QApage}{%
+  \begingroup
+  \setbeamertemplate{footline}{}%
+  \themecolor{colorbg}%
+  \setbeamertemplate{headline}{%
+    \ucasbrandheadline{\ucaslogowhite}}%
+  \begin{frame}{}%
+    \centering
+    \begin{minipage}{\textwidth}%
+      \usebeamercolor[fg]{normal text}%
+      \centering
+      \Huge \textbf{Q\&A}\\[0.8em]
+      \Large \qaStr
+    \end{minipage}%
+  \end{frame}%
+  \endgroup
+}
+
+% --- colour blocks ---
+\newenvironment{colorblock}[3][ucasblue]{%
+  \begingroup
+  \setbeamercolor{block title}{fg=#1,bg=#2}%
+  \setbeamercolor{block body}{fg=#1,bg=#2}%
+  \begin{block}{#3}%
+  }{%
+  \end{block}%
+  \endgroup
+}
+
+% --- divider page: \divider[image][text colour]{left colour}{right colour}{title} ---
+\NewDocumentCommand{\divider}{O{} O{white} m m m}{%
+  \begingroup
+  \setbeamertemplate{background canvas}{\CanvasShade{#3}{#4}}%
+  \ifstrempty{#1}{}{%
+    \setbeamertemplate{background}{%
+      \vbox to \paperheight{%
+        \vfill
+        \hspace*{0.52\paperwidth}%
+        \includegraphics[width=0.33\paperwidth,height=0.7\paperheight,
+          keepaspectratio=true]{#1}%
+        \vfill}}}%
+  \setbeamercolor{normal text}{fg=#2}%
+  \usebeamercolor[fg]{normal text}%
+  \begin{frame}{}%
+    \vspace*{0.8cm}%
+    \begin{minipage}{0.44\paperwidth}
+      \huge\bfseries\raggedright
+      \hyphenpenalty=10000\exhyphenpenalty=10000
+      #5\par
+    \end{minipage}%
+  \end{frame}%
+  \endgroup
+}
+
+% --- statement page ---
+\define@key{statement}{left}{\def\statement@gradleft{#1}}
+\define@key{statement}{right}{\def\statement@gradright{#1}}
+\define@key{statement}{image}{\def\statement@image{#1}}
+\define@key{statement}{fullscreen}[true]{\def\statement@fullscreen{#1}}
+\define@key{statement}{titlex}{\def\statement@titlex{#1}}
+\define@key{statement}{titley}{\def\statement@titley{-#1}}
+\define@key{statement}{bodyx}{\def\statement@bodyx{#1}}
+\define@key{statement}{bodyy}{\def\statement@bodyy{#1}}
+\define@key{statement}{bodyw}{\def\statement@bodyw{#1}}
+
+\NewEnviron{statement}[2][]{%
+  \def\statement@image{}%
+  \def\statement@fullscreen{false}%
+  \def\statement@gradleft{ucasdeep}%
+  \def\statement@gradright{ucaslight}%
+  \def\statement@titlex{0.05\paperwidth}%
+  \def\statement@titley{-0.25\paperheight}%
+  \def\statement@bodyx{0.05\paperwidth}%
+  \def\statement@bodyy{0pt}%
+  \def\statement@bodyw{0.4\paperwidth}%
+  \setkeys{statement}{#1}%
+  \begingroup
+  \setbeamertemplate{background canvas}{%
+    \CanvasShade{\statement@gradleft}{\statement@gradright}}%
+  \ifdefempty{\statement@image}{}{%
+    \edef\statement@fullscreen@x{\statement@fullscreen}%
+    \def\@val@fullscreen{true}%
+    \setbeamertemplate{background}{%
+      \ifx\statement@fullscreen@x\@val@fullscreen
+        \begin{tikzpicture}
+          \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+          \node[anchor=center] at (0.5\paperwidth,0.5\paperheight) {%
+            \includegraphics[width=\paperwidth,height=\paperheight,
+              keepaspectratio=true]{\statement@image}};
+        \end{tikzpicture}%
+      \else
+        \begin{tikzpicture}
+          \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+          \node[anchor=center] at (0.5\paperwidth,0.5\paperheight) {%
+            \includegraphics[width=0.6\paperwidth,height=0.6\paperheight,
+              keepaspectratio]{\statement@image}};
+        \end{tikzpicture}%
+      \fi}%
+  }%
+  \begin{frame}%
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[anchor=north west, inner sep=0pt] (statementtitle)
+      at ([xshift=\statement@titlex, yshift=\statement@titley]
+      current page.north west){%
+        \usebeamercolor{statement title}%
+        \setlength{\fboxsep}{0.5em}%
+        \colorbox{bg}{\color{fg}\usebeamerfont{title}#2}%
+      };
+      \node[anchor=north west, inner sep=0pt]
+      at ([xshift=\statement@bodyx, yshift=\statement@bodyy]
+      statementtitle.south west){%
+        \begin{beamercolorbox}[wd=\statement@bodyw, sep=0.5em]{statement body}%
+          \BODY
+        \end{beamercolorbox}%
+      };
+    \end{tikzpicture}%
+  \end{frame}%
+  \endgroup
+}
+
+% --- closing page with the university motto ---
+\newcommand{\setmotto}{\renewcommand{\ucasmotto}}
+\newcommand{\backmatter}{%
+  \begingroup
+  \themecolor{colorbg}%
+  \setbeamertemplate{footline}{%
+    \begin{center}
+      \scriptsize \scshape ucas.ac.cn
+    \end{center}
+    \vspace*{1em}}%
+  \begin{frame}[c]%
+    \centering
+    \includegraphics[width=0.1\paperwidth]{\ucastranslogoPath}\\
+    \vspace{1em}
+    \LARGE \ucasmotto
+  \end{frame}%
+  \endgroup
+}
+
+% --- code listings: monochrome so they stay readable on white and blue ---
+\lstdefinestyle{ucasstyle}{
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape,
+  stringstyle=,
+  numberstyle=\tiny,
+  breakatwhitespace=false,  breaklines=true,
+  captionpos=b,
+  keepspaces=true,
+  numbers=left,
+  numbersep=5pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=4,
+  xleftmargin=10pt,
+  xrightmargin=10pt,
+}
+\lstset{style=ucasstyle}
+
+% --- text helpers ---
+\newcommand{\hrefcol}[2]{\textcolor{ucaslinkcurrent}{\href{#1}{#2}}}
+\newcommand{\bhref}[2]{\textcolor{ucaslinkcurrent}{\href{#1}{#2}}}
+\newcommand{\tbf}[1]{\texttt{\textcolor{ucaslinkcurrent}{[#1]}}}
+\newcommand{\centerstate}[1]{%
+  \centering
+  \begin{columns}
+    \begin{column}{0.8\textwidth}
+      #1
+    \end{column}
+  \end{columns}
+}
+\newcommand{\ctextbf}[1]{\textbf{\textcolor{ucaslinkcurrent}{#1}}}
+\newcommand{\btextbf}[1]{\textbf{\textcolor{ucasgreen}{#1}}}
+\newcommand{\ctextsl}[1]{\textsl{\textcolor{ucaslinkcurrent}{#1}}}
+\newcommand{\btextsl}[1]{\textsl{\textcolor{ucasgreen}{#1}}}
+\newcommand{\cemph}[1]{\emph{\textcolor{ucaslinkcurrent}{#1}}}
+\newcommand{\bemph}[1]{\emph{\textcolor{ucasgreen}{#1}}}
+\newcommand{\ctexttt}[1]{\texttt{\textcolor{ucaslinkcurrent}{#1}}}
+\newcommand{\btexttt}[1]{\texttt{\textcolor{ucasgreen}{#1}}}
+\newcommand{\ucaslabel}[1]{{\ttfamily\scriptsize\color{ucaslinkcurrent}#1\par}}
+\newcommand{\ucascaption}[1]{\par\smallskip{\scriptsize\color{ucasmuted}#1\par}}
+
+% Default theme: SINTEF-style white content pages.
+\themecolor{white}
+
+\makeatother
+
+\endinput

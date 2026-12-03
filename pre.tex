@@ -1,0 +1,501 @@
+%! TeX program = xelatex
+% 从仓库根目录编译：latexmk -norc -xelatex -outdir=build pre.tex
+% 在 PDF 中选一页，再按页标题搜索本文，复制对应的 frame 或页面命令。
+\documentclass{beamer}
+
+\usepackage[en,compact]{ucas}
+\pdfstringdefDisableCommands{\def\translate#1{#1}}
+
+\newcommand{\testcolor}[1]{\colorbox{#1}{\textcolor{#1}{test}}~\texttt{#1}}
+
+\title{UCAS Beamer}
+\subtitle{A guide to slides, layouts and theme commands}
+\author{\href{mailto:your.name@ucas.ac.cn}{Your Name}}
+\institute{University of Chinese Academy of Sciences}
+\date{Written on \today}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+\begin{frame}{Beamer for UCAS slides}
+  \begin{itemize}
+    \item We assume you can use \LaTeX; if you cannot,
+      \hrefcol{http://en.wikibooks.org/wiki/LaTeX/}{you can learn it here}
+    \item Beamer is one of the most popular and powerful document classes for
+      presentations in \LaTeX
+    \item Beamer has also a detailed
+      \hrefcol{http://www.ctan.org/tex-archive/macros/latex/contrib/beamer/doc/beameruserguide.pdf}{user manual}
+    \item Here we will present only the most basic features to get you up to speed
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Beamer vs. PowerPoint}
+  Compared to PowerPoint, using \LaTeX\ is better because:
+  \begin{itemize}
+    \item It is not What-You-See-Is-What-You-Get, but
+      What-You-\emph{Mean}-Is-What-You-Get:\\
+      you write the content, the computer does the typesetting
+    \item Produces a \texttt{pdf}: no problems with fonts, formulas, program versions
+    \item Easier to keep consistent style, fonts, highlighting, etc.
+    \item Math typesetting in \TeX\ is the best:
+      \begin{equation*}
+        \mathrm{i}\,\hslash\frac{\partial}{\partial t} \Psi(\mathbf{r},t) =
+        -\frac{\hslash^2}{2\,m}\nabla^2\Psi(\mathbf{r},t)
+        + V(\mathbf{r})\Psi(\mathbf{r},t)
+      \end{equation*}
+  \end{itemize}
+\end{frame}
+
+\section{Editing}
+
+\begin{frame}[fragile]{Getting Started}
+  \framesubtitle{Selecting the UCAS Theme}
+  To start working with \texttt{ucas.sty}, start a \LaTeX\ document with the
+  preamble:
+  \begin{block}{Minimum UCAS Beamer Document}
+    \verb|\documentclass{beamer}|\\
+    \verb|\usepackage[en]{ucas}|\\
+    \verb|\begin{document}|\\
+    \verb|\begin{frame}{Hello, world!}|\\
+    \verb|\end{frame}|\\
+    \verb|\end{document}|\\
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Title page}
+  To set a typical title page, you call some commands in the preamble:
+  \begin{block}{The Commands for the Title Page}
+    \begin{verbatim}
+\title{Sample Title}
+\subtitle{Sample subtitle}
+\author{First Author, Second Author}
+\date{\today} % Also conference name &c.
+    \end{verbatim}
+  \end{block}
+  You can then write out the title page with \verb|\maketitle|.
+
+  To set a title image in the right half of the title page, use the
+  \verb|\titleimage| command before \verb|\maketitle|; its only argument is
+  the name (or path) of a graphic file.
+
+  If you use the \textbf{starred version} \verb|\titleimage*|, the image
+  will be set as background.
+
+  Without \verb|\titleimage|, the cover uses the default UCAS background.
+\end{frame}
+
+\begin{frame}[fragile]{Writing a Simple Slide}
+  \framesubtitle{It's really easy!}
+  \begin{itemize}[<+->]
+    \item A typical slide has bulleted lists
+    \item These can be uncovered in sequence
+  \end{itemize}
+  \begin{block}{Code for a Page with an Itemised List}<+->
+    \begin{lstlisting}[language=TeX]
+\begin{frame}[fragile]{Writing a Simple Slide}
+  \framesubtitle{It's really easy!}
+  \begin{itemize}[<+->]
+    \item A typical slide has bulleted lists
+    \item These can be uncovered in sequence
+  \end{itemize}
+\end {frame}
+    \end{lstlisting}
+  \end{block}
+\end{frame}
+
+\themecolor{blue}
+\begin{frame}[fragile]{Changing Slide Style}
+  \begin{itemize}
+    \item You can select the white or blue \textbf{slide style} at any point in the
+      presentation with \verb|\themecolor{blue}| or \verb|\themecolor{white}|
+    \item Just because you can, does not mean that you \emph{should}
+    \item Set one in the preamble, and stick with it
+    \item \ldots\ unless you know what you are doing
+  \end{itemize}
+\end{frame}
+\themecolor{white}
+
+\begin{frame}[fragile]{Blocks}
+  \begin{columns}
+    \begin{column}{0.3\textwidth}
+      \begin{block}{Standard Blocks}
+        These have a colour coordinated with the theme.
+        {\footnotesize
+        \begin{verbatim}
+\begin{block}{title}
+content...
+\end{block}
+        \end{verbatim}}
+      \end{block}
+    \end{column}
+    \begin{column}{0.7\textwidth}
+      The standard template has blocks with four colours; these can be realised with the
+      \verb|colorblock| environment, which takes three arguments (first optional): font colour
+      (default \verb|ucasblue|), block colour and block title.
+      \small
+      {\footnotesize
+      \begin{verbatim}
+\begin{colorblock}[black]{ucaslightgreen}{title}
+content...
+\end{colorblock}
+      \end{verbatim}}
+      The ``official'' colours of colour blocks are:
+      \testcolor{ucaslightrose},
+      \testcolor{ucaslightgold},
+      \testcolor{ucaslightgreen}, and
+      \testcolor{ucaslightblue}.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Colour blocks: standard colours}
+  \begin{columns}
+    \begin{column}{0.22\textwidth}
+      \begin{colorblock}[black]{ucaslightrose}{%
+        \includegraphics[width=\columnwidth]{\ucascolorlogoPath} Heading}
+        \scriptsize Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      \end{colorblock}
+    \end{column}
+    \hfill
+    \begin{column}{0.22\textwidth}
+      \begin{colorblock}[black]{ucaslightgold}{%
+        \includegraphics[width=\columnwidth]{\ucascolorlogoPath} Heading}
+        \scriptsize Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      \end{colorblock}
+    \end{column}
+    \hfill
+    \begin{column}{0.22\textwidth}
+      \begin{colorblock}[black]{ucaslightgreen}{%
+        \includegraphics[width=\columnwidth]{\ucascolorlogoPath} Heading}
+        \scriptsize Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      \end{colorblock}
+    \end{column}
+    \hfill
+    \begin{column}{0.22\textwidth}
+      \begin{colorblock}[black]{ucaslightblue}{%
+        \includegraphics[width=\columnwidth]{\ucascolorlogoPath} Heading}
+        \scriptsize Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      \end{colorblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Using Colours}
+  \begin{itemize}[<alert@2>]
+    \item You can use colours with the
+      \verb|\textcolor{<color name>}{text}| command
+    \item The colours are defined in \texttt{ucas.sty}:
+      \begin{itemize}
+        \item Primary colours: \testcolor{ucasblue} and its sidekick
+          \testcolor{ucasgrey}
+        \item Greens: \testcolor{ucasgreen} and \testcolor{ucasmint}
+        \item Additional colours: \testcolor{ucasgold},
+          \testcolor{ucasrose}, \testcolor{ucasred},
+          \testcolor{ucassky}
+          \begin{itemize}
+            \item Each also has a \verb|light| tint for blocks
+          \end{itemize}
+      \end{itemize}
+    \item Do \emph{not} abuse colours: \verb|\emph{}| is usually enough
+    \item Use \verb|\alert{}| to bring the \alert<2->{focus} somewhere
+    \item<2-| alert@2> If you highlight too much, you don't highlight at all!
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t,fragile]{Adding images}
+  \begin{columns}
+    \begin{column}{0.7\textwidth}
+      Adding images works like in normal \LaTeX:
+      \begin{block}{Code for Adding Images}
+        \begin{lstlisting}[language=TeX,numbers=none]
+\usepackage{graphicx}
+% ...
+\includegraphics[width=\textwidth]
+{gallery/img.jpg}
+        \end{lstlisting}
+      \end{block}
+    \end{column}
+    \begin{column}{0.3\textwidth}
+      \includegraphics[width=\textwidth]{gallery/img.jpg}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t,fragile]{Splitting in Columns}
+  Splitting the page is easy and common;
+  typically, one side has a picture and the other text:
+  \begin{columns}
+    \begin{column}{0.6\textwidth}
+      This is the first column
+    \end{column}
+    \begin{column}{0.3\textwidth}
+      And this the second
+    \end{column}
+  \end{columns}
+  \begin{block}{Column Code}
+    \begin{lstlisting}[language=TeX,numbers=none]
+\begin{columns}
+  \begin{column}{0.6\textwidth}
+    This is the first column
+  \end{column}
+  \begin{column}{0.3\textwidth}
+    And this the second
+  \end{column}
+  % There could be more!
+\end{columns}
+    \end{lstlisting}
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{A three-line table}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.35\textwidth}
+      \begin{tabular}{@{}lr@{}}
+        \toprule Method & Score \\ \midrule
+        Baseline & 72 \\
+        Updated & 81 \\ \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.60\textwidth}
+      \begin{lstlisting}[language=TeX,numbers=none]
+\begin{tabular}{@{}lr@{}}
+  \toprule Method & Score \\ \midrule
+  Baseline & 72 \\
+  Updated & 81 \\ \bottomrule
+\end{tabular}
+      \end{lstlisting}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Bibliography}
+  \begin{thebibliography}{9}
+    \bibitem{ucas} University of Chinese Academy of Sciences.
+      \newblock \emph{UCAS Beamer theme}.
+      \newblock 2026.
+    \bibitem{beamer} Beamer documentation.
+      \newblock \url{https://ctan.org/pkg/beamer}.
+  \end{thebibliography}
+\end{frame}
+
+\section{Layouts}
+\subsection{Navigation pages}
+\begin{frame}[fragile]{Automatic navigation pages}
+  Write these commands between frames:
+  \begin{lstlisting}[language=TeX,numbers=none]
+\section{Layouts}
+\subsection{Navigation pages}
+  \end{lstlisting}
+  The first generates the outline with the current section highlighted.
+  The second generates the numbered divider you just saw.
+\end{frame}
+
+\begin{frame}[fragile]{Divider slides}
+  \framesubtitle{Previously called Section titles, even previously Chapters}
+  \begin{itemize}
+    \item When splitting up a very long presentation
+    \item You must specify a gradient, a title, and may add an image
+    \item The ``official'' colour pairs are:
+      \begin{itemize}
+        \item \testcolor{ucasdeep} and \testcolor{ucaslight}
+        \item \testcolor{ucasblue} and \testcolor{ucasmint}
+        \item \testcolor{ucasgreen} and \testcolor{ucasgold}
+        \item \testcolor{ucasmint} and \testcolor{ucaslightblue}
+      \end{itemize}
+    \item Usage: \verb|\divider[image][text colour]{colour 1}{colour 2}{Title}|
+    \item If you have a particularly light colour (like the last pair above),
+      remember to use the \verb|white| theme
+  \end{itemize}
+\end{frame}
+
+\themecolor{blue}
+\divider{ucasdeep}{ucaslight}{Divider Page Example}
+\themecolor{white}
+\divider[gallery/img.jpg][ucasblue]{ucaslightblue}{ucasgrey}{Divider Page Example with figure and theme swap}
+
+\begin{frame}[fragile]{Statement slides}
+  \begin{itemize}
+    \item Implemented as an environment; you can specify:
+      \begin{itemize}
+        \item Colour gradients with \texttt{left} and \texttt{right}
+        \item A background image with \texttt{image}; it will be centred unless
+          you pass \texttt{fullscreen}
+        \item The \emph{absolute} position of the title with \texttt{titlex}
+          and \texttt{titley}
+        \item The \emph{relative} position and width of the text body with
+          \texttt{bodyx}, \texttt{bodyy} and \texttt{bodyw}
+      \end{itemize}
+    \item The text body is right below the title and indented, unless overridden.
+  \end{itemize}
+  \begin{block}{Example using a lot of options (next slide)}
+    \begin{verbatim}
+\begin{statement}[titlex=0.6\paperwidth,
+    titley=0.5\paperheight, bodyy=1ex,
+    bodyw=0.25\paperwidth, image=..., fullscreen]
+  {A bold claim}
+  Supporting text here.
+\end{statement}
+    \end{verbatim}
+  \end{block}
+\end{frame}
+
+\begin{statement}[titlex=0.6\paperwidth, titley=0.5\paperheight,
+  bodyy=1ex, bodyw=0.25\paperwidth,
+  image=gallery/img.jpg, fullscreen]{A bold claim}
+  Supporting text here.
+\end{statement}
+
+\themecolor{white}
+\begin{statement}[left=ucaslightblue, right=ucasgrey]{Another example}
+  Default text positions, white theme, light colour gradient.
+\end{statement}
+
+\section{Look}
+
+\begin{frame}[fragile]{Cover variants}
+  The next two pages use these commands before \verb|\maketitle|:
+  \begin{lstlisting}[language=TeX,numbers=none]
+\titleimage{gallery/img.jpg}            % right-hand image
+\titleimage*{src/UCAS/background.png}   % full-page image
+  \end{lstlisting}
+  Choose one, or omit both for the default UCAS cover.
+\end{frame}
+{\title{Side image}\subtitle{}\titleimage{gallery/img.jpg}\maketitle}
+{\title{Full-page image}\subtitle{}\titleimage*{src/UCAS/background.png}\maketitle}
+
+\begin{frame}[fragile]{Language and typography options}
+  \begin{lstlisting}[language=TeX,numbers=none]
+\usepackage[en,compact]{ucas} % English, smaller body, Outline
+\usepackage[zh,compact]{ucas} % Chinese, XeLaTeX, Outline
+\usepackage[en]{ucas}         % regular size, Table of Contents
+\usepackage[zh]{ucas}         % regular size, Chinese headings
+  \end{lstlisting}
+  Choose one line in the preamble. Both languages use the bilingual wordmark.
+\end{frame}
+
+\begin{frame}[fragile]{Text helpers}
+  \ucaslabel{EXAMPLE}
+  \begin{tabular}{@{}lll@{}}
+    & Current link colour & Green accent \\ \midrule
+    Bold & \ctextbf{ctextbf} & \btextbf{btextbf} \\
+    Slanted & \ctextsl{ctextsl} & \btextsl{btextsl} \\
+    Emphasis & \cemph{cemph} & \bemph{bemph} \\
+    Monospace & \ctexttt{ctexttt} & \btexttt{btexttt}
+  \end{tabular}
+  \ucascaption{Use the displayed name as a command, e.g. \texttt{\string\ctextbf\{Result\}}.}
+  \medskip
+  \tbf{tag} from \verb|\tbf{tag}|; \bhref{https://www.ucas.ac.cn}{UCAS} from
+  \verb|\bhref{url}{text}| or \verb|\hrefcol{url}{text}|.
+\end{frame}
+
+{\themecolor{colorbg}
+\begin{frame}[fragile]{Solid background and centred statement}
+  \centerstate{One message in a centred column.}
+  \begin{lstlisting}[language=TeX,numbers=none]
+\themecolor{colorbg}
+% Inside the frame:
+\centerstate{One message in a centred column.}
+  \end{lstlisting}
+\end{frame}
+}
+
+\begin{frame}[fragile]{Block variants}
+  \begin{alertblock}{Attention}
+    Use \verb|\begin{alertblock}{Attention}| for a warning.
+  \end{alertblock}
+  \begin{exampleblock}{Example}
+    Use \verb|\begin{exampleblock}{Example}| for a worked example.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}[fragile]{Fonts}
+  \begin{itemize}
+    \item The theme uses Libertinus (Sans/Serif) instead of the default
+      Computer Modern faces
+      \begin{itemize}
+        \item Replace the font block in \texttt{ucas.sty} to change it
+        \item Use \verb|fontspec| with Xe\LaTeX\ if you \emph{really} want
+          another font
+      \end{itemize}
+    \item The paramount task of fonts is being readable
+    \item There are good ones\ldots
+      \begin{itemize}
+        \item {\textrm{Use serif fonts only with high-definition projectors}}
+        \item {\textsf{Use sans-serif fonts otherwise (or if you simply prefer them)}}
+      \end{itemize}
+    \item \ldots and not so good ones:
+      \begin{itemize}
+        \item {\texttt{Never use monospace for normal text}}
+        \item {Gothic, calligraphic or weird fonts: should always be avoided}
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Notes and handout mode}
+  \note{This sentence is visible in handout or notes mode.}
+  \begin{lstlisting}[language=TeX,numbers=none]
+\documentclass[handout]{beamer}
+\usepackage[en]{ucas}
+% \note{Speaker notes go here.}
+  \end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Look}
+  \begin{itemize}
+    \item To insert a final slide with the university motto, use
+      \verb|\backmatter|
+      \begin{itemize}
+        \item You can change the motto with \verb|\setmotto|
+      \end{itemize}
+    \item The aspect ratio is fixed to 16:9 by \texttt{ucas.sty}
+      \begin{itemize}
+        \item The \texttt{aspectratio} argument to the \texttt{beamer} class
+          is overridden by the theme
+        \item If you \emph{really} know what you are doing, look for the
+          \texttt{geometry} call in the theme
+      \end{itemize}
+    \item Whitespace, block colours and spacing are controlled in
+      \texttt{ucas.sty}, not in this document
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Good Luck!}
+  \begin{itemize}
+    \item Enough for an introduction! You should know enough by now
+    \item If you have corrections or suggestions,
+      \hrefcol{mailto:your.name@ucas.ac.cn}{send them to me!}
+  \end{itemize}
+\end{frame}
+
+\appendix
+\section{Appendix}
+\begin{frame}{Appendix example}
+  \begin{itemize}
+    \item Extra results
+    \item Proof details
+    \item Backup figures
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Closing pages}
+  The next two pages are produced outside a frame:
+  \begin{lstlisting}[language=TeX,numbers=none]
+\QApage
+\setmotto{Broad learning and steadfast purpose, investigating things to gain knowledge}
+\backmatter
+  \end{lstlisting}
+  Use either ending on its own, or both in sequence.
+\end{frame}
+\QApage
+
+\setmotto{Broad learning and steadfast purpose, investigating things to gain knowledge}
+\backmatter
+
+\end{document}
