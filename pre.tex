@@ -1,10 +1,9 @@
 %! TeX program = xelatex
-% 从仓库根目录编译：latexmk -norc -xelatex -outdir=build pre.tex
+% 从仓库根目录编译：latexmk -norc -xelatex -outdir=build/en pre.tex
 % 在 PDF 中选一页，再按页标题搜索本文，复制对应的 frame 或页面命令。
 \documentclass{beamer}
 
 \usepackage[en,compact]{ucas}
-\pdfstringdefDisableCommands{\def\translate#1{#1}}
 
 \newcommand{\testcolor}[1]{\colorbox{#1}{\textcolor{#1}{test}}~\texttt{#1}}
 

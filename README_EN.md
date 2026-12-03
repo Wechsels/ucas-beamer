@@ -62,7 +62,7 @@ See [pre-zh.tex](pre-zh.tex) for the complete Chinese example.
 ## Features
 
 - **Ready to use:** upload the theme, artwork and example, then compile.
-- **Stable Chinese and English:** automatic Chinese font fallback; XeLaTeX and LuaLaTeX support, plus PDFLaTeX for English.
+- **Stable Chinese and English:** automatic Chinese font fallback; Chinese requires XeLaTeX, while English supports XeLaTeX, LuaLaTeX and PDFLaTeX.
 - **Official visuals:** UCAS standard blue, official seal and complete horizontal wordmark.
 - **Automatic navigation:** section overviews, subsection dividers, appendix and bibliography styles.
 - **Common layouts:** equations, three-line tables, figures, columns, code, color blocks, statement pages, Q&A and motto pages.
@@ -97,7 +97,7 @@ latexmk -norc -xelatex -outdir=build/options tests/options.tex
 | Option | Description |
 |---|---|
 | `en` | English titles and labels; default |
-| `zh` | Chinese; requires XeLaTeX or LuaLaTeX |
+| `zh` | Chinese; requires XeLaTeX |
 | `compact` | Smaller body and nested list text; English overview title is *Outline*, Chinese remains 「目录」 |
 | `43` | 4:3 canvas; default is `169` |
 | `pagenumbers` | Show page numbers on content slides, but not on cover or divider pages |

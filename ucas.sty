@@ -76,23 +76,23 @@
 \AtEndOfPackage{%
   \ifucaszh
     \ifxetex\else
-      \PackageError{ucas}{请使用 XeLaTeX 或 LuaLaTeX 编译中文模板！}{}%
+      \PackageError{ucas}{请使用 XeLaTeX 编译中文模板！}{}%
     \fi
     \RequirePackage{xeCJK}%
     \IfFontExistsTF{Songti SC}{%
-      \setCJKmainfont[BoldFont={Songti SC Bold}]{Songti SC}%
-      \setCJKsansfont[BoldFont={Songti SC Bold}]{Songti SC}%
-      \setCJKmonofont[BoldFont={Songti SC Bold}]{Songti SC}%
+      \setCJKmainfont[BoldFont={Songti SC Bold},AutoFakeSlant=true]{Songti SC}%
+      \setCJKsansfont[BoldFont={Songti SC Bold},AutoFakeSlant=true]{Songti SC}%
+      \setCJKmonofont[BoldFont={Songti SC Bold},AutoFakeSlant=true]{Songti SC}%
     }{%
       \IfFontExistsTF{SimSun}{%
-        \setCJKmainfont[AutoFakeBold=true]{SimSun}%
-        \setCJKsansfont[AutoFakeBold=true]{SimSun}%
-        \setCJKmonofont[AutoFakeBold=true]{SimSun}%
+        \setCJKmainfont[AutoFakeBold=true,AutoFakeSlant=true]{SimSun}%
+        \setCJKsansfont[AutoFakeBold=true,AutoFakeSlant=true]{SimSun}%
+        \setCJKmonofont[AutoFakeBold=true,AutoFakeSlant=true]{SimSun}%
       }{%
         \IfFontExistsTF{Noto Serif CJK SC}{%
-          \setCJKmainfont[BoldFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}%
-          \setCJKsansfont[BoldFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}%
-          \setCJKmonofont[BoldFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}%
+          \setCJKmainfont[BoldFont={Noto Serif CJK SC Bold},AutoFakeSlant=true]{Noto Serif CJK SC}%
+          \setCJKsansfont[BoldFont={Noto Serif CJK SC Bold},AutoFakeSlant=true]{Noto Serif CJK SC}%
+          \setCJKmonofont[BoldFont={Noto Serif CJK SC Bold},AutoFakeSlant=true]{Noto Serif CJK SC}%
         }{%
           \PackageError{ucas}{未找到可用的中文字体，请安装 Songti SC、SimSun 或 Noto Serif CJK SC。}{}%
         }%
@@ -117,7 +117,7 @@
 \definecolor{ucaslink}{RGB}{153,213,255}   % links on dark pages
 \definecolor{ucasmint}{RGB}{90,237,179}    % SINTEF-style green accent
 \definecolor{ucasgold}{RGB}{244,221,150}   % warm highlight
-\definecolor{ucasrose}{RGB}{235,160,155}   % alerted text on dark pages
+\definecolor{ucasrose}{RGB}{243,183,178}   % alerted text on dark pages
 \definecolor{ucasred}{RGB}{190,60,55}      % alerts and alert blocks
 \definecolor{ucasgreen}{RGB}{11,122,85}     % accessible green for text and blocks
 \colorlet{ucassky}{ucaslink}               % light blue accent
@@ -132,7 +132,7 @@
 
 % Text used inside white content frames (default).
 \colorlet{ucasink}{ucasblue}
-\colorlet{ucasmuted}{ucasblue!60}
+\colorlet{ucasmuted}{ucasblue!75}
 \definecolor{ucasrule}{RGB}{216,214,208}
 \colorlet{ucaslinkcurrent}{ucasblue}
 
@@ -620,6 +620,8 @@
 
 % Default theme: SINTEF-style white content pages.
 \themecolor{white}
+
+\pdfstringdefDisableCommands{\def\translate#1{#1}}
 
 \makeatother
 
