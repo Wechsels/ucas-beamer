@@ -308,8 +308,9 @@ content...
         \item \testcolor{ucasmint} and \testcolor{ucaslightblue}
       \end{itemize}
     \item Usage: \verb|\divider[image][text color]{color 1}{color 2}{Title}|
-    \item If you have a particularly light color (like the last pair above),
-      remember to use the \verb|white| theme
+    \item If you have a particularly light gradient (like the last pair above),
+      pass a dark text color instead, e.g.
+      \verb|\divider[image][ucasblue]{ucaslightblue}{ucasgrey}{Title}|
   \end{itemize}
 \end{frame}
 
@@ -443,10 +444,11 @@ content...
   \end{itemize}
 \end{frame}
 
-\begin{frame}[fragile]{Notes and handout mode}
-  \note{This sentence is visible in handout or notes mode.}
+\begin{frame}[fragile]{Speaker notes}
+  \note{This sentence is visible when notes are enabled.}
   \begin{lstlisting}[language=TeX,numbers=none]
-\documentclass[handout]{beamer}
+\documentclass{beamer}
+\setbeameroption{show notes}
 \usepackage[en]{ucas}
 % \note{Speaker notes go here.}
   \end{lstlisting}
