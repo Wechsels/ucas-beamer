@@ -1,14 +1,17 @@
 %! TeX program = xelatex
 % 从仓库根目录编译：latexmk -norc -xelatex -outdir=build/zh pre-zh.tex
+% 在 PDF 中选一页，再按页标题搜索本文，复制对应的 frame 或页面命令。
 \documentclass{beamer}
 
 \usepackage[zh,compact,pagenumbers]{ucas}
 
 \title{中国科学院大学 Beamer 模板}
-\subtitle{中文示例：常用页面与主题命令}
+\subtitle{中文示例：常用页面、版式与主题命令}
 \author{测试用户}
 \institute{中国科学院大学}
-\date{\today}
+\date{\the\year 年 \the\month 月 \the\day 日}
+
+\newcommand{\testcolor}[1]{\colorbox{#1}{\textcolor{#1}{test}}~\texttt{#1}}
 
 \begin{document}
 \maketitle
@@ -28,7 +31,7 @@
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
       \begin{block}{官方蓝}
-        \textcolor{ucasblue}{博学笃志，格物致知}
+        博学笃志，格物致知
       \end{block}
     \end{column}
     \begin{column}{0.48\textwidth}
@@ -55,6 +58,7 @@
 \end{frame}
 
 \begin{frame}[fragile]{代码示例}
+  \framesubtitle{在 frame 中使用 lstlisting}
   \begin{lstlisting}[language=TeX]
 \begin{frame}{A simple slide}
   \begin{itemize}
@@ -65,7 +69,7 @@
   \end{lstlisting}
 \end{frame}
 
-\subsection{分栏与分隔页}
+\subsection{分栏与色块}
 
 \begin{frame}{分栏页面}
   \begin{columns}[T,onlytextwidth]
@@ -82,16 +86,162 @@
   \end{columns}
 \end{frame}
 
+\begin{frame}{四色色块}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{colorblock}[black]{ucaslightrose}{玫瑰色}
+        用于强调、注意事项或对比内容。
+      \end{colorblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{colorblock}[black]{ucaslightgold}{金色}
+        用于结论、亮点或关键数据。
+      \end{colorblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.6em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{colorblock}[black]{ucaslightgreen}{绿色}
+        用于正向结果或推荐做法。
+      \end{colorblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{colorblock}[black]{ucaslightblue}{蓝色}
+        用于补充信息或背景说明。
+      \end{colorblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection{分隔页}
+
+\themecolor{blue}
 \divider{ucasdeep}{ucaslight}{分隔页示例}
+\themecolor{white}
+\divider[gallery/img.jpg][ucasblue]{ucaslightblue}{ucasgrey}{带图片的分隔页}
 
-\section{结束页}
+\section{版式与主题}
 
-\begin{frame}{谢谢}
-  \centering
-  \Large 感谢聆听，欢迎批评指正
+\begin{frame}{配色一览}
+  \testcolor{ucasblue} \testcolor{ucasdeep} \testcolor{ucasgreen} \testcolor{ucasred}\\[0.6em]
+  \testcolor{ucasgold} \testcolor{ucasrose} \testcolor{ucaslightblue} \testcolor{ucaslightgreen}
+\end{frame}
+
+\themecolor{blue}
+\begin{frame}[fragile]{蓝色渐变主题}
+  \begin{itemize}
+    \item 在 frame 之前使用 \verb|\themecolor{blue}| 切换
+    \item 使用 \verb|\themecolor{white}| 恢复默认白底
+  \end{itemize}
+\end{frame}
+\themecolor{white}
+
+{\themecolor{colorbg}
+\begin{frame}[fragile]{纯色背景与居中声明}
+  \centerstate{一句话结论：把信息留在屏幕上，把时间留给内容。}
+  \begin{lstlisting}[language=TeX,numbers=none]
+\themecolor{colorbg}
+\centerstate{一句话结论}
+  \end{lstlisting}
+\end{frame}
+}
+
+\begin{frame}[fragile]{声明页}
+  \begin{itemize}
+    \item 使用 \texttt{statement} 环境生成整页声明
+    \item 支持渐变、背景图、标题与正文位置
+  \end{itemize}
+  \begin{block}{示例代码}
+    \begin{verbatim}
+\begin{statement}[left=ucaslightblue, right=ucasgrey]{结论}
+  支撑文字。
+\end{statement}
+    \end{verbatim}
+  \end{block}
+\end{frame}
+
+\begin{statement}[titlex=0.6\paperwidth, titley=0.5\paperheight,
+  bodyy=1ex, bodyw=0.25\paperwidth,
+  image=gallery/img.jpg, fullscreen]{整页背景}
+  支撑文字放在标题下方。
+\end{statement}
+
+\begin{statement}[left=ucaslightblue, right=ucasgrey]{另一个例子}
+  默认文字位置、白底主题与浅色渐变。
+\end{statement}
+
+\section{封面与文字}
+
+\begin{frame}[fragile]{封面选项}
+  \begin{block}{在导言区选择封面}
+    \begin{lstlisting}[language=TeX,numbers=none]
+\usepackage[cover=sketch]{ucas}  % 默认手绘素描
+\usepackage[cover=minimal]{ucas} % 极简标识
+\usepackage[cover=photo]{ucas}   % 照片封面
+    \end{lstlisting}
+  \end{block}
+  \begin{block}{自定义封面插图}
+    \begin{lstlisting}[language=TeX,numbers=none]
+\titleimage{gallery/img.jpg}          % 右侧插图
+\titleimage*{src/UCAS/background.png} % 整页背景
+    \end{lstlisting}
+  \end{block}
+\end{frame}
+
+\section{封面变体}
+{\title{侧边插图封面}\subtitle{}\titleimage{gallery/img.jpg}\maketitle}
+{\title{整页背景封面}\subtitle{}\titleimage*{src/UCAS/background.png}\maketitle}
+
+\begin{frame}[fragile]{文字辅助命令}
+  \ucaslabel{EXAMPLE}
+  \begin{tabular}{@{}lll@{}}
+    & 当前链接色 & 绿色强调 \\ \midrule
+    粗体 & \ctextbf{ctextbf} & \btextbf{btextbf} \\
+    斜体 & \ctextsl{ctextsl} & \btextsl{btextsl} \\
+    强调 & \cemph{cemph} & \bemph{bemph} \\
+    等宽 & \ctexttt{ctexttt} & \btexttt{btexttt}
+  \end{tabular}
+  \ucascaption{把表格中的名字当作命令使用，例如 \texttt{\string\ctextbf\{结果\}}。}
+  \medskip
+  \tbf{tag} 来自 \verb|\tbf{tag}|；\bhref{https://www.ucas.ac.cn}{国科大}
+  来自 \verb|\bhref{url}{text}| 或 \verb|\hrefcol{url}{text}|。
+  \par\smallskip
+  \hrefcol{https://www.ucas.ac.cn}{国科大官网（hrefcol 示例）}
+\end{frame}
+
+\begin{frame}[fragile]{演讲者备注}
+  \note{这段文字只在启用 show notes 时可见。}
+  \begin{lstlisting}[language=TeX,numbers=none]
+\documentclass{beamer}
+\setbeameroption{show notes}
+\usepackage[zh]{ucas}
+\note{演讲者备注写在这里。}
+  \end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{参考文献}
+  \begin{thebibliography}{9}
+    \bibitem{ucas} 中国科学院大学。
+      \newblock \emph{UCAS Beamer 模板}。
+      \newblock 2026。
+    \bibitem{beamer} Beamer 文档。
+      \newblock \url{https://ctan.org/pkg/beamer}。
+  \end{thebibliography}
+\end{frame}
+
+\appendix
+\section{附录}
+\begin{frame}{附录示例}
+  \begin{itemize}
+    \item 补充结果
+    \item 证明细节
+    \item 备用图表
+  \end{itemize}
 \end{frame}
 
 \QApage
+\setmotto{博学笃志，格物致知}
 \backmatter
 
 \end{document}
