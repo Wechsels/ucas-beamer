@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{ucas}[2026/12/03 UCAS Beamer theme with a SINTEF-style layout]
+\ProvidesPackage{ucas}[2026/12/05 v1.0.0 UCAS Beamer theme with a SINTEF-style layout]
 % Standalone theme. Load with en or zh; add compact for dense presentations.
 % Typography follows beamerthemesintef.sty; the cover, section overview and
 % Q&A pages use the official UCAS seal and wordmark artwork.
@@ -7,8 +7,15 @@
 \newif\ifucaszh
 \newif\ifucascompact
 \newif\ifucaspagenumbers
+\newif\ifucassectiontoc
+\newif\ifucassubsectiondivider
+\newif\ifucaslogo
+\ucassectiontoctrue
+\ucassubsectiondividertrue
+\ucaslogotrue
 \newcommand{\ucasaspectratio}{169}
 \newcommand{\ucascover}{sketch}
+\newcommand{\ucascjkfont}{auto}
 \DeclareOption{en}{\ucaszhfalse}
 \DeclareOption{zh}{\ucaszhtrue}
 \DeclareOption{compact}{\ucascompacttrue}
@@ -18,6 +25,17 @@
 \DeclareOption{cover=sketch}{\renewcommand{\ucascover}{sketch}}
 \DeclareOption{cover=minimal}{\renewcommand{\ucascover}{minimal}}
 \DeclareOption{cover=photo}{\renewcommand{\ucascover}{photo}}
+\DeclareOption{sectiontoc=true}{\ucassectiontoctrue}
+\DeclareOption{sectiontoc=false}{\ucassectiontocfalse}
+\DeclareOption{subsectiondivider=true}{\ucassubsectiondividertrue}
+\DeclareOption{subsectiondivider=false}{\ucassubsectiondividerfalse}
+\DeclareOption{logo=default}{\ucaslogotrue}
+\DeclareOption{logo=none}{\ucaslogofalse}
+\DeclareOption{cjkfont=auto}{\renewcommand{\ucascjkfont}{auto}}
+\DeclareOption{cjkfont=songti}{\renewcommand{\ucascjkfont}{songti}}
+\DeclareOption{cjkfont=simsun}{\renewcommand{\ucascjkfont}{simsun}}
+\DeclareOption{cjkfont=noto}{\renewcommand{\ucascjkfont}{noto}}
+\DeclareOption{cjkfont=fandol}{\renewcommand{\ucascjkfont}{fandol}}
 \DeclareOption{ucas}{} % accepted for compatibility with collegebeamer option lists
 \ProcessOptions\relax
 
@@ -81,27 +99,59 @@
     \RequirePackage{xeCJK}%
     % Keep CJK text searchable/copyable, including with Fandol fallback fonts.
     \XeTeXgenerateactualtext=1
-    \IfFontExistsTF{Songti SC}{%
+    \newcommand{\ucassetsongti}{%
       \setCJKmainfont[BoldFont={Songti SC Bold},AutoFakeSlant=true]{Songti SC}%
       \setCJKsansfont[BoldFont={Songti SC Bold},AutoFakeSlant=true]{Songti SC}%
       \setCJKmonofont[BoldFont={Songti SC Bold},AutoFakeSlant=true]{Songti SC}%
+    }%
+    \newcommand{\ucassetsimsun}{%
+      \setCJKmainfont[AutoFakeBold=true,AutoFakeSlant=true]{SimSun}%
+      \setCJKsansfont[AutoFakeBold=true,AutoFakeSlant=true]{SimSun}%
+      \setCJKmonofont[AutoFakeBold=true,AutoFakeSlant=true]{SimSun}%
+    }%
+    \newcommand{\ucassetnoto}{%
+      \setCJKmainfont[BoldFont={Noto Serif CJK SC Bold},AutoFakeSlant=true]{Noto Serif CJK SC}%
+      \setCJKsansfont[BoldFont={Noto Serif CJK SC Bold},AutoFakeSlant=true]{Noto Serif CJK SC}%
+      \setCJKmonofont[BoldFont={Noto Serif CJK SC Bold},AutoFakeSlant=true]{Noto Serif CJK SC}%
+    }%
+    \newcommand{\ucassetfandol}{%
+      \setCJKmainfont{FandolSong-Regular.otf}[BoldFont={FandolSong-Bold.otf},AutoFakeSlant=true]%
+      \setCJKsansfont{FandolHei-Regular.otf}[BoldFont={FandolHei-Bold.otf},AutoFakeSlant=true]%
+      \setCJKmonofont{FandolSong-Regular.otf}[BoldFont={FandolSong-Bold.otf},AutoFakeSlant=true]%
+    }%
+    \ifdefstring{\ucascjkfont}{auto}{%
+      \IfFontExistsTF{Songti SC}{\ucassetsongti}{%
+        \IfFontExistsTF{SimSun}{\ucassetsimsun}{%
+          \IfFontExistsTF{Noto Serif CJK SC}{\ucassetnoto}{%
+            \IfFontExistsTF{FandolSong-Regular.otf}{\ucassetfandol}{%
+              \PackageError{ucas}{未找到可用的中文字体，请安装 Songti SC、SimSun、Noto Serif CJK SC，或使用 TeX Live 自带的 Fandol 字体。}{}%
+            }%
+          }%
+        }%
+      }%
     }{%
-      \IfFontExistsTF{SimSun}{%
-        \setCJKmainfont[AutoFakeBold=true,AutoFakeSlant=true]{SimSun}%
-        \setCJKsansfont[AutoFakeBold=true,AutoFakeSlant=true]{SimSun}%
-        \setCJKmonofont[AutoFakeBold=true,AutoFakeSlant=true]{SimSun}%
+      \ifdefstring{\ucascjkfont}{songti}{%
+        \IfFontExistsTF{Songti SC}{\ucassetsongti}{%
+          \PackageError{ucas}{cjkfont=songti，但未找到 Songti SC 字体。}{}%
+        }%
       }{%
-        \IfFontExistsTF{Noto Serif CJK SC}{%
-          \setCJKmainfont[BoldFont={Noto Serif CJK SC Bold},AutoFakeSlant=true]{Noto Serif CJK SC}%
-          \setCJKsansfont[BoldFont={Noto Serif CJK SC Bold},AutoFakeSlant=true]{Noto Serif CJK SC}%
-          \setCJKmonofont[BoldFont={Noto Serif CJK SC Bold},AutoFakeSlant=true]{Noto Serif CJK SC}%
+        \ifdefstring{\ucascjkfont}{simsun}{%
+          \IfFontExistsTF{SimSun}{\ucassetsimsun}{%
+            \PackageError{ucas}{cjkfont=simsun，但未找到 SimSun 字体。}{}%
+          }%
         }{%
-          \IfFontExistsTF{FandolSong-Regular.otf}{%
-            \setCJKmainfont{FandolSong-Regular.otf}[BoldFont={FandolSong-Bold.otf},AutoFakeSlant=true]%
-            \setCJKsansfont{FandolHei-Regular.otf}[BoldFont={FandolHei-Bold.otf},AutoFakeSlant=true]%
-            \setCJKmonofont{FandolSong-Regular.otf}[BoldFont={FandolSong-Bold.otf},AutoFakeSlant=true]%
+          \ifdefstring{\ucascjkfont}{noto}{%
+            \IfFontExistsTF{Noto Serif CJK SC}{\ucassetnoto}{%
+              \PackageError{ucas}{cjkfont=noto，但未找到 Noto Serif CJK SC 字体。}{}%
+            }%
           }{%
-            \PackageError{ucas}{未找到可用的中文字体，请安装 Songti SC、SimSun、Noto Serif CJK SC，或使用 TeX Live 自带的 Fandol 字体。}{}%
+            \ifdefstring{\ucascjkfont}{fandol}{%
+              \IfFontExistsTF{FandolSong-Regular.otf}{\ucassetfandol}{%
+                \PackageError{ucas}{cjkfont=fandol，但未找到 Fandol 字体。}{}%
+              }%
+            }{%
+              \PackageError{ucas}{未知的 cjkfont 选项 `\ucascjkfont'；可用 auto、songti、simsun、noto、fandol。}{}%
+            }%
           }%
         }%
       }%
@@ -184,7 +234,23 @@
 % white  : light content pages (default, SINTEF white theme)
 % blue   : gradient content pages (SINTEF blue theme)
 % colorbg: solid UCAS blue pages for the overview and Q&A artwork
+\newcommand{\ucasthemelogo}[1]{%
+  \ifucaslogo
+    \vspace*{0.12cm}\hfill\pgfuseimage{#1}\hspace*{0.023\textwidth}%
+  \else
+    % Keep the headline's vertical footprint so the frame title is not clipped.
+    \vspace*{0.12cm}\hfill\rule{0pt}{0.061\paperwidth}\hspace*{0.023\textwidth}%
+  \fi
+}
+
 \newcommand{\themecolor}[1]{%
+  \ifstrequal{#1}{white}{}{%
+    \ifstrequal{#1}{blue}{}{%
+      \ifstrequal{#1}{colorbg}{}{%
+        \PackageError{ucas}{未知的配色名称 `#1'；可用 white、blue 或 colorbg。}{}%
+      }%
+    }%
+  }%
   \ifstrequal{#1}{colorbg}{%
     \setbeamertemplate{background canvas}{%
       \begin{tikzpicture}
@@ -204,8 +270,7 @@
     \setbeamercolor{statement title}{fg=white,bg=ucasblue}%
     \setbeamercolor{statement body}{fg=white,bg=ucasblue}%
     \colorlet{ucaslinkcurrent}{ucaslink}%
-    \setbeamertemplate{headline}{%
-      \vspace*{0.12cm}\hfill\pgfuseimage{translogosmall}\hspace*{0.023\textwidth}}%
+    \setbeamertemplate{headline}{\ucasthemelogo{translogosmall}}%
   }{%
     \ifstrequal{#1}{blue}{%
       \setbeamertemplate{background canvas}{%
@@ -223,8 +288,7 @@
       \setbeamercolor{statement title}{fg=white,bg=ucasblue}%
       \setbeamercolor{statement body}{fg=white,bg=ucasblue}%
       \colorlet{ucaslinkcurrent}{ucaslink}%
-      \setbeamertemplate{headline}{%
-        \vspace*{0.12cm}\hfill\pgfuseimage{translogosmall}\hspace*{0.023\textwidth}}%
+      \setbeamertemplate{headline}{\ucasthemelogo{translogosmall}}%
     }{%
       \setbeamertemplate{background canvas}{}%
       \setbeamercolor{normal text}{fg=ucasblue,bg=white}%
@@ -240,8 +304,7 @@
       \setbeamercolor{statement title}{fg=white,bg=ucasblue}%
       \setbeamercolor{statement body}{fg=ucasblue,bg=ucaslightblue}%
       \colorlet{ucaslinkcurrent}{ucasgreen!55!black}%
-      \setbeamertemplate{headline}{%
-        \vspace*{0.12cm}\hfill\pgfuseimage{colorlogosmall}\hspace*{0.023\textwidth}}%
+      \setbeamertemplate{headline}{\ucasthemelogo{colorlogosmall}}%
     }%
   }%
   \usebeamercolor[fg]{normal text}% Beamer quirk: refreshes the normal text color
@@ -320,6 +383,7 @@
 \setbeamercolor{bibliography entry location}{fg=ucasmuted}
 \setbeamercolor{bibliography entry note}{fg=ucasmuted}
 
+\ifucassectiontoc
 \AtBeginSection[]{%
   \begingroup
   \setbeamertemplate{footline}{}%
@@ -330,8 +394,10 @@
   \end{frame}%
   \endgroup
 }
+\fi
 
 % Subsection intros become SINTEF-style divider pages.
+\ifucassubsectiondivider
 \AtBeginSubsection[]{%
   \begingroup
   \setbeamertemplate{footline}{}%
@@ -344,6 +410,7 @@
   \end{frame}%
   \endgroup
 }
+\fi
 
 % --- title page ---
 % Optional \titleimage (right half) or \titleimage* (full background).
@@ -387,6 +454,13 @@
 }
 
 \renewcommand{\maketitle}{%
+  \ifdefstring{\ucascover}{sketch}{}{%
+    \ifdefstring{\ucascover}{minimal}{}{%
+      \ifdefstring{\ucascover}{photo}{}{%
+        \PackageError{ucas}{未知的封面样式 `\ucascover'；可用 sketch、minimal 或 photo。}{}%
+      }%
+    }%
+  }%
   \begingroup
     \setbeamercolor{normal text}{fg=ucasblue,bg=white}%
     \setbeamercolor{structure}{fg=ucasblue}%
