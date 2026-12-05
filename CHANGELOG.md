@@ -20,6 +20,8 @@ All notable changes to UCAS Beamer are documented here.
 ### Fixed
 
 - Content-page titles are no longer clipped when `logo=none` is used.
+- `logo=none` derives its reserved height from the actual logo image, so replaced artwork keeps the same layout as the default header.
+- A forced `cjkfont` that is missing now falls back to the automatic font chain instead of producing a PDF with missing glyphs.
 - Custom `\divider` pages now respect `pagenumbers`.
 - Unknown `\themecolor` and cover values now raise clear package errors.
 - Corrected stale notes in `pre.tex` about compact mode, the `43` option and light divider gradients.

@@ -119,7 +119,7 @@
       \setCJKsansfont{FandolHei-Regular.otf}[BoldFont={FandolHei-Bold.otf},AutoFakeSlant=true]%
       \setCJKmonofont{FandolSong-Regular.otf}[BoldFont={FandolSong-Bold.otf},AutoFakeSlant=true]%
     }%
-    \ifdefstring{\ucascjkfont}{auto}{%
+    \newcommand{\ucassetautocjk}{%
       \IfFontExistsTF{Songti SC}{\ucassetsongti}{%
         \IfFontExistsTF{SimSun}{\ucassetsimsun}{%
           \IfFontExistsTF{Noto Serif CJK SC}{\ucassetnoto}{%
@@ -129,28 +129,36 @@
           }%
         }%
       }%
+    }%
+    \ifdefstring{\ucascjkfont}{auto}{%
+      \ucassetautocjk
     }{%
       \ifdefstring{\ucascjkfont}{songti}{%
         \IfFontExistsTF{Songti SC}{\ucassetsongti}{%
-          \PackageError{ucas}{cjkfont=songti，但未找到 Songti SC 字体。}{}%
+          \PackageError{ucas}{cjkfont=songti，但未找到 Songti SC 字体。}{将回退到自动字体链。}%
+          \ucassetautocjk
         }%
       }{%
         \ifdefstring{\ucascjkfont}{simsun}{%
           \IfFontExistsTF{SimSun}{\ucassetsimsun}{%
-            \PackageError{ucas}{cjkfont=simsun，但未找到 SimSun 字体。}{}%
+            \PackageError{ucas}{cjkfont=simsun，但未找到 SimSun 字体。}{将回退到自动字体链。}%
+            \ucassetautocjk
           }%
         }{%
           \ifdefstring{\ucascjkfont}{noto}{%
             \IfFontExistsTF{Noto Serif CJK SC}{\ucassetnoto}{%
-              \PackageError{ucas}{cjkfont=noto，但未找到 Noto Serif CJK SC 字体。}{}%
+              \PackageError{ucas}{cjkfont=noto，但未找到 Noto Serif CJK SC 字体。}{将回退到自动字体链。}%
+              \ucassetautocjk
             }%
           }{%
             \ifdefstring{\ucascjkfont}{fandol}{%
               \IfFontExistsTF{FandolSong-Regular.otf}{\ucassetfandol}{%
-                \PackageError{ucas}{cjkfont=fandol，但未找到 Fandol 字体。}{}%
+                \PackageError{ucas}{cjkfont=fandol，但未找到 Fandol 字体。}{将回退到自动字体链。}%
+                \ucassetautocjk
               }%
             }{%
-              \PackageError{ucas}{未知的 cjkfont 选项 `\ucascjkfont'；可用 auto、songti、simsun、noto、fandol。}{}%
+              \PackageError{ucas}{未知的 cjkfont 选项 `\ucascjkfont'；可用 auto、songti、simsun、noto、fandol。}{将回退到自动字体链。}%
+              \ucassetautocjk
             }%
           }%
         }%
@@ -238,8 +246,9 @@
   \ifucaslogo
     \vspace*{0.12cm}\hfill\pgfuseimage{#1}\hspace*{0.023\textwidth}%
   \else
-    % Keep the headline's vertical footprint so the frame title is not clipped.
-    \vspace*{0.12cm}\hfill\rule{0pt}{0.061\paperwidth}\hspace*{0.023\textwidth}%
+    % Keep the headline's vertical footprint (even for replaced artwork) so
+    % the frame title is not clipped when the seal is hidden.
+    \vspace*{0.12cm}\hfill\vphantom{\pgfuseimage{#1}}\hspace*{0.023\textwidth}%
   \fi
 }
 
