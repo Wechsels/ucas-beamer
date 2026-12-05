@@ -49,7 +49,7 @@
 
 ### 中文排版
 
-`zh` 模式会自动选择 Songti SC、SimSun 或 Noto Serif CJK SC，并同步设置中文无衬线和等宽字体。中文紧凑模式仍显示「目录」，不会混入英文 Outline。
+`zh` 模式会自动选择 Songti SC、SimSun、Noto Serif CJK SC 或 TeX Live 自带的 Fandol，并同步设置中文无衬线和等宽字体。中文紧凑模式仍显示「目录」，不会混入英文 Outline。
 
 ![中文页面预览](assets/zh-preview.png)
 

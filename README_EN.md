@@ -49,7 +49,7 @@ The default is 16:9 without page numbers. Add `43` and `pagenumbers` to switch t
 
 ### Chinese layout
 
-The `zh` mode automatically selects Songti SC, SimSun or Noto Serif CJK SC, and configures Chinese sans-serif and monospace fonts. Compact Chinese mode keeps 「目录」 instead of mixing in the English word Outline.
+The `zh` mode automatically selects Songti SC, SimSun, Noto Serif CJK SC or the Fandol fonts shipped with TeX Live, and configures Chinese sans-serif and monospace fonts. Compact Chinese mode keeps 「目录」 instead of mixing in the English word Outline.
 
 ![Chinese page preview](assets/zh-preview.png)
 

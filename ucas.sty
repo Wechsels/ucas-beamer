@@ -79,6 +79,8 @@
       \PackageError{ucas}{请使用 XeLaTeX 编译中文模板！}{}%
     \fi
     \RequirePackage{xeCJK}%
+    % Keep CJK text searchable/copyable, including with Fandol fallback fonts.
+    \XeTeXgenerateactualtext=1
     \IfFontExistsTF{Songti SC}{%
       \setCJKmainfont[BoldFont={Songti SC Bold},AutoFakeSlant=true]{Songti SC}%
       \setCJKsansfont[BoldFont={Songti SC Bold},AutoFakeSlant=true]{Songti SC}%
@@ -94,7 +96,13 @@
           \setCJKsansfont[BoldFont={Noto Serif CJK SC Bold},AutoFakeSlant=true]{Noto Serif CJK SC}%
           \setCJKmonofont[BoldFont={Noto Serif CJK SC Bold},AutoFakeSlant=true]{Noto Serif CJK SC}%
         }{%
-          \PackageError{ucas}{未找到可用的中文字体，请安装 Songti SC、SimSun 或 Noto Serif CJK SC。}{}%
+          \IfFontExistsTF{FandolSong-Regular.otf}{%
+            \setCJKmainfont{FandolSong-Regular.otf}[BoldFont={FandolSong-Bold.otf},AutoFakeSlant=true]%
+            \setCJKsansfont{FandolHei-Regular.otf}[BoldFont={FandolHei-Bold.otf},AutoFakeSlant=true]%
+            \setCJKmonofont{FandolSong-Regular.otf}[BoldFont={FandolSong-Bold.otf},AutoFakeSlant=true]%
+          }{%
+            \PackageError{ucas}{未找到可用的中文字体，请安装 Songti SC、SimSun、Noto Serif CJK SC，或使用 TeX Live 自带的 Fandol 字体。}{}%
+          }%
         }%
       }%
     }%
@@ -466,6 +474,8 @@
 % --- divider page: \divider[image][text color]{left color}{right color}{title} ---
 \NewDocumentCommand{\divider}{O{} O{white} m m m}{%
   \begingroup
+  % Divider pages follow the cover and section pages: no page number.
+  \setbeamertemplate{footline}{}%
   \setbeamertemplate{background canvas}{\CanvasShade{#3}{#4}}%
   \ifstrempty{#1}{}{%
     \setbeamertemplate{background}{%
