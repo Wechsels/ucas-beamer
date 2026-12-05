@@ -184,5 +184,3 @@ The layout and implementation were adapted from Pre-cici's [USTC-Beamer](https:/
 
 - [SINTEF Presentation](https://www.overleaf.com/latex/templates/sintef-presentation/jhbhdffczpnx)
 - [College Beamer](https://github.com/liu-qilong/college-beamer)
-
-Official UCAS seals, horizontal wordmarks and the standard blue were taken from the user-provided `中国科学院大学官方标识` asset folder.
