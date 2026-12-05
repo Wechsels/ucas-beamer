@@ -19,6 +19,8 @@ build/
 *.fdb_latexmk
 *.fls
 *.xdv
+# assets/ holds the README previews and the release PDF; add a whitelist entry
+# for every new tracked asset or it will be ignored silently.
 assets/*
 !assets/ucas-beamer-template.pdf
 !assets/ucas-beamer-template-preview.png

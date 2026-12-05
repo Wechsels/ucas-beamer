@@ -1,0 +1,10 @@
+.gitattributes text eol=lf
+.gitignore text eol=lf
+* text=auto
+*.tex text eol=lf
+*.sty text eol=lf
+*.md  text eol=lf
+*.yml text eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary

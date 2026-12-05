@@ -378,7 +378,7 @@ content...
 \begin{frame}[fragile]{Language and typography options}
   \begin{lstlisting}[language=TeX,numbers=none]
 \usepackage[en,compact]{ucas} % English, smaller body, Outline
-\usepackage[zh,compact]{ucas} % Chinese, XeLaTeX, Outline
+\usepackage[zh,compact]{ucas} % Chinese, XeLaTeX, localized TOC
 \usepackage[en]{ucas}         % regular size, Table of Contents
 \usepackage[zh]{ucas}         % regular size, Chinese headings
   \end{lstlisting}
@@ -459,7 +459,7 @@ content...
       \begin{itemize}
         \item You can change the motto with \verb|\setmotto|
       \end{itemize}
-    \item The aspect ratio is fixed to 16:9 by \texttt{ucas.sty}
+    \item The aspect ratio defaults to 16:9; the \texttt{43} option switches to 4:3
       \begin{itemize}
         \item The \texttt{aspectratio} argument to the \texttt{beamer} class
           is overridden by the theme
