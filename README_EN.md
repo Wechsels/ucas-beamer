@@ -57,6 +57,8 @@ The `zh` mode automatically selects Songti SC, SimSun, Noto Serif CJK SC or the 
 \usepackage[zh,compact,pagenumbers]{ucas}
 ```
 
+Use `cjkfont=fandol` to force a font (also accepts `auto`, `songti`, `simsun` and `noto`). Fandol ships with TeX Live and ActualText is enabled, so PDF text remains searchable; its shapes differ slightly from Songti and it covers fewer rare characters than Noto Serif CJK SC.
+
 See [pre-zh.tex](pre-zh.tex) for the complete Chinese example.
 
 ## Features
@@ -66,13 +68,13 @@ See [pre-zh.tex](pre-zh.tex) for the complete Chinese example.
 - **Official visuals:** UCAS standard blue, official seal and complete horizontal wordmark.
 - **Automatic navigation:** section overviews, subsection dividers, appendix and bibliography styles.
 - **Common layouts:** equations, three-line tables, figures, columns, code, color blocks, statement pages, Q&A and motto pages.
-- **Flexible options:** 16:9/4:3, page numbers, compact layout and three cover presets.
+- **Flexible options:** 16:9/4:3, page numbers, compact layout and three cover presets; disable automatic navigation pages, hide the content-page seal and force a Chinese font.
 
 ## Quick start
 
 ### Overleaf
 
-Create a new project and upload:
+Run `pwsh -NoProfile -File scripts/package-overleaf.ps1` (Windows / PowerShell 7+) to create `dist/ucas-beamer-overleaf.zip`, which already contains the required files. Upload the zip to a new Overleaf project, or upload these files manually on other platforms:
 
 - `pre.tex` or `pre-zh.tex`
 - `ucas.sty`
@@ -83,7 +85,17 @@ Select **XeLaTeX** as the compiler. `sources/` contains optional source artwork 
 
 ### Local
 
-TeX Live with Beamer, Libertinus and xeCJK is required. Run from the repository root:
+TeX Live 2024 or newer (verified with TeX Live 2025) with Beamer, Libertinus and xeCJK is required. Chinese also needs at least one of Songti SC, SimSun, Noto Serif CJK SC or the `fandol` package in TeX Live. The build scripts require PowerShell 7+. Run from the repository root:
+
+```sh
+pwsh -NoProfile -File scripts/build.ps1 -Target all   # all examples + option matrix
+pwsh -NoProfile -File scripts/build.ps1 -Target en    # English example only
+pwsh -NoProfile -File scripts/build.ps1 -Target zh    # Chinese example only
+```
+
+Other targets: `pdf`, `lua`, `options`, `matrix`, `overleaf`. The matrix PDF assertions use poppler (`pdfinfo`, `pdffonts`, `pdfimages`); they are skipped with a warning if it is missing.
+
+You can also call latexmk directly:
 
 ```sh
 latexmk -norc -xelatex -outdir=build/en pre.tex
@@ -100,7 +112,11 @@ latexmk -norc -xelatex -outdir=build/options tests/options.tex
 | `zh` | Chinese; requires XeLaTeX |
 | `compact` | Smaller body and nested list text; English overview title is *Outline*, Chinese remains 「目录」 |
 | `43` | 4:3 canvas; default is `169` |
-| `pagenumbers` | Show page numbers on content slides, but not on cover or divider pages |
+| `pagenumbers` | Show page numbers on content slides (including statement pages); cover, overview, automatic/custom divider, Q&A and motto pages stay clean |
+| `sectiontoc=false` | Do not generate an overview page at every section; enabled by default |
+| `subsectiondivider=false` | Do not generate a divider page at every subsection; enabled by default |
+| `logo=none` | Hide the seal in the content-page header; cover and Q&A pages are unchanged |
+| `cjkfont=fandol` | Select the Chinese serif font; also accepts auto/songti/simsun/noto; default auto follows the fallback chain; `zh` only |
 | `cover=sketch` | Default hand-drawn sketch cover |
 | `cover=minimal` | Minimal official-lockup cover |
 | `cover=photo` | Science and Art Building photo cover |
@@ -110,13 +126,13 @@ latexmk -norc -xelatex -outdir=build/options tests/options.tex
 | Command | Purpose |
 |---|---|
 | `\maketitle` | Generate the cover |
-| `\section{...}` | Start a section and generate an overview page |
-| `\subsection{...}` | Generate a numbered divider page |
+| `\section{...}` | Start a section and generate an overview page (disable with `sectiontoc=false`) |
+| `\subsection{...}` | Generate a numbered divider page (disable with `subsectiondivider=false`) |
 | `\titleimage{...}` / `\titleimage*{...}` | Side image / full-page background, with aspect ratio preserved |
 | `\settitlewidth{0.6\paperwidth}` | Change the cover title width |
 | `\divider[image][text color]{left color}{right color}{title}` | Custom gradient divider; white text by default |
 | `\themecolor{white\|blue\|colorbg}` | Switch the content-page palette |
-| `\centerstate{...}` | Centered statement page |
+| `\centerstate{...}` | Centered content block inside a frame |
 | `\QApage` | Q&A page |
 | `\setmotto{...}` + `\backmatter` | Motto closing page |
 | `\ucaslabel{...}`, `\ucascaption{...}` | Label and caption helpers |
@@ -126,7 +142,7 @@ latexmk -norc -xelatex -outdir=build/options tests/options.tex
 
 ```latex
 \documentclass{beamer}
-\usepackage[zh,compact]{ucas}
+\usepackage[en,compact]{ucas}
 
 \title{My presentation}
 \author{Your Name}
@@ -160,7 +176,11 @@ src/UCAS/               # Required artwork: backgrounds, seal and complete horiz
 gallery/img.jpg         # Sample side image
 sources/                # Optional source photo and hand-drawn sketch
 tests/options.tex       # Smoke test for 4:3, page numbers and the minimal cover
+scripts/build.ps1       # Local builds and option matrix
+scripts/package-overleaf.ps1 # Creates the Overleaf zip
+CHANGELOG.md            # Version history
 assets/                 # PDF and README preview images
+dist/                   # Generated Overleaf package (not tracked)
 ```
 
 ## Customization
@@ -170,6 +190,20 @@ assets/                 # PDF and README preview images
 - Title width: use `\settitlewidth{...}`.
 - Seal and wordmark: replace the matching files in `src/UCAS/` and keep their paths unchanged.
 - New pages: copy a `frame` from `pre.tex` or `pre-zh.tex`.
+
+## Troubleshooting
+
+- **"Please use XeLaTeX" error in Chinese mode:** switch the compiler to XeLaTeX; Chinese does not work with PDFLaTeX.
+- **No Chinese font found:** install Songti SC, SimSun or Noto Serif CJK SC, or use `cjkfont=fandol` (shipped with TeX Live; shapes and rare-character coverage are slightly weaker than Noto).
+- **Which files to upload to Overleaf:** prefer `dist/ucas-beamer-overleaf.zip` from `scripts/package-overleaf.ps1`; select XeLaTeX.
+- **`\verb` or code slides fail:** add `[fragile]` to the frame (`\begin{frame}[fragile]`).
+- **Divider pages have no page number:** this is intentional; `pagenumbers` only numbers content slides. Cover, overview, automatic/custom divider, Q&A and motto pages stay clean.
+- **How to disable automatic overview/divider pages:** use `sectiontoc=false` and `subsectiondivider=false`.
+
+## Typography and accessibility
+
+- The main palette targets WCAG AA contrast: `ucasgreen` and `ucasred` on white, and `ucasgold` on UCAS blue, are all at least 5:1.
+- `compact` sets body text to `\small` and nested lists to `\footnotesize`; omit it for large rooms or low-quality projectors.
 
 ## Asset rights and license
 
