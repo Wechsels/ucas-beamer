@@ -1,6 +1,8 @@
 # UCAS Beamer 使用范围与来源 / Rights and credits
 
-**[UCAS Beamer](https://github.com/Wechsels/ucas-beamer) © 2026 Wechsels** `n[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) · [许可全文 / Legal code](LICENSE.md)
+**[UCAS Beamer](https://github.com/Wechsels/ucas-beamer) © 2026 Wechsels**
+
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) · [许可全文 / Legal code](LICENSE.md)
 
 ## 许可范围
 

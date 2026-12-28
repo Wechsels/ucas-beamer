@@ -1,6 +1,6 @@
 # 经典 Beamer 主题
 
-[返回下载页](../README.md) · [中文示例](../pre-zh.tex) · [英文指南 PDF](../assets/ucas-beamer-template.pdf)
+[返回下载页](../README.md) · [中文示例](./pre-zh.tex) · [英文指南 PDF](../assets/ucas-beamer-template.pdf)
 
 以下选项适用于经典 `ucas.sty`。新模板请加载 `ucasdeck.sty`，使用 XeLaTeX 编译。
 
@@ -43,7 +43,7 @@
 
 需要固定字体时使用 `cjkfont=fandol`（也可选 `auto`、`songti`、`simsun`、`noto`）。Fandol 随 TeX Live 提供，并已启用 ActualText，PDF 文字仍可搜索/复制；它的字形与宋体略有差异，生僻字覆盖不如 Noto Serif CJK SC。
 
-完整中文示例见 [pre-zh.tex](../pre-zh.tex)。
+完整中文示例见 [pre-zh.tex](./pre-zh.tex)。
 
 ## 主题选项
 

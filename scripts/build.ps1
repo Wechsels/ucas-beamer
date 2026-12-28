@@ -205,7 +205,7 @@ function Invoke-DeckBuild {
     New-Item -ItemType Directory -Force -Path $folder | Out-Null
     Invoke-Latexmk $Name @(
         '-norc', '-xelatex', '-file-line-error', '-interaction=nonstopmode',
-        '-halt-on-error', "-outdir=$folder", "$Name.tex")
+        '-halt-on-error', "-outdir=$folder", "templates/$($Name -replace '-(zh|en)$','')/$Name.tex")
     $problems = Select-String -LiteralPath "$folder/$Name.log" -Pattern 'Missing character:|Overfull \\[hv]box'
     if ($problems) {
         $problems | ForEach-Object { Write-Warning $_.Line }
@@ -214,7 +214,7 @@ function Invoke-DeckBuild {
 }
 
 function Invoke-Decks {
-    foreach ($type in 'campus', 'research', 'course') {
+    foreach ($type in (Get-ChildItem templates/*/style.json | ForEach-Object { $_.Directory.Name })) {
         foreach ($language in 'zh', 'en') {
             Invoke-DeckBuild "$type-$language"
         }
@@ -244,22 +244,22 @@ try {
         'en' {
             Invoke-Latexmk 'English example (XeLaTeX)' @(
                 '-norc', '-xelatex', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/en', 'pre.tex')
+                '-outdir=build/en', 'docs/pre.tex')
         }
         'zh' {
             Invoke-Latexmk 'Chinese example (XeLaTeX)' @(
                 '-norc', '-xelatex', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/zh', 'pre-zh.tex')
+                '-outdir=build/zh', 'docs/pre-zh.tex')
         }
         'pdf' {
             Invoke-Latexmk 'English example (PDFLaTeX)' @(
                 '-norc', '-pdf', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/pdf', 'pre.tex')
+                '-outdir=build/pdf', 'docs/pre.tex')
         }
         'lua' {
             Invoke-Latexmk 'English example (LuaLaTeX)' @(
                 '-norc', '-lualatex', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/lua', 'pre.tex')
+                '-outdir=build/lua', 'docs/pre.tex')
         }
         'options' {
             Invoke-Latexmk 'Option smoke test (XeLaTeX)' @(
@@ -277,16 +277,16 @@ try {
             Invoke-BlankTests
             Invoke-Latexmk 'English example (XeLaTeX)' @(
                 '-norc', '-xelatex', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/en', 'pre.tex')
+                '-outdir=build/en', 'docs/pre.tex')
             Invoke-Latexmk 'Chinese example (XeLaTeX)' @(
                 '-norc', '-xelatex', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/zh', 'pre-zh.tex')
+                '-outdir=build/zh', 'docs/pre-zh.tex')
             Invoke-Latexmk 'English example (PDFLaTeX)' @(
                 '-norc', '-pdf', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/pdf', 'pre.tex')
+                '-outdir=build/pdf', 'docs/pre.tex')
             Invoke-Latexmk 'English example (LuaLaTeX)' @(
                 '-norc', '-lualatex', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/lua', 'pre.tex')
+                '-outdir=build/lua', 'docs/pre.tex')
             Invoke-Latexmk 'Option smoke test (XeLaTeX)' @(
                 '-norc', '-xelatex', '-interaction=nonstopmode', '-halt-on-error',
                 '-outdir=build/options', 'tests/options.tex')

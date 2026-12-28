@@ -35,3 +35,5 @@ assets/*
 !assets/ucas-beamer-overleaf.zip
 ~$*.pptx
 __pycache__/
+
+!templates/*/*.pdf

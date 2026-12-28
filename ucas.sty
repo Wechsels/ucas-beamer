@@ -719,4 +719,11 @@
 
 \makeatother
 
+\providecommand{\UCASblank}[1][marked]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \ifstrequal{#1}{dark}{\fill[ucasblue](current page.south west)rectangle(current page.north east);}
+      {\fill[white](current page.south west)rectangle(current page.north east);}
+    \ifstrequal{#1}{marked}{\node[anchor=north east,inner sep=4mm]at(current page.north east){\pgfuseimage{colorlogosmall}};}{}
+  \end{tikzpicture}%
+  \ifstrequal{#1}{dark}{\color{white}}{}}
 \endinput

@@ -172,7 +172,7 @@
     \UCAStext[base east]{1238}{665}{19}{accent}{\bfseries\insertframenumber}
   \end{ucascanvas}}
 % Use inside a plain, unnumbered frame. The overlay takes no space in the body.
-\newcommand{\UCASblank}[1][marked]{%
+\renewcommand{\UCASblank}[1][marked]{%
   \ifstrequal{#1}{dark}{\color{white}}{\color{ink}}%
   \nointerlineskip\hbox to 0pt{\begin{ucascanvas}
     \ifstrequal{#1}{marked}{%

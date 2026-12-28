@@ -4,7 +4,7 @@
 
 | Command | 作用 / Purpose |
 | --- | --- |
-| `pwsh -NoProfile -File scripts/build.ps1 -Target decks` | 编译六套示例至 `build/decks` · Build all six XeLaTeX decks |
+| `pwsh -NoProfile -File scripts/build.ps1 -Target decks` | 编译全部示例至 `build/decks` · Build all XeLaTeX decks |
 | `pwsh -NoProfile -File scripts/build.ps1 -Target blank` | 测试三类空白版式和编号 · Check blank frames and numbering |
 | `pwsh -NoProfile -File scripts/build.ps1 -Target all` | 同时检查经典指南及选项矩阵 · Also run the classic guides and option matrix |
 | `pwsh -NoProfile -File scripts/package-overleaf.ps1` | 打包至 `dist/ucas-beamer-overleaf.zip` · Package the Overleaf project |
@@ -14,11 +14,13 @@
 
 ## 文件关系 / File map
 
-- `campus-*.tex`, `research-*.tex`, `course-*.tex` load `ucasdeck.sty` and `ucas.sty`. Use the matching source directly. All six examples use XeLaTeX, 16:9 and UTF-8.
-- `figures/diffraction.tex` defines the Bragg diagram and plots. For an initial position $x=2\theta_0$ in degrees and a relative spacing change $e$, the exact shift in degrees is $2\arcsin(\sin(x/2)/(1+e))-x$, with trigonometric functions evaluated in degrees. `figures/peaks.csv` stores the shifts at 0.5% and 1.0% and the absolute linearisation error at 1.0%. The sign convention is final minus initial.
-- `figures/shadows.tex` draws two similar triangles at different scales. The coursework example uses $H=S h/s$.
-- `powerpoint/` holds the editable masters, sample slides and embedded calculations. PowerPoint and Beamer are separate authoring formats. Changes to one file do not rewrite its counterpart.
-- `assets/previews/` holds PDFs from XeLaTeX and image grids from PowerPoint. Refresh them after changing content. Use `-OutputPath assets/ucas-beamer-overleaf.zip` to rebuild the tracked ZIP.
+每种风格独占 `templates/<id>/`，放置 `style.json` 和 `<id>-{zh,en}.{tex,pptx,pdf}`。默认版直接加载 `ucas.sty`，其他三版通过 `ucasdeck.sty` 加载它。共享图表、照片与校标分别在 `figures/`、`gallery/`、`src/UCAS/`。PPT 与 TeX 独立编辑。
+
+## 新增风格 / Adding a style
+
+1. Copy `templates/default/` to a new lowercase ID, rename all six files and edit both languages. Set the display names, order, page count, theme colour and native object counts in `style.json`. Keep the three blank layouts. Use shared assets or register new dependencies in the packager and verifier.
+2. Run the decks target from the root. Copy the new PDFs from `build/decks/` into the style directory. Example: `latexmk -norc -xelatex -outdir=build/decks templates/default/default-en.tex`.
+3. Run `python scripts/catalog.py` (PyMuPDF) to regenerate both READMEs, cover images and the bilingual Pages gallery. Run `pwsh -File scripts/package-overleaf.ps1 -OutputPath assets/ucas-beamer-overleaf.zip` and `python scripts/verify.py`. The scripts discover styles by manifest.
 
 ## 发布前检查 / Before publishing
 

@@ -1,6 +1,6 @@
 # Classic Beamer guide
 
-[Back to downloads](../README_EN.md) · [English example](../pre.tex) · [PDF](../assets/ucas-beamer-template.pdf)
+[Back to downloads](../README_EN.md) · [English example](./pre.tex) · [PDF](../assets/ucas-beamer-template.pdf)
 
 The classic `ucas.sty` package retains the following options. For the new decks, use `ucasdeck.sty` and XeLaTeX.
 
@@ -43,7 +43,7 @@ The `zh` mode automatically selects Songti SC, SimSun, Noto Serif CJK SC or the 
 
 Use `cjkfont=fandol` to force a font (also accepts `auto`, `songti`, `simsun` and `noto`). Fandol ships with TeX Live and ActualText is enabled, so PDF text remains searchable; its shapes differ slightly from Songti and it covers fewer rare characters than Noto Serif CJK SC.
 
-See [pre-zh.tex](../pre-zh.tex) for the complete Chinese example.
+See [pre-zh.tex](./pre-zh.tex) for the complete Chinese example.
 
 ## Theme options
 

@@ -1,0 +1,49 @@
+%! TeX program = xelatex
+\documentclass{beamer}
+\usepackage[zh,compact,sectiontoc=false]{ucas}
+\title{校园建筑中的光与影}
+\subtitle{从一面砖墙观察日照变化}
+\author{Wechsels}
+\institute{中国科学院大学}
+\date{2026}
+\begin{document}
+\maketitle
+
+{\themecolor{colorbg}
+\begin{frame}{观察提纲}
+  \begin{itemize}
+    \item 窗洞与墙面
+    \item 固定机位拍摄
+    \item 阴影边界的变化
+  \end{itemize}
+\end{frame}}
+
+\begin{frame}{哪些地方挡住了阳光？}
+  \begin{columns}[c,onlytextwidth]
+    \column{.49\textwidth}
+    \includegraphics[width=\linewidth]{gallery/brick.jpg}
+    \column{.46\textwidth}
+    \textbf{窗框与墙面}\par 窗框退入墙体，窗洞侧壁在玻璃上投下阴影。
+
+    \medskip\textbf{墙面的转角}\par 相邻墙面朝向不同，同一时刻的亮度也不同。
+  \end{columns}
+\end{frame}
+
+\begin{frame}{怎样比较两次拍摄的结果？}
+  \begin{itemize}
+    \item 站在同一位置，保持焦距和取景范围不变。
+    \item 记录拍摄时间和天气，选取同一扇窗作为参照。
+    \item 对齐窗框，数一数阴影边界移动了几排砖。
+  \end{itemize}
+\end{frame}
+
+{\themecolor{colorbg}
+\begin{frame}{一张照片能告诉我们什么？}
+  \large 它能显示阴影的位置。要判断移动方向，还需要另一时刻的照片。
+\end{frame}}
+
+% marked / white / dark
+% \begin{frame}[plain,noframenumbering]
+%   \UCASblank[marked]
+% \end{frame}
+\end{document}

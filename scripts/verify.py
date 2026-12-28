@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import io
 import math
 import posixpath
@@ -11,12 +12,15 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = {"campus": 6, "research": 7, "course": 8}
+STYLES = {p.parent.name: json.loads(p.read_text("utf8")) for p in (ROOT / "templates").glob("*/style.json")}
+if not {"default", "research", "course", "campus"} <= STYLES.keys():
+    raise ValueError("Missing built-in style")
+PAGES = {k: v["pages"] for k, v in STYLES.items()}
 BLANKS = {
     "zh": ("空白 · 仅校标", "空白 · 纯白", "空白 · 纯主题色"),
     "en": ("Blank · Seal only", "Blank · White", "Blank · Theme colour"),
 }
-ACCENT = {"campus": "063F91", "research": "174994", "course": "0E5259"}
+ACCENT = {k: v["accent"] for k, v in STYLES.items()}
 
 
 def require(test, reason):
@@ -43,7 +47,7 @@ def targets(z):
 
 
 def inspect_pptx(code, kind, lang):
-    with zipfile.ZipFile(ROOT / "powerpoint" / (code + ".pptx")) as z:
+    with zipfile.ZipFile(ROOT / "templates" / kind / (code + ".pptx")) as z:
         targets(z)
         names = z.namelist()
         root = ET.fromstring(z.read("ppt/presentation.xml"))
@@ -85,9 +89,7 @@ def inspect_pptx(code, kind, lang):
             charts += len(slide.findall(".//{*}chart"))
             tables += len(slide.findall(".//{*}tbl"))
             equations += len(slide.findall(".//{*}oMath"))
-        require((charts, tables, equations) == {
-            "campus": (0, 0, 0), "research": (4, 1, 4), "course": (0, 1, 4)
-        }[kind], f"{code} native objects {(charts, tables, equations)}")
+        require((charts, tables, equations) == tuple(STYLES[kind][key] for key in ("charts", "tables", "equations")), f"{code} native objects {(charts, tables, equations)}")
         books = [n for n in names if n.endswith(".xlsx")]
         require(len(books) == charts, f"{code} workbook count")
         for n in books:
@@ -101,10 +103,10 @@ def inspect_pptx(code, kind, lang):
 def inspect_archive():
     with zipfile.ZipFile(ROOT / "assets/ucas-beamer-overleaf.zip") as z:
         require(z.testzip() is None, "Damaged Overleaf archive")
-        expected = {"ucas.sty", "ucasdeck.sty", "main.tex", "README.txt", "pre.tex", "pre-zh.tex",
+        expected = {"ucas.sty", "ucasdeck.sty", "main.tex", "README.txt", "docs/pre.tex", "docs/pre-zh.tex",
                     "LICENSE.md", "NOTICE.md", "gallery/brick.jpg", "gallery/clock.jpg",
                     "gallery/science-art.jpg", "gallery/yanqihu.jpg"}
-        expected |= {f"{kind}-{lang}.tex" for kind in PAGES for lang in BLANKS}
+        expected |= {f"templates/{kind}/{kind}-{lang}.tex" for kind in PAGES for lang in BLANKS}
         expected |= {p.relative_to(ROOT).as_posix() for folder in ("figures", "src/UCAS")
                      for p in (ROOT / folder).iterdir() if p.suffix in (".tex", ".csv", ".png")}
         require(set(z.namelist()) == expected, "Overleaf files missing or unexpected")
@@ -120,11 +122,11 @@ def inspect_examples():
         for lang in BLANKS:
             code = f"{kind}-{lang}"
             inspect_pptx(code, kind, lang)
-            tex = (ROOT / (code + ".tex")).read_text(encoding="utf-8")
-            require(tex.count(r"\begin{frame}") - tex.count(r"% \begin{frame}") == count,
+            tex = (ROOT / "templates" / kind / (code + ".tex")).read_text(encoding="utf-8")
+            require(tex.count(r"\begin{frame}") - tex.count(r"% \begin{frame}") + tex.count(r"\maketitle") == count,
                     f"{code} TeX frame count")
             require(r"%   \UCASblank[marked]" in tex, f"{code} blank example")
-            pdf = ROOT / "assets/previews" / (code + ".pdf")
+            pdf = ROOT / "templates" / kind / (code + ".pdf")
             require(pdf.read_bytes().startswith(b"%PDF-"), str(pdf))
     with (ROOT / "figures/peaks.csv").open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -145,4 +147,4 @@ if __name__ == "__main__":
             and "Section 8 -- Interpretation." in licence, "CC BY-NC-ND 4.0 licence")
     inspect_archive()
     inspect_examples()
-    print("Verified all six examples and the Overleaf archive.")
+    print("Verified all examples and the Overleaf archive.")

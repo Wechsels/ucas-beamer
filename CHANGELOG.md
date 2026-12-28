@@ -2,6 +2,12 @@
 
 All notable changes to UCAS Beamer are documented here.
 
+## v2.1.0 — 2026-12-28
+
+- Added bilingual Default presentations and grouped editable files and previews under `templates/<style>/`.
+- Moved classic guides to `docs/`. Updated paths, discovery, gallery and Overleaf packaging.
+- Fixed stray newline markers in the diffraction diagram and credits.
+
 ## v2.0.0 — 2026-12-28
 
 - Added six PowerPoint decks and six matching XeLaTeX examples for campus outreach, research talks and group coursework, in Chinese and English.

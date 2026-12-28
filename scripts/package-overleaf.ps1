@@ -1,7 +1,7 @@
 #requires -Version 7.0
 <#
 .SYNOPSIS
-Build a self-contained bilingual project with six slide decks and both classic guides.
+Build a self-contained bilingual project with all slide decks and both classic guides.
 #>
 [CmdletBinding()]
 param([string]$OutputPath = 'dist/ucas-beamer-overleaf.zip')
@@ -12,42 +12,25 @@ $outFile = [IO.Path]::GetFullPath($OutputPath, $root)
 if ([IO.Path]::GetExtension($outFile) -ne '.zip') { throw 'Choose a .zip output file.' }
 
 $items = @(
-    'campus-zh.tex', 'campus-en.tex', 'research-zh.tex', 'research-en.tex',
-    'course-zh.tex', 'course-en.tex', 'ucas.sty', 'ucasdeck.sty',
-    'pre.tex', 'pre-zh.tex', 'LICENSE.md', 'NOTICE.md',
+    'ucas.sty', 'ucasdeck.sty',
+    'docs/pre.tex', 'docs/pre-zh.tex', 'LICENSE.md', 'NOTICE.md',
     'figures/diffraction.tex', 'figures/peaks.csv', 'figures/shadows.tex',
     'gallery/brick.jpg', 'gallery/clock.jpg', 'gallery/science-art.jpg', 'gallery/yanqihu.jpg',
     'src/UCAS/background.png', 'src/UCAS/photo-background.png',
     'src/UCAS/color-logo.png', 'src/UCAS/trans-logo.png',
     'src/UCAS/ucas-logo-blue.png', 'src/UCAS/ucas-logo-white.png'
 )
-$main = @'
-%! TeX program = xelatex
-% 请使用 XeLaTeX。替换下面文件名即可选择版本。
-% Compile with XeLaTeX. Keep exactly one input line.
-%   campus-zh.tex      campus-en.tex
-%   research-zh.tex    research-en.tex
-%   course-zh.tex      course-en.tex
-\input{research-zh.tex}
-'@
-$guide = @'
-UCAS Beamer 2.0
-https://github.com/Wechsels/ucas-beamer
-
-使用 XeLaTeX 编译 main.tex。把 input 中的文件名改为下面任意一个。
-Compile main.tex with XeLaTeX. Select one of the following in the input line.
-
-  国科大宣传    Campus        campus-zh.tex      campus-en.tex
-  科研汇报      Research      research-zh.tex    research-en.tex
-  课程小组汇报  Coursework    course-zh.tex      course-en.tex
-
-空白页示例位于每个文件末尾，默认注释。经典指南为 pre-zh.tex 和 pre.tex。
-Each source ends with a commented example of a blank slide.
-The classic guides are pre-zh.tex and pre.tex.
-
-Wechsels · CC BY-NC-ND 4.0 for original v2 contributions.
-See LICENSE.md and NOTICE.md. Third-party rights and earlier grants remain in force.
-'@
+$entries = foreach ($style in Get-ChildItem "$root/templates/*/style.json") {
+    $id = $style.Directory.Name
+    foreach ($lang in 'zh','en') { "templates/$id/$id-$lang.tex" }
+}
+$items += $entries
+$main = "% XeLaTeX / See README.txt for all paths" + [Environment]::NewLine + "\input{templates/default/default-zh.tex}"
+$guide = "UCAS Beamer 2.1 · Wechsels · See NOTICE.md and LICENSE.md
+使用 XeLaTeX 编译 main.tex。替换 input 中的路径来切换模板。
+Compile main.tex with XeLaTeX. Replace the input path to switch templates.
+Classic guides / 经典指南  docs/pre-zh.tex  docs/pre.tex
+" + ($entries -join [Environment]::NewLine)
 $utf8 = [Text.UTF8Encoding]::new($false)
 $contents = [ordered]@{ 'main.tex' = $utf8.GetBytes($main); 'README.txt' = $utf8.GetBytes($guide) }
 foreach ($name in $items) {
