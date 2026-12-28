@@ -14,8 +14,8 @@ if ([IO.Path]::GetExtension($outFile) -ne '.zip') { throw 'Choose a .zip output 
 $items = @(
     'ucas.sty', 'ucasdeck.sty',
     'docs/pre.tex', 'docs/pre-zh.tex', 'LICENSE.md', 'NOTICE.md',
-    'figures/diffraction.tex', 'figures/peaks.csv', 'figures/shadows.tex',
-    'gallery/brick.jpg', 'gallery/clock.jpg', 'gallery/science-art.jpg', 'gallery/yanqihu.jpg',
+    'src/figures/diffraction.tex', 'src/figures/peaks.csv', 'src/figures/shadows.tex',
+    'src/gallery/brick.jpg', 'src/gallery/clock.jpg', 'src/gallery/science-art.jpg', 'src/gallery/yanqihu.jpg',
     'src/UCAS/background.png', 'src/UCAS/photo-background.png',
     'src/UCAS/color-logo.png', 'src/UCAS/trans-logo.png',
     'src/UCAS/ucas-logo-blue.png', 'src/UCAS/ucas-logo-white.png'

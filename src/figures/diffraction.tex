@@ -71,9 +71,9 @@
    xlabel={\UCASlang{初始峰位}{Initial position} $2\theta_0$ ($^\circ$)},
    ylabel={\UCASlang{峰位变化}{Peak shift} $\Delta(2\theta)$ ($^\circ$)}]
  \addplot[secondcurve,line width=3\UCASu,mark=*,mark size=4.6\UCASu,mark repeat=2]
-   table[col sep=comma,x=angle,y=shift05]{figures/peaks.csv};
+   table[col sep=comma,x=angle,y=shift05]{src/figures/peaks.csv};
  \addplot[ucasblue,line width=3\UCASu,mark=square*,mark size=4.2\UCASu,mark repeat=2]
-   table[col sep=comma,x=angle,y=shift10]{figures/peaks.csv};
+   table[col sep=comma,x=angle,y=shift10]{src/figures/peaks.csv};
  \node[font=\UCASsize{23}{25},text=ucasblue] at (rel axis cs:.83,.85){$\varepsilon=0.5\%$};
  \node[font=\UCASsize{23}{25},text=ucasblue] at (rel axis cs:.61,.23){$\varepsilon=1.0\%$};
  \end{axis}
@@ -91,6 +91,6 @@
    every node near coord/.append style={font=\UCASsize{19}{20},text=ink}]
    \addplot[fill=ucasblue,draw=none,restrict x to domain=30:90,
       x filter/.expression={mod(x,15)==0 ? x : nan},unbounded coords=discard,filter discard warning=false]
-      table[col sep=comma,x=angle,y=err10]{figures/peaks.csv};
+      table[col sep=comma,x=angle,y=err10]{src/figures/peaks.csv};
  \end{axis}
  \end{tikzpicture}}

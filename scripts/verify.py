@@ -84,6 +84,8 @@ def inspect_pptx(code, kind, lang):
         for p in range(1, PAGES[kind] + 1):
             slide = ET.fromstring(z.read(f"ppt/slides/slide{p}.xml"))
             notes = ET.fromstring(z.read(f"ppt/notesSlides/notesSlide{p}.xml"))
+            require(not re.search(r"/main/(gallery|figures)/", "".join(notes.itertext())),
+                    f"{code} stale source link in notes {p}")
             require(len(notes.findall(".//{*}t")) >= 2, f"{code} missing notes {p}")
             require(slide.findall(".//{*}t"), f"{code} no editable text on {p}")
             charts += len(slide.findall(".//{*}chart"))
@@ -104,10 +106,10 @@ def inspect_archive():
     with zipfile.ZipFile(ROOT / "assets/ucas-beamer-overleaf.zip") as z:
         require(z.testzip() is None, "Damaged Overleaf archive")
         expected = {"ucas.sty", "ucasdeck.sty", "main.tex", "README.txt", "docs/pre.tex", "docs/pre-zh.tex",
-                    "LICENSE.md", "NOTICE.md", "gallery/brick.jpg", "gallery/clock.jpg",
-                    "gallery/science-art.jpg", "gallery/yanqihu.jpg"}
+                    "LICENSE.md", "NOTICE.md", "src/gallery/brick.jpg", "src/gallery/clock.jpg",
+                    "src/gallery/science-art.jpg", "src/gallery/yanqihu.jpg"}
         expected |= {f"templates/{kind}/{kind}-{lang}.tex" for kind in PAGES for lang in BLANKS}
-        expected |= {p.relative_to(ROOT).as_posix() for folder in ("figures", "src/UCAS")
+        expected |= {p.relative_to(ROOT).as_posix() for folder in ("src/figures", "src/UCAS")
                      for p in (ROOT / folder).iterdir() if p.suffix in (".tex", ".csv", ".png")}
         require(set(z.namelist()) == expected, "Overleaf files missing or unexpected")
         for name in expected - {"main.tex", "README.txt"}:
@@ -128,7 +130,7 @@ def inspect_examples():
             require(r"%   \UCASblank[marked]" in tex, f"{code} blank example")
             pdf = ROOT / "templates" / kind / (code + ".pdf")
             require(pdf.read_bytes().startswith(b"%PDF-"), str(pdf))
-    with (ROOT / "figures/peaks.csv").open(encoding="utf-8", newline="") as f:
+    with (ROOT / "src/figures/peaks.csv").open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     require([int(row["angle"]) for row in rows] == list(range(20, 101, 5)), "Peak positions")
     for row in rows:

@@ -119,7 +119,7 @@
 \themecolor{blue}
 \divider{ucasdeep}{ucaslight}{分隔页示例}
 \themecolor{white}
-\divider[gallery/brick.jpg][ucasblue]{ucaslightblue}{ucasgrey}{带图片的分隔页}
+\divider[src/gallery/brick.jpg][ucasblue]{ucaslightblue}{ucasgrey}{带图片的分隔页}
 
 \section{版式与主题}
 
@@ -163,7 +163,7 @@
 
 \begin{statement}[titlex=0.6\paperwidth, titley=0.5\paperheight,
   bodyy=1ex, bodyw=0.25\paperwidth,
-  image=gallery/brick.jpg, fullscreen]{整页背景}
+  image=src/gallery/brick.jpg, fullscreen]{整页背景}
   支撑文字放在标题下方。
 \end{statement}
 
@@ -183,14 +183,14 @@
   \end{block}
   \begin{block}{自定义封面插图}
     \begin{lstlisting}[language=TeX,numbers=none]
-\titleimage{gallery/brick.jpg}          % 右侧插图
+\titleimage{src/gallery/brick.jpg}          % 右侧插图
 \titleimage*{src/UCAS/background.png} % 整页背景
     \end{lstlisting}
   \end{block}
 \end{frame}
 
 \section{封面变体}
-{\title{侧边插图封面}\subtitle{}\titleimage{gallery/brick.jpg}\maketitle}
+{\title{侧边插图封面}\subtitle{}\titleimage{src/gallery/brick.jpg}\maketitle}
 {\title{整页背景封面}\subtitle{}\titleimage*{src/UCAS/background.png}\maketitle}
 
 \begin{frame}[fragile]{文字辅助命令}

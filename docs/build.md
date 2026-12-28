@@ -14,7 +14,7 @@
 
 ## 文件关系 / File map
 
-每种风格独占 `templates/<id>/`，放置 `style.json` 和 `<id>-{zh,en}.{tex,pptx,pdf}`。默认版直接加载 `ucas.sty`，其他三版通过 `ucasdeck.sty` 加载它。共享图表、照片与校标分别在 `figures/`、`gallery/`、`src/UCAS/`。PPT 与 TeX 独立编辑。
+每种风格独占 `templates/<id>/`，放置 `style.json` 和 `<id>-{zh,en}.{tex,pptx,pdf}`。默认版直接加载 `ucas.sty`，其他三版通过 `ucasdeck.sty` 加载它。共享图表、照片与校标分别在 `src/figures/`、`src/gallery/`、`src/UCAS/`。PPT 与 TeX 独立编辑。
 
 ## 新增风格 / Adding a style
 

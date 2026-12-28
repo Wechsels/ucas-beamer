@@ -204,12 +204,12 @@ content...
 \usepackage{graphicx}
 % ...
 \includegraphics[width=\textwidth]
-{gallery/brick.jpg}
+{src/gallery/brick.jpg}
         \end{lstlisting}
       \end{block}
     \end{column}
     \begin{column}{0.3\textwidth}
-      \includegraphics[width=\textwidth]{gallery/brick.jpg}
+      \includegraphics[width=\textwidth]{src/gallery/brick.jpg}
     \end{column}
   \end{columns}
 \end{frame}
@@ -305,7 +305,7 @@ content...
 \themecolor{blue}
 \divider{ucasdeep}{ucaslight}{Divider Page Example}
 \themecolor{white}
-\divider[gallery/brick.jpg][ucasblue]{ucaslightblue}{ucasgrey}{Divider Page Example with figure and theme swap}
+\divider[src/gallery/brick.jpg][ucasblue]{ucaslightblue}{ucasgrey}{Divider Page Example with figure and theme swap}
 
 \begin{frame}[fragile]{Statement slides}
   \begin{itemize}
@@ -335,7 +335,7 @@ content...
 
 \begin{statement}[titlex=0.6\paperwidth, titley=0.5\paperheight,
   bodyy=1ex, bodyw=0.25\paperwidth,
-  image=gallery/brick.jpg, fullscreen]{A bold claim}
+  image=src/gallery/brick.jpg, fullscreen]{A bold claim}
   Supporting text here.
 \end{statement}
 
@@ -351,17 +351,17 @@ content...
     \begin{column}{0.48\textwidth}
       The next two pages use these commands before \verb|\maketitle|:
       \begin{lstlisting}[language=TeX,numbers=none,basicstyle=\ttfamily\tiny]
-\titleimage{gallery/brick.jpg}
+\titleimage{src/gallery/brick.jpg}
 \titleimage*{src/UCAS/background.png}
       \end{lstlisting}
       Choose one, or omit both for the default UCAS cover.
     \end{column}
     \begin{column}{0.46\textwidth}
-      \includegraphics[width=\columnwidth]{gallery/brick.jpg}
+      \includegraphics[width=\columnwidth]{src/gallery/brick.jpg}
     \end{column}
   \end{columns}
 \end{frame}
-{\title{Side image}\subtitle{}\titleimage{gallery/brick.jpg}\maketitle}
+{\title{Side image}\subtitle{}\titleimage{src/gallery/brick.jpg}\maketitle}
 {\title{Full-page image}\subtitle{}\titleimage*{src/UCAS/background.png}\maketitle}
 
 \begin{frame}[fragile]{Language and typography options}
