@@ -84,7 +84,7 @@ def inspect_pptx(code, kind, lang):
         for p in range(1, PAGES[kind] + 1):
             slide = ET.fromstring(z.read(f"ppt/slides/slide{p}.xml"))
             notes = ET.fromstring(z.read(f"ppt/notesSlides/notesSlide{p}.xml"))
-            require(not re.search(r"/main/(gallery|figures)/", "".join(notes.itertext())),
+            require(not re.search(r"/main/(gallery|figures|sources)(/|\s|$)", "".join(notes.itertext())),
                     f"{code} stale source link in notes {p}")
             require(len(notes.findall(".//{*}t")) >= 2, f"{code} missing notes {p}")
             require(slide.findall(".//{*}t"), f"{code} no editable text on {p}")
@@ -102,15 +102,26 @@ def inspect_pptx(code, kind, lang):
         print(f"{code}   {PAGES[kind]} slides   {len(layouts)} layouts   {charts} charts")
 
 
+def inspect_links():
+    """Check relative documentation and gallery links, including image paths."""
+    pages = [*ROOT.glob("README*.md"), ROOT / "NOTICE.md",
+             *ROOT.glob("docs/**/*.md"), *ROOT.glob("docs/*.html")]
+    for page in pages:
+        content = page.read_text("utf8")
+        for link in re.findall(r'(?:\]\(|(?:src|href)=")([^)"#\s]+)', content):
+            if "://" in link:
+                continue
+            dest = (page.parent / link).resolve()
+            require(dest.is_relative_to(ROOT) and dest.exists(), f"{page.name}: missing {link}")
+
+
 def inspect_archive():
     with zipfile.ZipFile(ROOT / "assets/ucas-beamer-overleaf.zip") as z:
         require(z.testzip() is None, "Damaged Overleaf archive")
-        expected = {"ucas.sty", "ucasdeck.sty", "main.tex", "README.txt", "docs/pre.tex", "docs/pre-zh.tex",
-                    "LICENSE.md", "NOTICE.md", "src/gallery/brick.jpg", "src/gallery/clock.jpg",
-                    "src/gallery/science-art.jpg", "src/gallery/yanqihu.jpg"}
+        shared = json.loads((ROOT / "scripts/overleaf.json").read_text("utf8"))
+        require(len(set(shared)) == len(shared), "Duplicate Overleaf entry")
+        expected = set(shared) | {"main.tex", "README.txt"}
         expected |= {f"templates/{kind}/{kind}-{lang}.tex" for kind in PAGES for lang in BLANKS}
-        expected |= {p.relative_to(ROOT).as_posix() for folder in ("src/figures", "src/UCAS")
-                     for p in (ROOT / folder).iterdir() if p.suffix in (".tex", ".csv", ".png")}
         require(set(z.namelist()) == expected, "Overleaf files missing or unexpected")
         for name in expected - {"main.tex", "README.txt"}:
             original = (ROOT / name).read_bytes()
@@ -147,6 +158,7 @@ if __name__ == "__main__":
     require(licence.startswith("Attribution-NonCommercial-NoDerivatives 4.0 International")
             and "produce and reproduce, but not Share, Adapted Material" in licence
             and "Section 8 -- Interpretation." in licence, "CC BY-NC-ND 4.0 licence")
+    inspect_links()
     inspect_archive()
     inspect_examples()
     print("Verified all examples and the Overleaf archive.")

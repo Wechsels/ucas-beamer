@@ -19,6 +19,6 @@
 
 - **PowerPoint** 打开后另存副本。在「开始 → 新建幻灯片」中可选仅校标、纯白或纯主题色空白页。
 - **LaTeX** 将完整 ZIP 上传到 Overleaf，用 XeLaTeX 编译。在 `main.tex` 中切换路径，例如 `templates/research/research-zh.tex`。各示例末尾附有注释掉的空白页。
-- [经典主题指南](docs/classic-zh.md) · [构建与新增风格](docs/build.md)
+- [经典主题指南](docs/classic/guide-zh.md) · [构建与新增风格](docs/build.md)
 
 v2 原创部分采用 [CC BY-NC-ND 4.0](LICENSE.md)，许可不授权公开分享演绎作品。校标、照片、上游代码及旧版授权见 [NOTICE](NOTICE.md)。

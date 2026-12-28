@@ -238,28 +238,33 @@ function Invoke-BlankTests {
 
 Push-Location $repoRoot
 try {
-    switch ($Target) {
+    $steps = if ($Target -eq 'all') {
+        'decks', 'blank', 'en', 'zh', 'pdf', 'lua', 'options', 'matrix'
+    } else {
+        $Target
+    }
+    switch ($steps) {
         'decks' { Invoke-Decks }
         'blank' { Invoke-BlankTests }
         'en' {
             Invoke-Latexmk 'English example (XeLaTeX)' @(
                 '-norc', '-xelatex', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/en', 'docs/pre.tex')
+                '-outdir=build/en', 'docs/classic/pre.tex')
         }
         'zh' {
             Invoke-Latexmk 'Chinese example (XeLaTeX)' @(
                 '-norc', '-xelatex', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/zh', 'docs/pre-zh.tex')
+                '-outdir=build/zh', 'docs/classic/pre-zh.tex')
         }
         'pdf' {
             Invoke-Latexmk 'English example (PDFLaTeX)' @(
                 '-norc', '-pdf', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/pdf', 'docs/pre.tex')
+                '-outdir=build/pdf', 'docs/classic/pre.tex')
         }
         'lua' {
             Invoke-Latexmk 'English example (LuaLaTeX)' @(
                 '-norc', '-lualatex', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/lua', 'docs/pre.tex')
+                '-outdir=build/lua', 'docs/classic/pre.tex')
         }
         'options' {
             Invoke-Latexmk 'Option smoke test (XeLaTeX)' @(
@@ -271,26 +276,6 @@ try {
         }
         'overleaf' {
             & (Join-Path $PSScriptRoot 'package-overleaf.ps1')
-        }
-        'all' {
-            Invoke-Decks
-            Invoke-BlankTests
-            Invoke-Latexmk 'English example (XeLaTeX)' @(
-                '-norc', '-xelatex', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/en', 'docs/pre.tex')
-            Invoke-Latexmk 'Chinese example (XeLaTeX)' @(
-                '-norc', '-xelatex', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/zh', 'docs/pre-zh.tex')
-            Invoke-Latexmk 'English example (PDFLaTeX)' @(
-                '-norc', '-pdf', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/pdf', 'docs/pre.tex')
-            Invoke-Latexmk 'English example (LuaLaTeX)' @(
-                '-norc', '-lualatex', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/lua', 'docs/pre.tex')
-            Invoke-Latexmk 'Option smoke test (XeLaTeX)' @(
-                '-norc', '-xelatex', '-interaction=nonstopmode', '-halt-on-error',
-                '-outdir=build/options', 'tests/options.tex')
-            Invoke-Matrix
         }
     }
     Write-Host "Done: $Target" -ForegroundColor Green

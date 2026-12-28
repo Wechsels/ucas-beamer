@@ -1,6 +1,6 @@
 # 经典 Beamer 主题
 
-[返回下载页](../README.md) · [中文示例](./pre-zh.tex) · [英文指南 PDF](../assets/ucas-beamer-template.pdf)
+[返回下载页](../../README.md) · [中文示例](./pre-zh.tex) · [中文 PDF](pre-zh.pdf) · [英文 PDF](pre.pdf)
 
 以下选项适用于经典 `ucas.sty`。新模板请加载 `ucasdeck.sty`，使用 XeLaTeX 编译。
 
@@ -10,9 +10,9 @@
 
 | 选项 | 预览 | 适用场景 |
 |---|---|---|
-| `cover=sketch`（默认） | ![手绘封面](../assets/ucas-beamer-template-preview.png) | 课程汇报、组会、学术交流 |
-| `cover=minimal` | ![极简封面](../assets/cover-minimal-preview.png) | 正式评审、线上答辩、简洁报告 |
-| `cover=photo` | ![照片封面](../assets/cover-photo-preview.png) | 校园介绍、招生宣传、活动展示 |
+| `cover=sketch`（默认） | ![手绘封面](images/ucas-beamer-template-preview.png) | 课程汇报、组会、学术交流 |
+| `cover=minimal` | ![极简封面](images/cover-minimal-preview.png) | 正式评审、线上答辩、简洁报告 |
+| `cover=photo` | ![照片封面](images/cover-photo-preview.png) | 校园介绍、招生宣传、活动展示 |
 
 ```latex
 \usepackage[cover=minimal]{ucas} % 极简封面
@@ -25,7 +25,7 @@
 
 默认是 16:9、无页码；加入 `43` 和 `pagenumbers` 后即可切换为 4:3 并显示正文页码。
 
-![4:3 与页码预览](../assets/option-43-preview.png)
+![4:3 与页码预览](images/option-43-preview.png)
 
 ```latex
 \usepackage[43,pagenumbers]{ucas}
@@ -35,7 +35,7 @@
 
 `zh` 模式会自动选择 Songti SC、SimSun、Noto Serif CJK SC 或 TeX Live 自带的 Fandol，并同步设置中文无衬线和等宽字体。中文紧凑模式仍显示「目录」，不会混入英文 Outline。
 
-![中文页面预览](../assets/zh-preview.png)
+![中文页面预览](images/zh-preview.png)
 
 ```latex
 \usepackage[zh,compact,pagenumbers]{ucas}

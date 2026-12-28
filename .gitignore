@@ -21,18 +21,7 @@ dist/
 *.fls
 *.xdv
 # Keep the public preview and download list explicit.
-assets/*
-!assets/ucas-beamer-template.pdf
-!assets/ucas-beamer-template-preview.png
-!assets/ucas-beamer-pages-preview.png
-!assets/cover-minimal-preview.png
-!assets/cover-photo-preview.png
-!assets/option-43-preview.png
-!assets/zh-preview.png
-!assets/previews/
-!assets/previews/*.pdf
-!assets/previews/*.jpg
-!assets/ucas-beamer-overleaf.zip
+!docs/classic/*.pdf
 ~$*.pptx
 __pycache__/
 

@@ -1,0 +1,23 @@
+[
+  "LICENSE.md",
+  "NOTICE.md",
+  "docs/classic/pre-zh.tex",
+  "docs/classic/pre.tex",
+  "src/UCAS/background.png",
+  "src/UCAS/color-logo.png",
+  "src/UCAS/photo-background.png",
+  "src/UCAS/trans-logo.png",
+  "src/UCAS/ucas-logo-blue.png",
+  "src/UCAS/ucas-logo-white.png",
+  "src/figures/diffraction.tex",
+  "src/figures/peaks.csv",
+  "src/figures/shadows.tex",
+  "src/gallery/brick.jpg",
+  "src/gallery/clock.jpg",
+  "src/gallery/science-art.jpg",
+  "src/gallery/yanqihu.jpg",
+  "src/themes/ucas.tex",
+  "src/themes/ucasdeck.tex",
+  "ucas.sty",
+  "ucasdeck.sty"
+]

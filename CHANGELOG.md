@@ -2,6 +2,15 @@
 
 All notable changes to UCAS Beamer are documented here.
 
+## v2.1.2
+
+- Grouped theme implementations and original artwork under src, with stable package names.
+- Collected classic documentation and previews, unified archive dependencies and added release packaging.
+
+## v2.1.1
+
+- Moved photos and figures under src and updated PowerPoint credits.
+
 ## v2.1.0 — 2026-12-28
 
 - Added bilingual Default presentations and grouped editable files and previews under `templates/<style>/`.

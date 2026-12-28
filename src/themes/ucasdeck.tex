@@ -1,0 +1,335 @@
+\RequirePackage{iftex}
+\RequireXeTeX
+\RequirePackage{etoolbox}
+\newif\ifUCASChinese
+\newif\ifUCASPortable
+\newcommand{\UCASlayout}{research}
+\DeclareOption{campus}{\renewcommand{\UCASlayout}{campus}}
+\DeclareOption{research}{\renewcommand{\UCASlayout}{research}}
+\DeclareOption{course}{\renewcommand{\UCASlayout}{course}}
+\DeclareOption{zh}{\UCASChinesetrue}
+\DeclareOption{en}{\UCASChinesefalse}
+\DeclareOption{portable}{\UCASPortabletrue}
+\ProcessOptions\relax
+\ifUCASChinese
+  \PassOptionsToPackage{zh,cjkfont=fandol}{ucas}
+\else
+  \PassOptionsToPackage{en}{ucas}
+\fi
+\RequirePackage[169,sectiontoc=false,subsectiondivider=false,logo=none]{ucas}
+\RequirePackage{unicode-math}
+\usetikzlibrary{arrows.meta}
+\setmathfont{LibertinusMath-Regular.otf}
+\newcommand{\UCASlang}[2]{\ifUCASChinese#1\else#2\fi}
+\newcommand{\UCASiflayout}[3]{\ifdefstring{\UCASlayout}{#1}{#2}{#3}}
+\newfontfamily\UCASgeo{Montserrat-Medium.otf}[BoldFont=Montserrat-SemiBold.otf]
+\newfontfamily\UCASwide{Montserrat-ExtraBold.otf}[LetterSpace=-1.1]
+\newfontfamily\UCASyear{Montserrat-Regular.otf}[LetterSpace=-2]
+\newfontfamily\UCAScaps{Montserrat-SemiBold.otf}[LetterSpace=12]
+\newfontfamily\UCASlatin{LibertinusSans-Regular.otf}[BoldFont=LibertinusSans-Bold.otf]
+\ifUCASPortable\else
+  \IfFontExistsTF{Calibri}{\setsansfont{Calibri}}{}
+\fi
+\ifUCASChinese
+  \setCJKfamilyfont{ucasdisplay}{FandolSong-Bold.otf}[AutoFakeBold=1.65]
+  \newcommand{\UCASui}[1]{%
+    \setCJKfamilyfont{ucasui}{#1}[AutoFakeSlant=true]%
+    \renewcommand{\CJKsfdefault}{ucasui}}
+  \ifUCASPortable\else
+    \IfFontExistsTF{Noto Sans CJK SC}{%
+      \UCASui{Noto Sans CJK SC}}{%
+      \IfFontExistsTF{Microsoft YaHei}{%
+        \UCASui{Microsoft YaHei}}{%
+        \IfFontExistsTF{PingFang SC}{\UCASui{PingFang SC}}{}}}
+  \fi
+\fi
+\newcommand{\UCASdisplay}{\ifUCASChinese\CJKfamily{ucasdisplay}\else\rmfamily\bfseries\fi}
+\definecolor{ink}{HTML}{202C3A}
+\definecolor{muted}{HTML}{45596C}
+\definecolor{hairline}{HTML}{BBCFE2}
+\definecolor{hint}{HTML}{EAF2FB}
+\definecolor{campus}{HTML}{063F91}
+\definecolor{midnight}{HTML}{102F62}
+\definecolor{brick}{HTML}{AC4824}
+\definecolor{pine}{HTML}{0E5259}
+\definecolor{sand}{HTML}{F8F6F0}
+\definecolor{golden}{HTML}{FFBD79}
+\definecolor{palesky}{HTML}{BDDAFB}
+\colorlet{accent}{ucasblue}
+\colorlet{sheet}{white}
+\colorlet{dividerline}{hairline}
+\UCASiflayout{course}{\colorlet{accent}{pine}\colorlet{sheet}{sand}%
+  \colorlet{dividerline}{black!15!sand}}{}
+\UCASiflayout{campus}{\colorlet{accent}{campus}}{}
+\setbeamercolor{normal text}{fg=ink,bg=sheet}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamercolor{frametitle}{fg=accent}
+\setbeamercolor{alerted text}{fg=brick}
+\setbeamercolor{block title}{fg=accent,bg=hint}
+\setbeamercolor{block body}{fg=ink,bg=hint}
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{headline}{}
+\setbeamertemplate{background canvas}[default]
+\setbeamertemplate{navigation symbols}{}
+\AtBeginDocument{\usebeamercolor[fg]{normal text}}
+
+% A design unit is 1/1280 of a 16:9 slide, independent of the output resolution.
+\newdimen\UCASu
+\UCASu=\dimexpr\paperwidth/1280\relax
+\newcommand{\UCASsize}[2]{\fontsize{#1\UCASu}{#2\UCASu}\selectfont}
+\newenvironment{ucascanvas}{%
+  \begin{tikzpicture}[remember picture,overlay,x=\UCASu,y=-\UCASu,
+      inner sep=0pt,outer sep=0pt,shift={(current page.north west)}]%
+  \clip (0,0) rectangle (1280,720);
+}{\end{tikzpicture}}
+\newcommand{\UCAStext}[6][base west]{%
+  \node[anchor=#1,text=#5,font=\UCASsize{#4}{#4}] at (#2,#3) {#6};}
+\newcommand{\UCASline}[5][1]{\draw[draw=#5,line width=#1\UCASu] (#2,#3)--(#4,#3);}
+\newcommand{\UCASphoto}[4]{\node[anchor=north west] at (#1,#2){\includegraphics[width=#3\UCASu]{#4}};}
+\newcommand{\UCASarea}[4]{%
+  \node[anchor=north west,text width=#3\UCASu,align=left] at (#1,#2){\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000 #4\par};}
+\newcommand{\UCASbrand}[3]{\UCASphoto{#1}{#2}{#3}{\ucaslogoblue}}
+\newcommand{\UCASrevbrand}[3]{\UCASphoto{#1}{#2}{#3}{\ucaslogowhite}}
+\newcommand{\UCASfit}[2]{%
+  \begingroup
+    \sbox0{#2}\ifdim\wd0>#1\UCASu \resizebox{#1\UCASu}{!}{\usebox0}\else\usebox0\fi
+  \endgroup}
+\newcommand{\UCASnum}[1]{\ifnum#1<10 0\fi\number#1}
+\newcommand{\UCASsection}[2]{\def\UCASpart{#1}\def\UCASpartname{#2}}
+\UCASsection{}{}
+\newcommand{\UCAScoursehead}[3]{%
+  \UCAStext{64}{72}{24}{#1}{\UCASgeo\bfseries\UCASpart}
+  \UCAStext{122}{71}{22}{#2}{\bfseries\UCASpartname}
+  \UCAStext[base east]{1157}{71}{19}{#3}{\insertshorttitle}
+  \UCAStext[base east]{1216}{71}{19}{#3}{\UCASgeo\UCASnum{\value{framenumber}}}
+  \ifstrequal{#3}{sand}{\UCASline{64}{100}{1216}{sand!42!pine}}{\UCASline{64}{100}{1216}{dividerline}}}
+\newcommand{\UCASheader}{%
+  \UCASiflayout{course}{%
+    \UCAScoursehead{brick}{pine}{muted}
+    \UCAStext{62}{195}{\UCASlang{47}{44}}{pine}{\bfseries\UCASfit{1152}{\insertframetitle}}%
+  }{%
+    \UCASbrand{1030}{15}{211}
+    \UCAStext{38}{53}{\UCASlang{36}{39}}{accent}{\bfseries\UCASfit{960}{\insertframetitle}}
+    \UCASline[2]{38}{78}{1242}{accent}
+  }}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip\hbox to 0pt{\begin{ucascanvas}\UCASheader\end{ucascanvas}\hss}%
+  \UCASiflayout{course}{\vskip190\UCASu}{\vskip53\UCASu}%
+  \ifx\insertframesubtitle\@empty\else
+    {\UCASsize{23}{29}\color{muted}\insertframesubtitle\par}%
+  \fi}
+\UCASiflayout{course}{%
+  \setbeamersize{text margin left=64\UCASu,text margin right=64\UCASu}
+  \setbeamertemplate{footline}{\vspace*{26\UCASu}}
+}{%
+  \setbeamersize{text margin left=38\UCASu,text margin right=38\UCASu}
+  \setbeamertemplate{footline}{%
+    \hbox to 0pt{\begin{ucascanvas}
+      \fill[accent] (0,694) rectangle (1280,720);
+      \UCAStext[base east]{1238}{665}{19}{accent}{\bfseries\insertframenumber}
+    \end{ucascanvas}\hss}\vspace*{72\UCASu}}}
+\setbeamerfont{normal text}{size*={25\UCASu}{37\UCASu}}
+\setbeamerfont{itemize/enumerate body}{size*={25\UCASu}{37\UCASu}}
+\AtBeginEnvironment{beamer@framepauses}{\usebeamerfont{normal text}}
+\newcommand{\UCASsource}[1]{%
+  \begin{ucascanvas}
+    \UCAStext{38}{663}{17}{muted}{\UCASfit{1100}{#1}}
+  \end{ucascanvas}\ignorespaces}
+\newcommand{\UCASfinding}[1]{%
+  \begin{ucascanvas}
+    \fill[hint](38,550)rectangle(1242,625);
+    \UCAStext[base]{640}{596}{25}{accent}{\bfseries\UCASfit{1160}{#1}}
+  \end{ucascanvas}\ignorespaces}
+\newcommand{\UCASheading}[1]{{\color{accent}\bfseries\UCASsize{27}{35}#1\par}\smallskip}
+\newcommand{\UCAShighlight}[1]{{\color{accent}\bfseries #1}}
+\newcommand{\UCAScaption}[1]{{\color{muted}\UCASsize{20}{26}#1\par}}
+\newcommand{\UCAScite}{\href{https://dictionary.iucr.org/Bragg\%27s_law}{IUCr, \textit{Online Dictionary of Crystallography}, Bragg's law.}}
+\newcommand{\UCASresearchcover}{%
+  \begin{ucascanvas}
+    \UCASphoto{0}{0}{1280}{\ucasbackgroundPath}
+    \UCASbrand{75}{51}{351}
+    \UCAStext{72}{325}{61}{ucasblue}{\UCASdisplay\UCASfit{718}{\inserttitle}}
+    \UCAStext{76}{393}{32}{ink}{\UCASfit{700}{\insertsubtitle}}
+    \UCAStext{77}{529}{27}{ucasblue}{\bfseries\insertinstitute}
+    \UCAStext{77}{577}{24}{muted}{\UCASlatin\insertauthor\hspace{25\UCASu}\insertdate}
+  \end{ucascanvas}}
+\newcommand{\UCASagenda}[7]{%
+  \begin{ucascanvas}
+    \fill[accent](0,0) rectangle (366,720);
+    \UCASphoto{19}{19}{95}{\ucastranslogoPath}
+    \node[align=center,text width=320\UCASu,text=white] at (183,360) {\UCASsize{43}{54}\bfseries #1};
+    \UCAStext{435}{147}{33}{accent}{\bfseries #2}
+    \UCASarea{435}{185}{793}{\UCASsize{28}{36}#3}
+    \UCAStext{435}{319}{33}{accent}{\bfseries #4}
+    \UCASarea{435}{357}{793}{\UCASsize{28}{36}#5}
+    \UCAStext{435}{491}{33}{accent}{\bfseries #6}
+    \UCASarea{435}{529}{793}{\UCASsize{28}{36}#7}
+    \UCAStext[base east]{1238}{665}{19}{accent}{\bfseries\insertframenumber}
+  \end{ucascanvas}}
+% Use inside a plain, unnumbered frame. The overlay takes no space in the body.
+\renewcommand{\UCASblank}[1][marked]{%
+  \ifstrequal{#1}{dark}{\color{white}}{\color{ink}}%
+  \nointerlineskip\hbox to 0pt{\begin{ucascanvas}
+    \ifstrequal{#1}{marked}{%
+      \fill[sheet](0,0)rectangle(1280,720);
+      \UCASphoto{1178}{36}{61}{\ucascolorlogoPath}
+    }{\ifstrequal{#1}{white}{%
+      \fill[white](0,0)rectangle(1280,720);
+    }{\ifstrequal{#1}{dark}{%
+      \fill[accent](0,0)rectangle(1280,720);
+    }{\PackageError{ucasdeck}{Unknown blank layout '#1'}{Use marked, white or dark.}}}}
+  \end{ucascanvas}\hss}\ignorespaces}
+
+% A narrow evidence block, or a full-width table, can use this rule style.
+\newcommand{\UCASrows}{\UCASsize{23}{30}\arrayrulecolor{hairline}\renewcommand{\arraystretch}{1.55}}
+\newcommand{\UCASbody}[1]{{\UCASsize{25}{37}#1\par}}
+\newcommand{\UCASnote}[1]{%
+  \begingroup\setlength{\fboxsep}{16\UCASu}%
+  \colorbox{hint}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{accent}\bfseries\UCASsize{24}{33}#1}}%
+  \endgroup\par}
+
+% Campus layouts. Only the logotype and the large UCAS masthead are fixed.
+\newcommand{\UCAScampuscover}[2]{%
+  \begin{ucascanvas}
+    \UCASphoto{0}{-301}{1280}{src/gallery/science-art.jpg}
+    % The clip follows the actual roofline. Keep it paired with this photo.
+    \begin{scope}
+      \clip (0,0)--(0,650)--(385,650)--(387,578)--(432,557)--(513,556)
+        --(516,330)--(524,328)--(547,336)--(547,317)--(556,309)--(695,356)
+        --(744,331)--(758,335)--(758,360)--(788,347)--(801,351)--(801,388)
+        --(819,395)--(822,575)--(899,571)--(960,593)--(962,660)
+        --(1280,660)--(1280,0)--cycle;
+      \UCAStext{37}{462}{112}{white}{\UCASwide\resizebox{1193\UCASu}{!}{UCAS}}
+    \end{scope}
+    \UCASbrand{59}{45}{265}
+    \UCAStext[base east]{1221}{85}{28}{midnight}{\bfseries #1}
+    \UCAStext{60}{636}{25}{white}{\bfseries #2}
+  \end{ucascanvas}}
+
+% A photograph in the right half and a heading aligned with the timeline.
+\newcommand{\UCAShistory}[9]{%
+  \begin{ucascanvas}
+    \fill[sand] (0,0) rectangle (1280,720);
+    \begin{scope}\clip(671,0) rectangle (1280,720);
+      \UCASphoto{622}{-3}{1290}{#1}
+    \end{scope}
+    \UCAStext{64}{72}{21}{campus}{\bfseries #2}
+    \UCAStext[base east]{610}{71}{15}{campus}{\UCAScaps\UCASlang{HISTORY}{UCAS}}
+    \UCASline{64}{99}{610}{campus}
+    \UCAStext{60}{292}{210}{campus}{\UCASyear #3}
+    \UCAStext{67}{359}{30}{ink}{\bfseries\UCASfit{555}{#4}}
+    \UCASarea{67}{392}{552}{\UCASsize{24}{35}#5}
+    \UCASline{65}{510}{610}{black!18!sand}
+    \UCAStext{65}{567}{37}{brick}{\UCASgeo\bfseries #6}
+    \UCAStext{203}{565}{24}{ink}{\UCASfit{416}{#7}}
+    \UCASline{65}{602}{610}{black!18!sand}
+    \UCAStext{65}{657}{37}{brick}{\UCASgeo\bfseries #8}
+    \UCAStext{203}{655}{24}{ink}{\UCASfit{416}{#9}}
+  \end{ucascanvas}}
+
+\newcommand{\UCASpanorama}[5]{%
+  \begin{ucascanvas}
+    \fill[campus](0,0) rectangle(1280,720);
+    \begin{scope}\clip (0,0) rectangle (1280,490);
+      \UCASphoto{0}{-228}{1280}{#1}
+    \end{scope}
+    \UCAStext{57}{585}{63}{white}{\UCASdisplay\UCASfit{492}{#2}}
+    \UCAStext{61}{647}{18}{palesky}{\UCAScaps #3}
+    \UCASarea{604}{539}{620}{\color{white}\UCASsize{27}{42}#4}
+    \UCAStext[base east]{1223}{692}{15}{palesky}{\UCASgeo #5}
+  \end{ucascanvas}}
+
+\newcommand{\UCASnumbers}[8]{%
+  \begin{ucascanvas}
+    \fill[campus](0,0) rectangle(1280,720);
+    \UCASrevbrand{62}{47}{277}
+    \UCAStext[base east]{1219}{83}{18}{white}{\UCAScaps #1}
+    \UCAStext{53}{308}{118}{white}{\UCASdisplay\UCASfit{1150}{#2}}
+    \UCASarea{65}{364}{1140}{\color{white}\UCASsize{31}{48}#3}
+    \UCASline{65}{526}{1217}{palesky}
+    \UCAStext{66}{617}{60}{white}{\UCASgeo\bfseries #4}
+    \UCAStext{341}{614}{24}{white}{#5}
+    \UCAStext{671}{617}{60}{white}{\UCASgeo\bfseries #6}
+    \UCAStext{918}{614}{24}{white}{#7}
+    \UCAStext{66}{679}{18}{palesky}{#8}
+  \end{ucascanvas}}
+
+\newcommand{\UCASfeature}[7]{%
+  \begin{ucascanvas}
+    \fill[sand](0,0)rectangle(1280,720);
+    \begin{scope}\clip(0,0)rectangle(536,720);
+      \UCASphoto{-70}{-213}{676}{#1}
+    \end{scope}
+    \UCAStext{601}{83}{18}{brick}{\UCAScaps #2}
+    \UCASline{602}{113}{1218}{brick}
+    \UCAStext{598}{226}{55}{campus}{\UCASdisplay\UCASfit{622}{#3}}
+    \UCASarea{603}{285}{604}{\UCASsize{27}{42}#4}
+    \UCAStext{603}{464}{30}{brick}{\bfseries #5}
+    \UCASarea{603}{501}{605}{\UCASsize{25}{38}#6}
+    \UCAStext{603}{667}{17}{muted}{#7}
+  \end{ucascanvas}}
+
+\newcommand{\UCASvisit}[5]{%
+  \begin{ucascanvas}
+    \UCASphoto{0}{0}{1280}{\ucasbackgroundPath}
+    \UCASbrand{67}{51}{295}
+    \UCAStext{62}{300}{73}{campus}{\UCASdisplay\UCASfit{690}{#1}}
+    \UCAStext{68}{390}{29}{ink}{#2}
+    \UCASline{69}{461}{695}{hairline}
+    \UCAStext{69}{523}{27}{campus}{\bfseries #3}
+    \UCAStext{69}{582}{27}{campus}{\bfseries #4}
+    \UCAStext{69}{666}{19}{muted}{#5}
+  \end{ucascanvas}}
+
+% The arched crop repeats the shape of the opening in the Science and Art Building.
+\newcommand{\UCAScoursecover}[3]{%
+  \begin{ucascanvas}
+    \begin{scope}
+      \clip (667,661)--(667,332) arc[start angle=180,end angle=0,radius=274\UCASu]--(1215,661)--cycle;
+      \UCASphoto{339}{-41}{990}{#1}
+    \end{scope}
+    \UCASbrand{67}{59}{272}
+    \UCAStext{68}{\UCASlang{262}{219}}{25}{brick}{\bfseries #2}
+    \node[anchor=west,align=left,text=pine,text width=573\UCASu] at (63,349) {%
+      \UCASsize{\UCASlang{80}{65}}{\UCASlang{99}{76}}\bfseries\raggedright\inserttitle\par};
+    \UCAStext{68}{\UCASlang{455}{485}}{31}{ink}{\UCASfit{550}{\insertsubtitle}}
+    \UCAStext{70}{627}{29}{pine}{\bfseries\insertauthor}
+    \UCAStext{237}{626}{23}{muted}{\insertdate}
+    \UCAStext[base east]{1214}{691}{14}{muted}{\UCASgeo #3}
+  \end{ucascanvas}}
+
+\newcommand{\UCASgroup}[4]{%
+  \UCASline{65}{#1}{1214}{dividerline}
+  \begin{scope}[shift={(0,#1)}]
+    \UCAStext{67}{65}{29}{brick}{\bfseries #2}
+    \UCAStext{325}{65}{28}{pine}{\bfseries #3}
+    \UCASarea{629}{37}{581}{\UCASsize{25}{34}#4}
+  \end{scope}}
+
+\newcommand{\UCASobservation}[5]{%
+  \begin{ucascanvas}
+    \begin{scope}
+      \clip(65,254) rectangle(751,655);
+      \UCASphoto{58}{249}{730}{#1}
+    \end{scope}
+    \UCAStext{817}{320}{30}{brick}{\bfseries\UCASfit{398}{#2}}
+    \UCASarea{817}{354}{402}{\UCASsize{26}{40}#3}
+    \UCAStext{817}{520}{30}{pine}{\bfseries\UCASfit{398}{#4}}
+    \UCASarea{817}{554}{402}{\UCASsize{26}{40}#5}
+  \end{ucascanvas}}
+
+\newcommand{\UCASdiscussion}[5]{%
+  \begin{ucascanvas}
+    \fill[pine](0,0)rectangle(1280,720);
+    \UCAScoursehead{golden}{sand}{sand}
+    \UCAStext{61}{288}{54}{sand}{\bfseries\UCASfit{712}{#2}}
+    \UCAStext{61}{395}{78}{golden}{\UCASgeo\bfseries #3}
+    \UCAStext{61}{506}{48}{sand}{\bfseries\UCASfit{712}{#4}}
+    \UCASarea{65}{620}{711}{\UCASsize{24}{32}\color{sand}#5}
+    \begin{scope}
+      \clip(814,644)--(814,375)arc[start angle=180,end angle=0,radius=200\UCASu]--(1214,644)--cycle;
+      \UCASphoto{789}{43}{448}{#1}
+    \end{scope}
+  \end{ucascanvas}}
+\endinput

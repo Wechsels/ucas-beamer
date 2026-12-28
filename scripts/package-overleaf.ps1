@@ -11,15 +11,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $outFile = [IO.Path]::GetFullPath($OutputPath, $root)
 if ([IO.Path]::GetExtension($outFile) -ne '.zip') { throw 'Choose a .zip output file.' }
 
-$items = @(
-    'ucas.sty', 'ucasdeck.sty',
-    'docs/pre.tex', 'docs/pre-zh.tex', 'LICENSE.md', 'NOTICE.md',
-    'src/figures/diffraction.tex', 'src/figures/peaks.csv', 'src/figures/shadows.tex',
-    'src/gallery/brick.jpg', 'src/gallery/clock.jpg', 'src/gallery/science-art.jpg', 'src/gallery/yanqihu.jpg',
-    'src/UCAS/background.png', 'src/UCAS/photo-background.png',
-    'src/UCAS/color-logo.png', 'src/UCAS/trans-logo.png',
-    'src/UCAS/ucas-logo-blue.png', 'src/UCAS/ucas-logo-white.png'
-)
+$items = @(Get-Content -LiteralPath "$PSScriptRoot/overleaf.json" -Raw | ConvertFrom-Json)
 $entries = foreach ($style in Get-ChildItem "$root/templates/*/style.json") {
     $id = $style.Directory.Name
     foreach ($lang in 'zh','en') { "templates/$id/$id-$lang.tex" }
@@ -29,7 +21,7 @@ $main = "% XeLaTeX / See README.txt for all paths" + [Environment]::NewLine + "\
 $guide = "UCAS Beamer 2.1 · Wechsels · See NOTICE.md and LICENSE.md
 使用 XeLaTeX 编译 main.tex。替换 input 中的路径来切换模板。
 Compile main.tex with XeLaTeX. Replace the input path to switch templates.
-Classic guides / 经典指南  docs/pre-zh.tex  docs/pre.tex
+Classic guides / 经典指南  docs/classic/pre-zh.tex  docs/classic/pre.tex
 " + ($entries -join [Environment]::NewLine)
 $utf8 = [Text.UTF8Encoding]::new($false)
 $contents = [ordered]@{ 'main.tex' = $utf8.GetBytes($main); 'README.txt' = $utf8.GetBytes($guide) }

@@ -19,6 +19,6 @@ Presentation templates for UCAS · Unofficial bilingual PowerPoint and LaTeX Bea
 
 - **PowerPoint** Save a copy. Under Home → New Slide, choose a seal-only, white or solid theme-colour layout.
 - **LaTeX** Upload the ZIP to Overleaf and use XeLaTeX. Set the path in `main.tex` to e.g. `templates/research/research-en.tex`. Uncomment the last frame for a blank slide.
-- [Classic theme guide](docs/classic-en.md) · [Build and add styles](docs/build.md)
+- [Classic theme guide](docs/classic/guide-en.md) · [Build and add styles](docs/build.md)
 
 Original v2 contributions use [CC BY-NC-ND 4.0](LICENSE.md). The licence does not permit public sharing of adaptations. See [NOTICE](NOTICE.md) for marks, photos, upstream code and earlier grants.

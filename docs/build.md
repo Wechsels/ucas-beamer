@@ -16,11 +16,22 @@
 
 每种风格独占 `templates/<id>/`，放置 `style.json` 和 `<id>-{zh,en}.{tex,pptx,pdf}`。默认版直接加载 `ucas.sty`，其他三版通过 `ucasdeck.sty` 加载它。共享图表、照片与校标分别在 `src/figures/`、`src/gallery/`、`src/UCAS/`。PPT 与 TeX 独立编辑。
 
+| 路径 | 维护内容 |
+| --- | --- |
+| `src/themes/` | 主题实现。保留根目录的两个同名 .sty 入口，编译时须同时保留 src。 |
+| `src/originals/` | 建筑原图和素描。模板使用处理后的素材，原图不进入 Overleaf 包。 |
+| `docs/classic/` | [中文指南](classic/guide-zh.md)、[English guide](classic/guide-en.md)、示例与配图。 |
+| `docs/covers/`、`docs/overview/` | 在线封面与历史三套模板的 PowerPoint 总览。 |
+| `assets/` | 供 README 和网站直接下载的 Overleaf 包。 |
+| `build/`、`dist/` | 本地编译缓存与发布文件，不提交。 |
+
 ## 新增风格 / Adding a style
 
-1. Copy `templates/default/` to a new lowercase ID, rename all six files and edit both languages. Set the display names, order, page count, theme colour and native object counts in `style.json`. Keep the three blank layouts. Use shared assets or register new dependencies in the packager and verifier.
+1. Copy `templates/default/` to a new lowercase ID, rename all six files and edit both languages. Set the display names, order, page count, theme colour and native object counts in `style.json`. Keep the three blank layouts. Use shared assets or register new dependencies in [scripts/overleaf.json](../scripts/overleaf.json).
 2. Run the decks target from the root. Copy the new PDFs from `build/decks/` into the style directory. Example: `latexmk -norc -xelatex -outdir=build/decks templates/default/default-en.tex`.
 3. Run `python scripts/catalog.py` (PyMuPDF) to regenerate both READMEs, cover images and the bilingual Pages gallery. Run `pwsh -File scripts/package-overleaf.ps1 -OutputPath assets/ucas-beamer-overleaf.zip` and `python scripts/verify.py`. The scripts discover styles by manifest.
+
+运行 `pwsh -File scripts/package-release.ps1` 校验仓库并生成三个 ZIP 到 `dist/release/`。This command only prepares local archives.
 
 ## 发布前检查 / Before publishing
 

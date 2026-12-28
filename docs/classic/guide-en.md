@@ -1,6 +1,6 @@
 # Classic Beamer guide
 
-[Back to downloads](../README_EN.md) · [English example](./pre.tex) · [PDF](../assets/ucas-beamer-template.pdf)
+[Back to downloads](../../README_EN.md) · [English example](./pre.tex) · [English PDF](pre.pdf) · [Chinese PDF](pre-zh.pdf)
 
 The classic `ucas.sty` package retains the following options. For the new decks, use `ucasdeck.sty` and XeLaTeX.
 
@@ -10,9 +10,9 @@ Use `cover=...` to switch cover styles quickly without editing the theme file.
 
 | Option | Preview | Use case |
 |---|---|---|
-| `cover=sketch` (default) | ![Hand-drawn cover](../assets/ucas-beamer-template-preview.png) | Course presentations, group meetings, academic talks |
-| `cover=minimal` | ![Minimal cover](../assets/cover-minimal-preview.png) | Formal reviews, online defenses, clean reports |
-| `cover=photo` | ![Photo cover](../assets/cover-photo-preview.png) | Campus introductions, admissions, events |
+| `cover=sketch` (default) | ![Hand-drawn cover](images/ucas-beamer-template-preview.png) | Course presentations, group meetings, academic talks |
+| `cover=minimal` | ![Minimal cover](images/cover-minimal-preview.png) | Formal reviews, online defenses, clean reports |
+| `cover=photo` | ![Photo cover](images/cover-photo-preview.png) | Campus introductions, admissions, events |
 
 ```latex
 \usepackage[cover=minimal]{ucas} % Minimal cover
@@ -25,7 +25,7 @@ Use `cover=...` to switch cover styles quickly without editing the theme file.
 
 The default is 16:9 without page numbers. Add `43` and `pagenumbers` to switch to 4:3 and show page numbers on content slides.
 
-![4:3 and page-number preview](../assets/option-43-preview.png)
+![4:3 and page-number preview](images/option-43-preview.png)
 
 ```latex
 \usepackage[43,pagenumbers]{ucas}
@@ -35,7 +35,7 @@ The default is 16:9 without page numbers. Add `43` and `pagenumbers` to switch t
 
 The `zh` mode automatically selects Songti SC, SimSun, Noto Serif CJK SC or the Fandol fonts shipped with TeX Live, and configures Chinese sans-serif and monospace fonts. Compact Chinese mode keeps 「目录」 instead of mixing in the English word Outline.
 
-![Chinese page preview](../assets/zh-preview.png)
+![Chinese page preview](images/zh-preview.png)
 
 ```latex
 \usepackage[zh,compact,pagenumbers]{ucas}
