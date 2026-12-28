@@ -20,8 +20,7 @@ dist/
 *.fdb_latexmk
 *.fls
 *.xdv
-# assets/ holds the README previews and the release PDF; add a whitelist entry
-# for every new tracked asset or it will be ignored silently.
+# Keep the public preview and download list explicit.
 assets/*
 !assets/ucas-beamer-template.pdf
 !assets/ucas-beamer-template-preview.png
@@ -30,3 +29,9 @@ assets/*
 !assets/cover-photo-preview.png
 !assets/option-43-preview.png
 !assets/zh-preview.png
+!assets/previews/
+!assets/previews/*.pdf
+!assets/previews/*.jpg
+!assets/ucas-beamer-overleaf.zip
+~$*.pptx
+__pycache__/

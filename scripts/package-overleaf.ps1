@@ -1,107 +1,87 @@
 #requires -Version 7.0
 <#
 .SYNOPSIS
-Create a self-contained zip that can be uploaded to Overleaf.
-
-.EXAMPLE
-pwsh -NoProfile -File scripts/package-overleaf.ps1
+Build a self-contained bilingual project with six slide decks and both classic guides.
 #>
 [CmdletBinding()]
-param(
-    [string]$OutputPath
-)
+param([string]$OutputPath = 'dist/ucas-beamer-overleaf.zip')
 
 $ErrorActionPreference = 'Stop'
-$repoRoot = Split-Path -Parent $PSScriptRoot
+$root = Split-Path -Parent $PSScriptRoot
+$outFile = [IO.Path]::GetFullPath($OutputPath, $root)
+if ([IO.Path]::GetExtension($outFile) -ne '.zip') { throw 'Choose a .zip output file.' }
 
-if (-not $OutputPath) {
-    $OutputPath = Join-Path $repoRoot 'dist/ucas-beamer-overleaf.zip'
-}
-elseif (-not [System.IO.Path]::IsPathRooted($OutputPath)) {
-    $OutputPath = Join-Path $repoRoot $OutputPath
-}
-
-$staging = Join-Path $repoRoot 'dist/overleaf-package'
-if (Test-Path $staging) {
-    Remove-Item -Recurse -Force $staging
-}
-New-Item -ItemType Directory -Force -Path (Join-Path $staging 'src/UCAS') | Out-Null
-New-Item -ItemType Directory -Force -Path (Join-Path $staging 'gallery') | Out-Null
-
-Copy-Item (Join-Path $repoRoot 'pre.tex') $staging
-Copy-Item (Join-Path $repoRoot 'pre-zh.tex') $staging
-Copy-Item (Join-Path $repoRoot 'ucas.sty') $staging
-Copy-Item (Join-Path $repoRoot 'LICENSE.md') $staging
-Copy-Item (Join-Path $repoRoot 'src/UCAS/*.png') (Join-Path $staging 'src/UCAS')
-Copy-Item (Join-Path $repoRoot 'gallery/img.jpg') (Join-Path $staging 'gallery')
-
-$readme = @'
-UCAS Beamer - Overleaf package
-
-1. Create a new Overleaf project and upload this zip.
-2. Set the compiler to XeLaTeX.
-3. Choose pre.tex (English) or pre-zh.tex (Chinese) as the main file.
-
-Required files in this package:
-  ucas.sty
-  src/UCAS/*.png
-  gallery/img.jpg
-
-Theme code: CC BY 4.0 (see LICENSE.md).
-
-sources/ is optional and is not needed for compilation.
+$items = @(
+    'campus-zh.tex', 'campus-en.tex', 'research-zh.tex', 'research-en.tex',
+    'course-zh.tex', 'course-en.tex', 'ucas.sty', 'ucasdeck.sty',
+    'pre.tex', 'pre-zh.tex', 'LICENSE.md', 'NOTICE.md',
+    'figures/diffraction.tex', 'figures/peaks.csv', 'figures/shadows.tex',
+    'gallery/brick.jpg', 'gallery/clock.jpg', 'gallery/science-art.jpg', 'gallery/yanqihu.jpg',
+    'src/UCAS/background.png', 'src/UCAS/photo-background.png',
+    'src/UCAS/color-logo.png', 'src/UCAS/trans-logo.png',
+    'src/UCAS/ucas-logo-blue.png', 'src/UCAS/ucas-logo-white.png'
+)
+$main = @'
+%! TeX program = xelatex
+% 请使用 XeLaTeX。替换下面文件名即可选择版本。
+% Compile with XeLaTeX. Keep exactly one input line.
+%   campus-zh.tex      campus-en.tex
+%   research-zh.tex    research-en.tex
+%   course-zh.tex      course-en.tex
+\input{research-zh.tex}
 '@
-Set-Content -LiteralPath (Join-Path $staging 'README.txt') -Value $readme -Encoding utf8
+$guide = @'
+UCAS Beamer 2.0
+https://github.com/Wechsels/ucas-beamer
 
-$outputDir = Split-Path -Parent $OutputPath
-New-Item -ItemType Directory -Force -Path $outputDir | Out-Null
-if (Test-Path $OutputPath) {
-    Remove-Item -Force $OutputPath
+使用 XeLaTeX 编译 main.tex。把 input 中的文件名改为下面任意一个。
+Compile main.tex with XeLaTeX. Select one of the following in the input line.
+
+  国科大宣传    Campus        campus-zh.tex      campus-en.tex
+  科研汇报      Research      research-zh.tex    research-en.tex
+  课程小组汇报  Coursework    course-zh.tex      course-en.tex
+
+空白页示例位于每个文件末尾，默认注释。经典指南为 pre-zh.tex 和 pre.tex。
+Each source ends with a commented example of a blank slide.
+The classic guides are pre-zh.tex and pre.tex.
+
+Wechsels · CC BY-NC-ND 4.0 for original v2 contributions.
+See LICENSE.md and NOTICE.md. Third-party rights and earlier grants remain in force.
+'@
+$utf8 = [Text.UTF8Encoding]::new($false)
+$contents = [ordered]@{ 'main.tex' = $utf8.GetBytes($main); 'README.txt' = $utf8.GetBytes($guide) }
+foreach ($name in $items) {
+    $path = Join-Path $root $name
+    if ($name -match '\.(tex|sty|md|csv)$') {
+        $contents[$name] = $utf8.GetBytes([IO.File]::ReadAllText($path).Replace("`r`n", "`n"))
+    } else {
+        $contents[$name] = [IO.File]::ReadAllBytes($path)
+    }
 }
-
+# Use forward slashes, a fixed timestamp and an in-memory archive. A missing
+# file or failed validation leaves the previous package untouched.
+$stream = [IO.MemoryStream]::new()
 try {
-    Write-Host "==> Packaging Overleaf zip" -ForegroundColor Cyan
-    Compress-Archive -Path (Join-Path $staging '*') -DestinationPath $OutputPath -Force
-
-    Add-Type -AssemblyName System.IO.Compression.FileSystem
-    $archive = [System.IO.Compression.ZipFile]::OpenRead($OutputPath)
+    $zip = [IO.Compression.ZipArchive]::new($stream, 'Create', $true)
     try {
-        $entries = @($archive.Entries | ForEach-Object FullName)
-        $required = @(
-            'pre.tex',
-            'pre-zh.tex',
-            'ucas.sty',
-            'LICENSE.md',
-            'README.txt',
-            'gallery/img.jpg',
-            'src/UCAS/background.png',
-            'src/UCAS/photo-background.png',
-            'src/UCAS/color-logo.png',
-            'src/UCAS/trans-logo.png',
-            'src/UCAS/ucas-logo-blue.png',
-            'src/UCAS/ucas-logo-white.png'
-        )
-        foreach ($item in $required) {
-            if ($entries -notcontains $item) {
-                throw "Overleaf package is missing: $item"
+        foreach ($entry in $contents.GetEnumerator()) {
+            $part = $zip.CreateEntry($entry.Key, 'Optimal')
+            $part.LastWriteTime = [DateTimeOffset]::new(2026, 12, 28, 0, 0, 0, [TimeSpan]::Zero)
+            $dest = $part.Open()
+            try { $dest.Write($entry.Value, 0, $entry.Value.Length) }
+            finally { $dest.Dispose() }
+        }
+    } finally { $zip.Dispose() }
+    $stream.Position = 0
+    $zip = [IO.Compression.ZipArchive]::new($stream, 'Read', $true)
+    try {
+        foreach ($name in $contents.Keys) {
+            if ($zip.GetEntry($name).Length -ne $contents[$name].Length) {
+                throw "Missing or incomplete archive member $name."
             }
         }
-    }
-    finally {
-        $archive.Dispose()
-    }
-}
-catch {
-    if (Test-Path $OutputPath) {
-        Remove-Item -Force $OutputPath
-    }
-    throw
-}
-finally {
-    if (Test-Path $staging) {
-        Remove-Item -Recurse -Force $staging
-    }
-}
-
-$size = [math]::Round((Get-Item $OutputPath).Length / 1MB, 1)
-Write-Host "Created $OutputPath ($size MB)" -ForegroundColor Green
+    } finally { $zip.Dispose() }
+    [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($outFile)) | Out-Null
+    [IO.File]::WriteAllBytes($outFile, $stream.ToArray())
+    Write-Host "Created $outFile ($($contents.Count) files)"
+} finally { $stream.Dispose() }

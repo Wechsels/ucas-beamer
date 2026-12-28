@@ -1,0 +1,19 @@
+% The two right triangles use different scales. Both slopes are 3/4.
+\newcommand{\ShadowModel}{%
+  \begin{ucascanvas}
+    \fill[pine!7!sand](156,323)--(156,574)--(490.667,574)--cycle;
+    \fill[brick!8!sand](558,481)--(558,574)--(682,574)--cycle;
+    \draw[muted,line width=1.3\UCASu](75,574)--(746,574);
+    \draw[pine,line width=4\UCASu](156,323)--(156,574)--(490.667,574);
+    \draw[pine,line width=2\UCASu](156,556)--(174,556)--(174,574);
+    \draw[brick,line width=4\UCASu](558,481)--(558,574)--(682,574);
+    \draw[brick,line width=1.7\UCASu](558,561)--(571,561)--(571,574);
+    \draw[brick,line width=2.3\UCASu](156,323)--(490.667,574) (558,481)--(682,574);
+    \draw[brick,line width=2\UCASu](444.667,574)arc[start angle=180,end angle=143.1301,radius=46\UCASu];
+    \draw[brick,line width=2\UCASu](652,574)arc[start angle=180,end angle=143.1301,radius=30\UCASu];
+    \UCAStext[base east]{133}{456}{33}{pine}{$H$}
+    \UCAStext[base]{323}{621}{25}{pine}{\UCASlang{楼影}{Building shadow} 24.0 m}
+    \UCAStext[base]{557}{449}{24}{brick}{\UCASlang{杆高}{Pole height} 1.50 m}
+    \UCAStext[base]{619}{621}{24}{brick}{\UCASlang{杆影}{Pole shadow} 2.00 m}
+    \UCAStext{67}{681}{18}{muted}{\UCASlang{两幅示意图采用不同的比例尺。}{The two diagrams use different scales.}}
+  \end{ucascanvas}}

@@ -1,0 +1,94 @@
+% Vector diagrams for research-zh.tex and research-en.tex.
+% Angles in the plotting expressions are in degrees. No measured data.
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{secondcurve}{HTML}{6688B6}
+\pgfplotsset{ucas axis/.style={
+  scale only axis,axis lines*=left,axis line style={ink,line width=1.2\UCASu},
+  tick align=outside,major tick length=5\UCASu,tick style={ink},
+  every axis label/.style={font=\UCASsize{21}{23},text=ink},
+  every tick label/.style={font=\UCASsize{20}{22},text=ink},
+  scaled ticks=false, clip mode=individual, xminorticks=false,
+  grid style={hairline!65,line width=0.85\UCASu},
+}}
+% The two beams are parallel. C and D are perpendicular projections of A.
+\newcommand{\BraggGeometry}{%
+ \begin{tikzpicture}[x=\UCASu,y=-\UCASu,inner sep=0pt,outer sep=0pt]
+ \path[use as bounding box] (38,92) rectangle (630,420);
+
+ \draw[muted,line width=1.6\UCASu] (54,235)--(607,235) (54,372)--(607,372);
+ \foreach \x in {65,110,...,605}{
+   \fill[hairline] (\x,235) circle[radius=5\UCASu];
+   \fill[hairline] (\x,372) circle[radius=5\UCASu];}
+ \draw[ucasblue,line width=3\UCASu] (110,103)--(335,235)--(560,103)
+ (76,220.05)--(335,372)--(594,220.05);
+ \foreach \p/\q in {110/103,76/220.05}{
+ \draw[-{Stealth[length=4.25pt,width=3.2pt]},line width=2.6\UCASu,ucasblue] (\p,\q)--++(137,80.3733);}
+ \draw[-{Stealth[length=4.25pt,width=3.2pt]},line width=2.6\UCASu,ucasblue] (335,235)--++(139,-81.5467) (335,372)--++(157,-92.1067);
+ \draw[muted,densely dashed,line width=1.6\UCASu] (275.2,336.93)--(335,235)--(394.8,336.93);
+ \draw[brick,line width=4\UCASu] (275.2,336.93)--(335,372)--(394.8,336.93);
+ \foreach \a/\b in {335/235,335/372,275.2/336.93,394.8/336.93}{\fill[ink](\a,\b) circle[radius=4\UCASu];}
+ \draw[muted,line width=1.4\UCASu] (267,235) arc[start angle=180,end angle=149.602,radius=68\UCASu];
+ \draw[{Stealth[length=2.85pt]}-{Stealth[length=2.85pt]},ink,line width=1.6\UCASu] (579,238)--(579,369);
+ \UCAStext{595}{310}{28}{ink}{$d$}
+ \UCAStext{231}{218}{27}{ink}{$\theta$}
+ \UCAStext[base]{335}{211}{24}{ink}{$A$}
+ \UCAStext[base]{335}{406}{24}{ink}{$B$}
+ \UCAStext[base]{246}{364}{24}{ink}{$C$}
+ \UCAStext[base]{424}{364}{24}{ink}{$D$}`n`n \end{tikzpicture}}
+
+% #1 is the unstrained peak position, #2 is its shift at 1% strain.
+\newcommand{\PeakPair}[2]{%
+ \begin{tikzpicture}
+ \begin{axis}[ucas axis,width=474\UCASu,height=242\UCASu,
+    xmin=#1-1.75,xmax=#1+0.75,ymin=0,ymax=1.08,
+    xtick distance=.5,ytick={0,0.5,1},
+    xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=1,
+      /pgf/number format/fixed zerofill},
+    xlabel={\UCASlang{衍射角}{Diffraction angle} $2\theta$ ($^\circ$)},
+    ylabel={\UCASlang{归一化强度}{Normalized intensity}},
+    domain=-1.75:0.75,samples=126,no markers]
+   \addplot[muted,dashed,line width=2.8\UCASu] ({x+#1},{exp(-4*ln(2)*(x/0.30)^2)});
+   \addplot[ucasblue,line width=3.2\UCASu] ({x+#1},{exp(-4*ln(2)*((x-(#2))/0.30)^2)});
+   \node[font=\UCASsize{21}{23},text=ucasblue] at (rel axis cs:0.38,0.82) {$#2^\circ$};
+ \end{axis}
+ \end{tikzpicture}}
+
+\newcommand{\PeakLegend}{%
+ \centering\UCASsize{20}{24}
+ \tikz\draw[muted,dashed,line width=2.8\UCASu] (0,0) -- (44\UCASu,0);\enspace
+ \UCASlang{初始状态}{Initial state}\qquad
+ \tikz\draw[ucasblue,line width=3.2\UCASu] (0,0) -- (44\UCASu,0);\enspace
+ \UCASlang{晶面间距增加 1.0\%}{1.0\% increase in spacing}\par}
+
+% The exact shifts and errors share one data file.
+\newcommand{\ShiftCurves}{%
+ \begin{tikzpicture}
+ \begin{axis}[ucas axis,width=575\UCASu,height=302\UCASu,
+   xmin=20,xmax=100,ymin=-1.5,ymax=0,xtick distance=20,ytick distance=.5,ymajorgrids,
+   xlabel={\UCASlang{初始峰位}{Initial position} $2\theta_0$ ($^\circ$)},
+   ylabel={\UCASlang{峰位变化}{Peak shift} $\Delta(2\theta)$ ($^\circ$)}]
+ \addplot[secondcurve,line width=3\UCASu,mark=*,mark size=4.6\UCASu,mark repeat=2]
+   table[col sep=comma,x=angle,y=shift05]{figures/peaks.csv};
+ \addplot[ucasblue,line width=3\UCASu,mark=square*,mark size=4.2\UCASu,mark repeat=2]
+   table[col sep=comma,x=angle,y=shift10]{figures/peaks.csv};
+ \node[font=\UCASsize{23}{25},text=ucasblue] at (rel axis cs:.83,.85){$\varepsilon=0.5\%$};
+ \node[font=\UCASsize{23}{25},text=ucasblue] at (rel axis cs:.61,.23){$\varepsilon=1.0\%$};
+ \end{axis}
+ \end{tikzpicture}}
+
+\newcommand{\ErrorBars}{%
+ \begin{tikzpicture}
+ \begin{axis}[ucas axis,ybar,bar width=51\UCASu, width=456\UCASu,height=249\UCASu,
+   xmin=22.5,xmax=97.5,ymin=0,ymax=0.021,ymajorgrids,
+   xtick={30,45,60,75,90},ytick={0,.005,.01,.015,.02},
+   yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3},
+   xlabel={\UCASlang{初始峰位}{Initial position} $2\theta_0$ ($^\circ$)},
+   ylabel={\UCASlang{绝对误差}{Absolute error} ($^\circ$)},
+   nodes near coords={\pgfmathprintnumber[fixed,fixed zerofill,precision=4]{\pgfplotspointmeta}},
+   every node near coord/.append style={font=\UCASsize{19}{20},text=ink}]
+   \addplot[fill=ucasblue,draw=none,restrict x to domain=30:90,
+      x filter/.expression={mod(x,15)==0 ? x : nan},unbounded coords=discard,filter discard warning=false]
+      table[col sep=comma,x=angle,y=err10]{figures/peaks.csv};
+ \end{axis}
+ \end{tikzpicture}}

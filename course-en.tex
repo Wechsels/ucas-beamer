@@ -1,0 +1,132 @@
+%! TeX program = xelatex
+% SPDX-License-Identifier: CC-BY-NC-ND-4.0
+% The roles and measurements are examples. Replace them with your group's work.
+\documentclass[aspectratio=169]{beamer}
+\usepackage[course,en]{ucasdeck}
+\input{figures/shadows}
+\title[Campus fieldwork]{Measuring height\\with shadows}
+\subtitle{Similar triangles on campus}
+\author{Group 3}
+\date{Autumn 2026}
+
+\begin{document}
+\begin{frame}[plain]
+  \UCAScoursecover{gallery/clock.jpg}{Geometry project}
+    {\href{https://commons.wikimedia.org/wiki/File:UCAS_Yanqihu_Campus_(20160209163544).jpg}{N509FZ}\enspace /\enspace
+     \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}\enspace /\enspace cropped}
+  \note{The example values do not describe the clock tower in the photograph.}
+\end{frame}
+
+\section{Observation}
+\UCASsection{01}{Observation}
+\begin{frame}{How can three people measure two shadows at once?}
+  \begin{ucascanvas}
+    \UCASgroup{252}{Member 1}{Pole measurement}{Hold the pole upright, measure it and mark its shadow tip at the agreed time.}
+    \UCASgroup{380}{Member 2}{Building shadow}{Choose a roof corner. Mark its shadow tip at the same instant and locate the point below the corner.}
+    \UCASgroup{508}{Member 3}{Data and checks}{Call out the time, check the endpoints and units, then estimate the height and its uncertainty.}
+    \UCASline{65}{636}{1214}{dividerline}
+  \end{ucascanvas}
+  \note{One speaker sets the scene, one explains the geometry and one leads the error analysis.}
+\end{frame}
+
+\begin{frame}{Can we find the building height from this photo?}
+  \UCASobservation{gallery/brick.jpg}
+    {Where is the shadow?}
+    {The wall is in shadow. The photo omits the roof’s shadow on the ground.}
+    {What should we measure?}
+    {Measure the roof corner’s shadow on the ground and the pole’s shadow at the same time.}
+  \note{Ask which dark areas belong to the wall and which would need to fall on the ground.}
+\end{frame}
+
+\section{Model}
+\UCASsection{02}{Model}
+\begin{frame}[t]{Three measurements for the estimate}
+  \vspace{22\UCASu}
+  \begin{columns}[T,onlytextwidth]
+    \column{.56\textwidth}
+      \UCASheading{Illustrative measurements}
+      \medskip
+      {\UCASrows\renewcommand{\arraystretch}{1.9}
+      \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+        \toprule
+        \UCAShighlight{Measurement} & \UCAShighlight{Symbol} & \UCAShighlight{Length (m)}\\
+        \midrule
+        Pole height & $h$ & 1.50\\
+        Pole shadow & $s$ & 2.00\\
+        Building shadow & $S$ & 24.0\\
+        \bottomrule
+      \end{tabular*}\par}
+      \medskip\UCAScaption{These values are illustrative. We did not measure the building in the photo.}
+    \column{.37\textwidth}
+      \UCASheading{Conditions}
+      \medskip
+      Keep the pole vertical. Both shadows must fall on level ground.
+      \bigskip\par
+      Mark both tips at the same time so the solar angle is the same.
+  \end{columns}
+  \note{Hand off to the next speaker to label the three known lengths.}
+\end{frame}
+
+\begin{frame}{Height is proportional to shadow length}
+  \ShadowModel
+  \begin{ucascanvas}
+    \UCAStext{66}{257}{26}{ink}{Assume level ground, a vertical pole and parallel rays of sunlight. The values are illustrative.}
+    \UCAStext{812}{364}{27}{pine}{\bfseries Using similar triangles}
+    \UCAStext{812}{462}{37}{ink}{$\displaystyle H=24.0\,\mathrm{m}\times\frac{1.50}{2.00}$}
+    \UCAStext{808}{599}{80}{brick}{\UCASgeo\bfseries 18.0\,{\UCASsize{41}{42}m}}
+  \end{ucascanvas}
+  \note{Compare the matching angles before writing $H/S=h/s$.}
+\end{frame}
+
+\begin{frame}[t]{Which shadow needs more care?}
+  \vspace{14\UCASu}
+  \begin{columns}[T,onlytextwidth]
+    \column{.47\textwidth}
+      \UCASheading{Pole shadow}
+      {\UCASsize{42}{52}\color{brick}\[\frac{0.10}{2.00}=5.0\%\]}
+      A 10 cm error is one twentieth of the 2 m shadow.
+    \column{.47\textwidth}
+      \UCASheading{Building shadow}
+      {\UCASsize{42}{52}\color{brick}\[\frac{0.10}{24.0}\approx0.42\%\]}
+      The same 10 cm error is only one part in 240 of the 24 m shadow.
+  \end{columns}
+  \begin{ucascanvas}
+    \UCASline{65}{538}{1215}{dividerline}
+    \UCAStext{66}{611}{29}{pine}{\bfseries\UCASfit{1148}{The same length error has 12 times the relative impact on the shorter shadow.}}
+  \end{ucascanvas}
+\end{frame}
+
+\section{Discussion}
+\UCASsection{03}{Discussion}
+\begin{frame}[plain]
+  \UCASdiscussion{gallery/science-art.jpg}
+    {If the pole shadow is}
+    {10 cm too long,}
+    {is the estimate high or low?}
+    {Keep the pole height and the building shadow fixed.}
+  \note{Ask for a prediction before revealing the calculation.}
+\end{frame}
+
+\begin{frame}[t]{An overestimated pole shadow lowers the height estimate}
+  \vspace{27\UCASu}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+      \UCASheading{Changing the reading from 2.00 m to 2.10 m}
+      \medskip
+      {\UCASsize{35}{45}\[H' = 24.0\,\mathrm{m}\times\frac{1.50}{2.10}\]}
+      \par{\centering\UCASgeo\bfseries\color{brick}\UCASsize{58}{70}17.1 m\par}
+    \column{.445\textwidth}
+      \UCASheading{Why is the estimate lower?}
+      \medskip
+      The pole shadow is in the denominator. A larger denominator lowers the estimate from 18.0 m to about 17.1 m.
+      \bigskip\par
+      \UCAShighlight{Recheck the tip of the pole shadow and confirm that the two readings were simultaneous.}
+  \end{columns}
+  \note{Using the unrounded result, the underestimate is about 4.76\%.}
+\end{frame}
+
+% Optional blank layout. Uncomment the next three lines. Use marked for a small seal, white or dark for a solid fill.
+% \begin{frame}[plain,noframenumbering]
+%   \UCASblank[marked]
+% \end{frame}
+\end{document}

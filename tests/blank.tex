@@ -1,0 +1,25 @@
+%! TeX program = xelatex
+% A plain frame should have neither title decoration nor a page number.
+\documentclass[aspectratio=169]{beamer}
+\providecommand{\TestLayout}{research}
+\expandafter\PassOptionsToPackage\expandafter{\TestLayout}{ucasdeck}
+\usepackage[portable,zh]{ucasdeck}
+\begin{document}
+\begin{frame}[plain,noframenumbering]
+  \UCASblank[marked]
+\end{frame}
+\begin{frame}[plain,noframenumbering]
+  \UCASblank[white]
+\end{frame}
+\begin{frame}[plain,noframenumbering]
+  \UCASblank[dark]
+\end{frame}
+\begin{frame}[plain,noframenumbering]
+  \UCASblank[dark]
+  \centering 自定义内容 Custom content
+\end{frame}
+\begin{frame}{正文 Content}
+  \ifnum\value{framenumber}=1\else\errmessage{Unexpected frame count}\fi
+  Test
+\end{frame}
+\end{document}

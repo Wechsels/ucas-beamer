@@ -2,6 +2,15 @@
 
 All notable changes to UCAS Beamer are documented here.
 
+## v2.0.0 — 2026-12-28
+
+- Added six PowerPoint decks and six matching XeLaTeX examples for campus outreach, research talks and group coursework, in Chinese and English.
+- Added three optional blank layouts per deck and the corresponding `\UCASblank` command. Sample presentations omit these pages.
+- Added editable PowerPoint charts with embedded calculations, Office equations, tables and grouped diagrams. The research and coursework examples label calculated and illustrative values.
+- Added a bilingual download index, PDF previews, a checked Overleaf archive and verification tools. Kept the classic guides and their existing entry points.
+- Corrected the UCAS motto to 博学笃志，格物明德.
+- Adopted CC BY-NC-ND 4.0 for original v2 contributions. Prior grants and third-party rights remain in force. See [NOTICE.md](NOTICE.md).
+
 ## v1.0.0 — 2026-12-05
 
 ### Added

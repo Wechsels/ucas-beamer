@@ -1,0 +1,137 @@
+%! TeX program = xelatex
+% SPDX-License-Identifier: CC-BY-NC-ND-4.0
+% Use regular Beamer frames and columns. Remove the example plots when replacing them.
+\documentclass[aspectratio=169]{beamer}
+\usepackage[research,en]{ucasdeck}
+\input{figures/diffraction}
+
+\title{Lattice spacing and peak shifts}
+\subtitle{A small-strain analysis using Bragg's law}
+\institute{Materials physics seminar}
+\author{Wechsels}
+\date{December 2026}
+
+\begin{document}
+\begin{frame}[plain,noframenumbering]
+  \UCASresearchcover
+  \note{Ask which way the peak will shift if the spacing increases.}
+\end{frame}
+
+\begin{frame}[plain]
+  \UCASagenda{Research questions}
+    {Direction of the shift}
+    {Which way does a peak move as the spacing increases?}
+    {Sensitivity to strain}
+    {How far do low- and high-angle peaks move at the same strain?}
+    {Accuracy of the linear approximation}
+    {How much error does a first-order estimate introduce?}
+\end{frame}
+
+\section{Model}
+\begin{frame}[t]{Larger spacings shift peaks to lower angles}
+  \begin{columns}[T,onlytextwidth]
+    \column{.496\textwidth}
+      \UCASheading{Path difference between adjacent planes}
+      \BraggGeometry\par
+      \centering\UCAScaption{The lower beam travels an extra $CB+BD=2d\sin\theta$.}
+    \column{.475\textwidth}
+      \UCASheading{Bragg's law}
+      \vspace{12\UCASu}
+      {\centering\UCASsize{44}{55}$2d\sin\theta=n\lambda$\par}
+      \vspace{20\UCASu}
+      \UCASbody{At fixed wavelength $\lambda$ and order $n$, $d\sin\theta$ is constant.}
+      \smallskip
+      \UCASbody{With initial spacing $d_0$, the strain is $\varepsilon=(d-d_0)/d_0$.}
+      \vspace{32\UCASu}
+      \UCASheading{Diffraction angle}
+      The two beams form an angle of $2\theta$.
+  \end{columns}
+  \UCASfinding{For a given reflection, expansion lowers $2\theta$ and contraction raises it.}
+  \UCASsource{\UCAScite\quad Schematic based on Bragg geometry.}
+\end{frame}
+
+\section{Results}
+\begin{frame}[t]{High-angle peaks shift more at equal strain}
+  \begin{columns}[T,onlytextwidth]
+    \column{.485\textwidth}
+      \UCASheading{Initial peak at $2\theta_0=30^\circ$}
+      \PeakPair{30}{-0.304}
+    \column{.485\textwidth}
+      \UCASheading{Initial peak at $2\theta_0=90^\circ$}
+      \PeakPair{90}{-1.129}
+  \end{columns}
+  \smallskip\PeakLegend
+  \UCASfinding{At 1.0\% strain, the $90^\circ$ peak shifts about 3.7 times as far as the $30^\circ$ peak.}
+  \UCASsource{\UCAScite\quad Simulated Gaussian profiles with unit height and a full width at half maximum of $0.30^\circ$.}
+  \note{Both horizontal axes span 2.5 degrees. Keep them on the same scale when comparing peak shifts.}
+\end{frame}
+
+\begin{frame}[t]{Peak shifts as a function of the initial angle}
+  \begin{columns}[T,onlytextwidth]
+    \column{.59\textwidth}
+      \UCASheading{Predicted shifts at two strains}
+      \ShiftCurves\par
+      \centering\UCAScaption{Negative values indicate a shift to lower angles.}
+    \column{.385\textwidth}
+      \UCASheading{Shifts at selected angles}
+      {\UCASrows
+      \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+        \toprule
+        \UCAShighlight{$2\theta_0$} & \UCAShighlight{$\varepsilon=0.5\%$} & \UCAShighlight{$\varepsilon=1.0\%$}\\
+        \midrule
+        $30^\circ$ & $-0.153^\circ$ & $-0.304^\circ$\\
+        $45^\circ$ & $-0.236^\circ$ & $-0.470^\circ$\\
+        $60^\circ$ & $-0.329^\circ$ & $-0.654^\circ$\\
+        $75^\circ$ & $-0.437^\circ$ & $-0.868^\circ$\\
+        $90^\circ$ & $-0.569^\circ$ & $-1.129^\circ$\\
+        \bottomrule
+      \end{tabular*}\par}
+      \medskip
+      \UCASnote{At $60^\circ$, doubling the strain increases the shift magnitude from $0.329^\circ$ to $0.654^\circ$.}
+  \end{columns}
+  \UCASsource{\UCAScite\quad $\Delta(2\theta)=2\arcsin[\sin\theta_0/(1+\varepsilon)]-2\theta_0$.}
+\end{frame}
+
+\begin{frame}[t]{The linear approximation loses accuracy at high angles}
+  \begin{columns}[T,onlytextwidth]
+    \column{.485\textwidth}
+      \UCASheading{Linear relation at small strain}
+      \smallskip
+      At fixed wavelength and order, differentiation gives
+      {\UCASsize{32}{40}\[\frac{\mathrm{d}d}{d}=-\cot\theta\,\mathrm{d}\theta\]}
+      For $|\varepsilon|\ll 1$, the first-order estimate is
+      {\UCASsize{33}{42}\[\Delta(2\theta)\simeq -2\varepsilon\tan\theta_0\]}
+      Convert radians to degrees before comparing errors.
+    \column{.48\textwidth}
+      \UCASheading{Absolute error at 1.0\% strain}
+      \medskip\ErrorBars
+  \end{columns}
+  \UCASfinding{Only the $75^\circ$ and $90^\circ$ peaks exceed an error tolerance of $0.01^\circ$ in this example.}
+  \UCASsource{Absolute error is the magnitude of the difference between the linear estimate and the exact solution.}
+\end{frame}
+
+\section{Discussion}
+\begin{frame}[t]{Estimating strain from a peak shift}
+  \UCASheading{Recovering the relative change in spacing from one reflection}
+  \begin{columns}[c,onlytextwidth]
+    \column{.46\textwidth}
+      \centering\UCASsize{38}{48}
+      \[\varepsilon=\frac{\sin\theta_0}{\sin\theta_1}-1\]
+    \column{.51\textwidth}
+      A peak moves from $60.000^\circ$ to $59.346^\circ$. Halve both positions before taking the sines. The inferred strain is about $1.00\%$.
+  \end{columns}
+  \vspace{46\UCASu}
+  \UCASheading{What the estimate can tell us}
+  \begin{itemize}\setlength{\itemsep}{14\UCASu}
+    \item Each reflection probes a family of planes. Check the indices and wavelength before comparing peaks.
+    \item The simulation changes only the spacing. It excludes instrument zero offsets and peak-fitting errors.
+  \end{itemize}
+  \UCASfinding{If different peaks imply different strains, how would you test for uniform expansion?}
+  \UCASsource{\UCAScite\quad All numerical values are illustrative calculations.}
+\end{frame}
+
+% Optional blank layout. Uncomment the next three lines. Use marked for a small seal, white or dark for a solid fill.
+% \begin{frame}[plain,noframenumbering]
+%   \UCASblank[marked]
+% \end{frame}
+\end{document}

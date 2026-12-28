@@ -9,36 +9,28 @@
 
 \title{UCAS Beamer}
 \subtitle{A guide to slides, layouts and theme commands}
-\author{\href{mailto:your.name@ucas.ac.cn}{Your Name}}
+\author{Wechsels}
 \institute{University of Chinese Academy of Sciences}
-\date{Written on \today}
+\date{\today}
 
 \begin{document}
 \maketitle
 
 \section{Introduction}
 
-\begin{frame}{Beamer for UCAS slides}
+\begin{frame}{The classic UCAS theme}
   \begin{itemize}
-    \item We assume you can use \LaTeX; if you cannot,
-      \hrefcol{http://en.wikibooks.org/wiki/LaTeX/}{you can learn it here}
-    \item Beamer is one of the most popular and powerful document classes for
-      presentations in \LaTeX
-    \item Beamer has also a detailed
-      \hrefcol{http://www.ctan.org/tex-archive/macros/latex/contrib/beamer/doc/beameruserguide.pdf}{user manual}
-    \item Here we will present only the most basic features to get you up to speed
+    \item Copy a frame from this guide into a Beamer document that loads \texttt{ucas.sty}.
+    \item Use the \hrefcol{https://ctan.org/pkg/beamer}{Beamer manual} for overlays and speaker notes.
+    \item The campus, research and coursework examples use the additional \texttt{ucasdeck} package.
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Beamer vs. PowerPoint}
-  Compared to PowerPoint, using \LaTeX\ is better because:
+\begin{frame}{Equations in scientific talks}
   \begin{itemize}
-    \item It is not What-You-See-Is-What-You-Get, but
-      What-You-\emph{Mean}-Is-What-You-Get:\\
-      you write the content, the computer does the typesetting
-    \item Produces a \texttt{pdf}: no problems with fonts, formulas, program versions
-    \item Easier to keep consistent style, fonts, highlighting, etc.
-    \item Math typesetting in \TeX\ is the best:
+    \item Both the PowerPoint and Beamer examples include editable equations.
+    \item Beamer typesets mathematical expressions directly from \LaTeX\ source.
+    \item The time-dependent Schr\"odinger equation illustrates a display equation.
       \begin{equation*}
         \mathrm{i}\,\hslash\frac{\partial}{\partial t} \Psi(\mathbf{r},t) =
         -\frac{\hslash^2}{2\,m}\nabla^2\Psi(\mathbf{r},t)
@@ -154,32 +146,28 @@ content...
     \begin{column}{0.22\textwidth}
       \begin{colorblock}[black]{ucaslightrose}{%
         \includegraphics[width=\columnwidth]{\ucascolorlogoPath} Heading}
-        \scriptsize Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        \scriptsize Copy this block and edit the title and text.
       \end{colorblock}
     \end{column}
     \hfill
     \begin{column}{0.22\textwidth}
       \begin{colorblock}[black]{ucaslightgold}{%
         \includegraphics[width=\columnwidth]{\ucascolorlogoPath} Heading}
-        \scriptsize Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        \scriptsize Copy this block and edit the title and text.
       \end{colorblock}
     \end{column}
     \hfill
     \begin{column}{0.22\textwidth}
       \begin{colorblock}[black]{ucaslightgreen}{%
         \includegraphics[width=\columnwidth]{\ucascolorlogoPath} Heading}
-        \scriptsize Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        \scriptsize Copy this block and edit the title and text.
       \end{colorblock}
     \end{column}
     \hfill
     \begin{column}{0.22\textwidth}
       \begin{colorblock}[black]{ucaslightblue}{%
         \includegraphics[width=\columnwidth]{\ucascolorlogoPath} Heading}
-        \scriptsize Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        \scriptsize Copy this block and edit the title and text.
       \end{colorblock}
     \end{column}
   \end{columns}
@@ -216,12 +204,12 @@ content...
 \usepackage{graphicx}
 % ...
 \includegraphics[width=\textwidth]
-{gallery/img.jpg}
+{gallery/brick.jpg}
         \end{lstlisting}
       \end{block}
     \end{column}
     \begin{column}{0.3\textwidth}
-      \includegraphics[width=\textwidth]{gallery/img.jpg}
+      \includegraphics[width=\textwidth]{gallery/brick.jpg}
     \end{column}
   \end{columns}
 \end{frame}
@@ -275,7 +263,7 @@ content...
 
 \begin{frame}[fragile]{Bibliography}
   \begin{thebibliography}{9}
-    \bibitem{ucas} University of Chinese Academy of Sciences.
+    \bibitem{ucas} Wechsels.
       \newblock \emph{UCAS Beamer theme}.
       \newblock 2026.
     \bibitem{beamer} Beamer documentation.
@@ -317,7 +305,7 @@ content...
 \themecolor{blue}
 \divider{ucasdeep}{ucaslight}{Divider Page Example}
 \themecolor{white}
-\divider[gallery/img.jpg][ucasblue]{ucaslightblue}{ucasgrey}{Divider Page Example with figure and theme swap}
+\divider[gallery/brick.jpg][ucasblue]{ucaslightblue}{ucasgrey}{Divider Page Example with figure and theme swap}
 
 \begin{frame}[fragile]{Statement slides}
   \begin{itemize}
@@ -347,7 +335,7 @@ content...
 
 \begin{statement}[titlex=0.6\paperwidth, titley=0.5\paperheight,
   bodyy=1ex, bodyw=0.25\paperwidth,
-  image=gallery/img.jpg, fullscreen]{A bold claim}
+  image=gallery/brick.jpg, fullscreen]{A bold claim}
   Supporting text here.
 \end{statement}
 
@@ -363,17 +351,17 @@ content...
     \begin{column}{0.48\textwidth}
       The next two pages use these commands before \verb|\maketitle|:
       \begin{lstlisting}[language=TeX,numbers=none,basicstyle=\ttfamily\tiny]
-\titleimage{gallery/img.jpg}
+\titleimage{gallery/brick.jpg}
 \titleimage*{src/UCAS/background.png}
       \end{lstlisting}
       Choose one, or omit both for the default UCAS cover.
     \end{column}
     \begin{column}{0.46\textwidth}
-      \includegraphics[width=\columnwidth]{gallery/img.jpg}
+      \includegraphics[width=\columnwidth]{gallery/brick.jpg}
     \end{column}
   \end{columns}
 \end{frame}
-{\title{Side image}\subtitle{}\titleimage{gallery/img.jpg}\maketitle}
+{\title{Side image}\subtitle{}\titleimage{gallery/brick.jpg}\maketitle}
 {\title{Full-page image}\subtitle{}\titleimage*{src/UCAS/background.png}\maketitle}
 
 \begin{frame}[fragile]{Language and typography options}
@@ -473,12 +461,11 @@ content...
   \end{itemize}
 \end{frame}
 
-\begin{frame}
-  \frametitle{Good Luck!}
+\begin{frame}{Before presenting}
   \begin{itemize}
-    \item Enough for an introduction! You should know enough by now
-    \item If you have corrections or suggestions,
-      \hrefcol{mailto:your.name@ucas.ac.cn}{send them to me!}
+    \item Check the projected size of labels and equations.
+    \item Verify that the final PDF includes all figures and citations.
+    \item See the \hrefcol{https://github.com/Wechsels/ucas-beamer}{project page} for the latest examples.
   \end{itemize}
 \end{frame}
 
@@ -496,14 +483,14 @@ content...
   The next two pages are produced outside a frame:
   \begin{lstlisting}[language=TeX,numbers=none]
 \QApage
-\setmotto{Broad learning and steadfast purpose, investigating things to gain knowledge}
+\setmotto{Broad learning, firm purpose, the pursuit of knowledge and virtue}
 \backmatter
   \end{lstlisting}
   Use either ending on its own, or both in sequence.
 \end{frame}
 \QApage
 
-\setmotto{Broad learning and steadfast purpose, investigating things to gain knowledge}
+\setmotto{Broad learning, firm purpose, the pursuit of knowledge and virtue}
 \backmatter
 
 \end{document}

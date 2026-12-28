@@ -1,0 +1,137 @@
+%! TeX program = xelatex
+% SPDX-License-Identifier: CC-BY-NC-ND-4.0
+% 正文用普通 frame 和 columns。替换示例图时可以删去下方的 diffraction.tex。
+\documentclass[aspectratio=169]{beamer}
+\usepackage[research,zh]{ucasdeck}
+\input{figures/diffraction}
+
+\title{晶面间距与衍射峰位}
+\subtitle{基于布拉格定律的小应变分析}
+\institute{材料物理组会}
+\author{Wechsels}
+\date{2026 年 12 月}
+
+\begin{document}
+\begin{frame}[plain,noframenumbering]
+  \UCASresearchcover
+  \note{先请听众判断晶面间距增大时峰会往哪边移。}
+\end{frame}
+
+\begin{frame}[plain]
+  \UCASagenda{研究问题}
+    {峰位移动的方向}
+    {晶面间距增大时，衍射峰向哪一侧移动？}
+    {不同衍射峰的灵敏度}
+    {相同应变下，低角度峰和高角度峰各移动多少？}
+    {一阶近似的适用范围}
+    {用线性近似估算峰位，误差有多大？}
+\end{frame}
+
+\section{理论模型}
+\begin{frame}[t]{晶面间距增大时，衍射峰向低角度移动}
+  \begin{columns}[T,onlytextwidth]
+    \column{.496\textwidth}
+      \UCASheading{相邻晶面的光程差}
+      \BraggGeometry\par
+      \centering\UCAScaption{下方光束多走的路程为 $CB+BD=2d\sin\theta$。}
+    \column{.475\textwidth}
+      \UCASheading{布拉格定律}
+      \vspace{12\UCASu}
+      {\centering\UCASsize{44}{55}$2d\sin\theta=n\lambda$\par}
+      \vspace{20\UCASu}
+      \UCASbody{固定波长 $\lambda$ 和衍射级次 $n$，则 $d\sin\theta$ 恒定。}
+      \smallskip
+      \UCASbody{设晶面间距的相对变化为 $\varepsilon=(d-d_0)/d_0$。}
+      \vspace{32\UCASu}
+      \UCASheading{衍射图的横坐标}
+      横坐标 $2\theta$ 表示入射束与衍射束的夹角。
+  \end{columns}
+  \UCASfinding{比较同一衍射峰时，晶面间距增大对应 $2\theta$ 减小，晶面间距减小则相反。}
+  \UCASsource{\UCAScite\quad 示意图按布拉格几何绘制。}
+\end{frame}
+
+\section{计算结果}
+\begin{frame}[t]{相同应变下，高角度峰的位移更大}
+  \begin{columns}[T,onlytextwidth]
+    \column{.485\textwidth}
+      \UCASheading{初始峰位 $2\theta_0=30^\circ$}
+      \PeakPair{30}{-0.304}
+    \column{.485\textwidth}
+      \UCASheading{初始峰位 $2\theta_0=90^\circ$}
+      \PeakPair{90}{-1.129}
+  \end{columns}
+  \smallskip\PeakLegend
+  \UCASfinding{当晶面间距均增加 1.0\% 时，$90^\circ$ 峰的位移量约为 $30^\circ$ 峰的 3.7 倍。}
+  \UCASsource{\UCAScite\quad 高斯峰形模拟，峰高归一化，半高宽均为 $0.30^\circ$。}
+  \note{两张图的横坐标跨度都为 2.5 度。比较峰位时要保持横轴尺度相同。}
+\end{frame}
+
+\begin{frame}[t]{峰位变化与初始衍射角的关系}
+  \begin{columns}[T,onlytextwidth]
+    \column{.59\textwidth}
+      \UCASheading{两种应变下的峰位变化}
+      \ShiftCurves\par
+      \centering\UCAScaption{负值表示衍射峰向低角度移动。}
+    \column{.385\textwidth}
+      \UCASheading{不同初始峰位的计算结果}
+      {\UCASrows
+      \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+        \toprule
+        \UCAShighlight{$2\theta_0$} & \UCAShighlight{$\varepsilon=0.5\%$} & \UCAShighlight{$\varepsilon=1.0\%$}\\
+        \midrule
+        $30^\circ$ & $-0.153^\circ$ & $-0.304^\circ$\\
+        $45^\circ$ & $-0.236^\circ$ & $-0.470^\circ$\\
+        $60^\circ$ & $-0.329^\circ$ & $-0.654^\circ$\\
+        $75^\circ$ & $-0.437^\circ$ & $-0.868^\circ$\\
+        $90^\circ$ & $-0.569^\circ$ & $-1.129^\circ$\\
+        \bottomrule
+      \end{tabular*}\par}
+      \medskip
+      \UCASnote{初始峰位为 $60^\circ$ 时，应变加倍，位移量从 $0.329^\circ$ 增至 $0.654^\circ$。}
+  \end{columns}
+  \UCASsource{\UCAScite\quad $\Delta(2\theta)=2\arcsin[\sin\theta_0/(1+\varepsilon)]-2\theta_0$.}
+\end{frame}
+
+\begin{frame}[t]{一阶近似在高角度区的偏差增大}
+  \begin{columns}[T,onlytextwidth]
+    \column{.485\textwidth}
+      \UCASheading{小应变下的线性关系}
+      \smallskip
+      固定波长和衍射级次，对布拉格定律微分得到
+      {\UCASsize{32}{40}\[\frac{\mathrm{d}d}{d}=-\cot\theta\,\mathrm{d}\theta\]}
+      当 $|\varepsilon|\ll 1$ 时，峰位变化的一阶近似为
+      {\UCASsize{33}{42}\[\Delta(2\theta)\simeq -2\varepsilon\tan\theta_0\]}
+      上式给出弧度值，右图的误差以度为单位。
+    \column{.48\textwidth}
+      \UCASheading{应变为 1.0\% 时的绝对误差}
+      \medskip\ErrorBars
+  \end{columns}
+  \UCASfinding{以 $0.01^\circ$ 为误差限，五个算例中只有 $75^\circ$ 和 $90^\circ$ 两个峰的误差超限。}
+  \UCASsource{误差指一阶近似值与布拉格定律精确解之差的绝对值。}
+\end{frame}
+
+\section{讨论}
+\begin{frame}[t]{如何从峰位变化估算应变}
+  \UCASheading{从一条衍射峰反算晶面间距的相对变化}
+  \begin{columns}[c,onlytextwidth]
+    \column{.46\textwidth}
+      \centering\UCASsize{38}{48}
+      \[\varepsilon=\frac{\sin\theta_0}{\sin\theta_1}-1\]
+    \column{.51\textwidth}
+      若同一条峰从 $60.000^\circ$ 移到 $59.346^\circ$，将前后的峰位各除以 2 后代入，可得应变约为 $1.00\%$。
+  \end{columns}
+  \vspace{46\UCASu}
+  \UCASheading{结论的适用范围}
+  \begin{itemize}\setlength{\itemsep}{14\UCASu}
+    \item 每条峰对应一组晶面。比较多条峰时，应先核对晶面指数和波长。
+    \item 本例只改变晶面间距，未引入仪器零点偏移或峰形拟合误差。
+  \end{itemize}
+  \UCASfinding{如果多个峰给出的应变不同，怎样检验均匀膨胀的假设？}
+  \UCASsource{\UCAScite\quad 数值为理论算例。}
+\end{frame}
+
+% 备用空白版式。取消下列三行的注释即可插入，marked 只留小校标，white 纯白，dark 纯主题色。
+% \begin{frame}[plain,noframenumbering]
+%   \UCASblank[marked]
+% \end{frame}
+\end{document}

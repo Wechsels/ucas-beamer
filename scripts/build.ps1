@@ -9,7 +9,7 @@ pwsh -NoProfile -File scripts/build.ps1 -Target matrix
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('all', 'en', 'zh', 'pdf', 'lua', 'options', 'matrix', 'overleaf')]
+    [ValidateSet('all', 'en', 'zh', 'pdf', 'lua', 'options', 'matrix', 'overleaf', 'decks', 'blank')]
     [string]$Target = 'all'
 )
 
@@ -199,9 +199,48 @@ function Invoke-Matrix {
     }
 }
 
+function Invoke-DeckBuild {
+    param([Parameter(Mandatory)][string]$Name)
+    $folder = 'build/decks'
+    New-Item -ItemType Directory -Force -Path $folder | Out-Null
+    Invoke-Latexmk $Name @(
+        '-norc', '-xelatex', '-file-line-error', '-interaction=nonstopmode',
+        '-halt-on-error', "-outdir=$folder", "$Name.tex")
+    $problems = Select-String -LiteralPath "$folder/$Name.log" -Pattern 'Missing character:|Overfull \\[hv]box'
+    if ($problems) {
+        $problems | ForEach-Object { Write-Warning $_.Line }
+        throw "Check typesetting in $Name."
+    }
+}
+
+function Invoke-Decks {
+    foreach ($type in 'campus', 'research', 'course') {
+        foreach ($language in 'zh', 'en') {
+            Invoke-DeckBuild "$type-$language"
+        }
+    }
+}
+
+function Invoke-BlankTests {
+    $folder = 'build/blank'
+    New-Item -ItemType Directory -Force -Path $folder | Out-Null
+    foreach ($type in 'campus', 'research', 'course') {
+        $name = "blank-$type"
+        $tex = "$folder/$name.tex"
+        Set-Content -LiteralPath $tex -Encoding utf8 -Value "\def\TestLayout{$type}\input{tests/blank.tex}"
+        Invoke-XeLaTeX "Blank layouts ($type)" $tex $folder
+        if (Get-Command pdfinfo -ErrorAction SilentlyContinue) {
+            $pages = Get-PageCount "$folder/$name.pdf"
+            if ($pages -ne 5) { throw "Unexpected page count in $name." }
+        }
+    }
+}
+
 Push-Location $repoRoot
 try {
     switch ($Target) {
+        'decks' { Invoke-Decks }
+        'blank' { Invoke-BlankTests }
         'en' {
             Invoke-Latexmk 'English example (XeLaTeX)' @(
                 '-norc', '-xelatex', '-interaction=nonstopmode', '-halt-on-error',
@@ -234,6 +273,8 @@ try {
             & (Join-Path $PSScriptRoot 'package-overleaf.ps1')
         }
         'all' {
+            Invoke-Decks
+            Invoke-BlankTests
             Invoke-Latexmk 'English example (XeLaTeX)' @(
                 '-norc', '-xelatex', '-interaction=nonstopmode', '-halt-on-error',
                 '-outdir=build/en', 'pre.tex')

@@ -1,0 +1,132 @@
+%! TeX program = xelatex
+% SPDX-License-Identifier: CC-BY-NC-ND-4.0
+% 分工和数据为课堂示例。请按小组实际情况替换。
+\documentclass[aspectratio=169]{beamer}
+\usepackage[course,zh]{ucasdeck}
+\input{figures/shadows}
+\title[校园测量实验]{用影子量楼高}
+\subtitle{相似三角形的校园测量实验}
+\author{第三组}
+\date{2026 年秋季学期}
+
+\begin{document}
+\begin{frame}[plain]
+  \UCAScoursecover{gallery/clock.jpg}{几何学课程报告}
+    {\href{https://commons.wikimedia.org/wiki/File:UCAS_Yanqihu_Campus_(20160209163544).jpg}{N509FZ}\enspace /\enspace
+     \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}\enspace /\enspace 裁切}
+  \note{楼高数据是教学假设值，不能当作照片中钟楼的实际高度。}
+\end{frame}
+
+\section{现场观察}
+\UCASsection{01}{现场观察}
+\begin{frame}{三人如何同时测量两段影长？}
+  \begin{ucascanvas}
+    \UCASgroup{252}{组员一}{标杆测量}{扶正标杆，测量杆高，在约定时刻标记杆影末端。}
+    \UCASgroup{380}{组员二}{楼影测量}{选定楼顶一角，标记其正下方和影尖的位置。}
+    \UCASgroup{508}{组员三}{记录与核算}{统一报时，核对单位，算出楼高并检查误差。}
+    \UCASline{65}{636}{1214}{dividerline}
+  \end{ucascanvas}
+  \note{第一位组员介绍场景，第二位解释相似关系，第三位带大家检查误差。}
+\end{frame}
+
+\begin{frame}{只看这张照片，能量出楼高吗？}
+  \UCASobservation{gallery/brick.jpg}
+    {阴影落在哪里？}
+    {照片里的影子落在墙上，没有显示楼顶在地面的投影。}
+    {到现场怎么量？}
+    {从楼顶正下方量到对应的影尖，同时测量竖直标杆的影长。}
+  \note{请同学先指出照片中最暗的地方，再讨论它是不是要测量的影子。}
+\end{frame}
+
+\section{几何模型}
+\UCASsection{02}{几何模型}
+\begin{frame}[t]{从地面上的三个读数开始}
+  \vspace{22\UCASu}
+  \begin{columns}[T,onlytextwidth]
+    \column{.56\textwidth}
+      \UCASheading{课堂算例}
+      \medskip
+      {\UCASrows\renewcommand{\arraystretch}{1.9}
+      \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+        \toprule
+        \UCAShighlight{测量量} & \UCAShighlight{符号} & \UCAShighlight{长度 (m)}\\
+        \midrule
+        标杆高度 & $h$ & 1.50\\
+        标杆影长 & $s$ & 2.00\\
+        楼顶对应的影长 & $S$ & 24.0\\
+        \bottomrule
+      \end{tabular*}\par}
+      \medskip\UCAScaption{数据仅供演示，照片中建筑的实际高度未知。}
+    \column{.37\textwidth}
+      \UCASheading{测量条件}
+      \medskip
+      标杆必须竖直，两段影子都应落在同一水平地面上。
+      \bigskip\par
+      在同一时刻标出两个影尖，避免太阳高度角的变化影响结果。
+  \end{columns}
+  \note{把测量结果交给负责建模的同学，请他在图上标出三个已知长度。}
+\end{frame}
+
+\begin{frame}{同一时刻，物高与影长成正比}
+  \ShadowModel
+  \begin{ucascanvas}
+    \UCAStext{66}{257}{26}{ink}{假设地面水平，标杆竖直，太阳光线相互平行。以下数值为课堂算例。}
+    \UCAStext{812}{364}{27}{pine}{\bfseries 按相似比求楼高}
+    \UCAStext{812}{462}{37}{ink}{$\displaystyle H=24.0\,\mathrm{m}\times\frac{1.50}{2.00}$}
+    \UCAStext{808}{599}{80}{brick}{\UCASgeo\bfseries 18.0\,{\UCASsize{41}{42}m}}
+  \end{ucascanvas}
+  \note{先比较两个三角形的对应角，再写出 $H/S=h/s$。}
+\end{frame}
+
+\begin{frame}[t]{哪一段影长更需要量准？}
+  \vspace{14\UCASu}
+  \begin{columns}[T,onlytextwidth]
+    \column{.47\textwidth}
+      \UCASheading{标杆影长}
+      {\UCASsize{42}{52}\color{brick}\[\frac{0.10}{2.00}=5.0\%\]}
+      10 厘米的偏差占 2 米杆影的二十分之一。
+    \column{.47\textwidth}
+      \UCASheading{建筑影长}
+      {\UCASsize{42}{52}\color{brick}\[\frac{0.10}{24.0}\approx0.42\%\]}
+      同样的偏差占 24 米楼影的二百四十分之一。
+  \end{columns}
+  \begin{ucascanvas}
+    \UCASline{65}{538}{1215}{dividerline}
+    \UCAStext{66}{611}{29}{pine}{\bfseries\UCASfit{1148}{同样差 10 厘米，杆影的相对误差是楼影的 12 倍。}}
+  \end{ucascanvas}
+\end{frame}
+
+\section{课堂讨论}
+\UCASsection{03}{课堂讨论}
+\begin{frame}[plain]
+  \UCASdiscussion{gallery/science-art.jpg}
+    {如果把杆影多量了}
+    {10 厘米}
+    {算出的楼高会偏高还是偏低？}
+    {保持杆高和楼影长度不变，试着用相似比解释。}
+  \note{先请听众判断偏差方向，再展示下一页的计算结果。}
+\end{frame}
+
+\begin{frame}[t]{杆影偏长，估算的楼高就偏低}
+  \vspace{27\UCASu}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+      \UCASheading{把杆影从 2.00 m 改为 2.10 m}
+      \medskip
+      {\UCASsize{35}{45}\[H' = 24.0\,\mathrm{m}\times\frac{1.50}{2.10}\]}
+      \par{\centering\UCASgeo\bfseries\color{brick}\UCASsize{58}{70}17.1 m\par}
+    \column{.445\textwidth}
+      \UCASheading{为什么会低估？}
+      \medskip
+      杆影长度在分母上。把分母量大，算出的楼高就会从 18.0 m 降到约 17.1 m。
+      \bigskip\par
+      \UCAShighlight{复测时先确认杆影末端，再核对两段影子的记录时间。}
+  \end{columns}
+  \note{若保留未舍入值，楼高的相对低估约为 4.76\%。}
+\end{frame}
+
+% 备用空白版式。取消下列三行的注释即可插入，marked 只留小校标，white 纯白，dark 纯主题色。
+% \begin{frame}[plain,noframenumbering]
+%   \UCASblank[marked]
+% \end{frame}
+\end{document}

@@ -1,5 +1,6 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{ucas}[2026/12/05 v1.0.0 UCAS Beamer theme with a SINTEF-style layout]
+\ProvidesPackage{ucas}[2026/12/28 v2.0.0 UCAS Beamer theme with a SINTEF-style layout]
+% Adapted from Pre-cici's USTC-Beamer (CC BY 4.0). See NOTICE.md.
 % Standalone theme. Load with en or zh; add compact for dense presentations.
 % Typography follows beamerthemesintef.sty; the cover, section overview and
 % Q&A pages use the official UCAS seal and wordmark artwork.
@@ -88,8 +89,8 @@
 
 % --- language strings and Chinese fonts ---
 \newcommand{\tocStr}{Table of Contents}
-\newcommand{\qaStr}{\textsl{Thank you for listening! \\ Your feedback will be highly appreciated!}}
-\newcommand{\ucasmotto}{Broad learning and steadfast purpose, investigating things to gain knowledge}
+\newcommand{\qaStr}{\textsl{Thank you for your attention.}}
+\newcommand{\ucasmotto}{Broad learning, firm purpose, the pursuit of knowledge and virtue}
 
 \AtEndOfPackage{%
   \ifucaszh
@@ -165,8 +166,8 @@
       }%
     }%
     \renewcommand{\tocStr}{目录}%
-    \renewcommand{\qaStr}{\textbf{感谢您的聆听和反馈}}%
-    \renewcommand{\ucasmotto}{博学笃志，格物致知}%
+    \renewcommand{\qaStr}{\textbf{感谢聆听，敬请指正}}%
+    \renewcommand{\ucasmotto}{博学笃志，格物明德}%
   \fi
   \ifucascompact
     \ifucaszh\else
