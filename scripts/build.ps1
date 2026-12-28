@@ -224,7 +224,7 @@ function Invoke-Decks {
 function Invoke-BlankTests {
     $folder = 'build/blank'
     New-Item -ItemType Directory -Force -Path $folder | Out-Null
-    foreach ($type in 'campus', 'research', 'course') {
+    foreach ($type in (Get-ChildItem templates/*/style.json | ForEach-Object { $_.Directory.Name })) {
         $name = "blank-$type"
         $tex = "$folder/$name.tex"
         Set-Content -LiteralPath $tex -Encoding utf8 -Value "\def\TestLayout{$type}\input{tests/blank.tex}"

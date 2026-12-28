@@ -14,16 +14,30 @@
 
 ## 文件关系 / File map
 
-每种风格独占 `templates/<id>/`，放置 `style.json` 和 `<id>-{zh,en}.{tex,pptx,pdf}`。默认版直接加载 `ucas.sty`，其他三版通过 `ucasdeck.sty` 加载它。共享图表、照片与校标分别在 `src/figures/`、`src/gallery/`、`src/UCAS/`。PPT 与 TeX 独立编辑。
+每种风格放在 `templates/<id>/`，包含 `style.json` 和 `<id>-{zh,en}.{tex,pptx,pdf}`。PPT 与 TeX 独立编辑。
 
-| 路径 | 维护内容 |
+| 路径 | 用途 |
 | --- | --- |
-| `src/themes/` | 主题实现。保留根目录的两个同名 .sty 入口，编译时须同时保留 src。 |
-| `src/originals/` | 建筑原图和素描。模板使用处理后的素材，原图不进入 Overleaf 包。 |
-| `docs/classic/` | [中文指南](classic/guide-zh.md)、[English guide](classic/guide-en.md)、示例与配图。 |
-| `docs/covers/`、`docs/overview/` | 在线封面与历史三套模板的 PowerPoint 总览。 |
-| `assets/` | 供 README 和网站直接下载的 Overleaf 包。 |
-| `build/`、`dist/` | 本地编译缓存与发布文件，不提交。 |
+| `ucas.sty` | 四种风格共用的唯一宏包，按选项加载。 |
+| `src/images/` | 校标、背景、照片和原图。Overleaf 只打包实际使用的图片。 |
+| `src/figures/` | 图表源码和计算数据。 |
+| `docs/images/` | 网站、README 和指南使用的预览图。 |
+| `docs/classic/` | [中文指南](classic/guide-zh.md)、[English guide](classic/guide-en.md) 和完整示例。 |
+| `assets/` | 网站与 README 共用的 Overleaf 下载包。 |
+| `build/`、`dist/` | 本地编译缓存和发行包，不提交。 |
+
+## 从 v2 升级 / Migrating from v2
+
+默认版的 `\usepackage[zh]{ucas}` 保持有效。其他三种风格沿用原选项，把包名从 `ucasdeck` 改为 `ucas`。曾省略风格时请显式指定 `research`。使用 XeLaTeX 从项目根目录编译。
+
+Keep the classic import unchanged. Replace `ucasdeck` with `ucas` in imports and option forwarding. Specify `research` if you previously relied on the implicit research layout. Update custom image paths from `src/UCAS/`, `src/gallery/` or `src/originals/` to `src/images/`.
+
+```tex
+% Pick one
+\usepackage[research,zh]{ucas}
+% \usepackage[campus,en]{ucas}
+% \usepackage[course,zh]{ucas}
+```
 
 ## 新增风格 / Adding a style
 

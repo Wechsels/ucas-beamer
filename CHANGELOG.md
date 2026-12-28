@@ -2,6 +2,12 @@
 
 All notable changes to UCAS Beamer are documented here.
 
+## v3.0.0
+
+- Unified all themes in ucas.sty. Existing ucasdeck imports must switch to ucas with a style option.
+- Merged image directories into src/images for presentations and docs/images for previews.
+- Updated all examples, guides, notes and archives. See [migration instructions](docs/build.md).
+
 ## v2.1.2
 
 - Grouped theme implementations and original artwork under src, with stable package names.

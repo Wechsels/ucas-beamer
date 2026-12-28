@@ -22,7 +22,7 @@
   \begin{itemize}
     \item Copy a frame from this guide into a Beamer document that loads \texttt{ucas.sty}.
     \item Use the \hrefcol{https://ctan.org/pkg/beamer}{Beamer manual} for overlays and speaker notes.
-    \item The campus, research and coursework examples use the additional \texttt{ucasdeck} package.
+    \item The campus, research and coursework examples use the same package with a style option.
   \end{itemize}
 \end{frame}
 
@@ -204,12 +204,12 @@ content...
 \usepackage{graphicx}
 % ...
 \includegraphics[width=\textwidth]
-{src/gallery/brick.jpg}
+{src/images/brick.jpg}
         \end{lstlisting}
       \end{block}
     \end{column}
     \begin{column}{0.3\textwidth}
-      \includegraphics[width=\textwidth]{src/gallery/brick.jpg}
+      \includegraphics[width=\textwidth]{src/images/brick.jpg}
     \end{column}
   \end{columns}
 \end{frame}
@@ -305,7 +305,7 @@ content...
 \themecolor{blue}
 \divider{ucasdeep}{ucaslight}{Divider Page Example}
 \themecolor{white}
-\divider[src/gallery/brick.jpg][ucasblue]{ucaslightblue}{ucasgrey}{Divider Page Example with figure and theme swap}
+\divider[src/images/brick.jpg][ucasblue]{ucaslightblue}{ucasgrey}{Divider Page Example with figure and theme swap}
 
 \begin{frame}[fragile]{Statement slides}
   \begin{itemize}
@@ -335,7 +335,7 @@ content...
 
 \begin{statement}[titlex=0.6\paperwidth, titley=0.5\paperheight,
   bodyy=1ex, bodyw=0.25\paperwidth,
-  image=src/gallery/brick.jpg, fullscreen]{A bold claim}
+  image=src/images/brick.jpg, fullscreen]{A bold claim}
   Supporting text here.
 \end{statement}
 
@@ -351,18 +351,18 @@ content...
     \begin{column}{0.48\textwidth}
       The next two pages use these commands before \verb|\maketitle|:
       \begin{lstlisting}[language=TeX,numbers=none,basicstyle=\ttfamily\tiny]
-\titleimage{src/gallery/brick.jpg}
-\titleimage*{src/UCAS/background.png}
+\titleimage{src/images/brick.jpg}
+\titleimage*{src/images/background.png}
       \end{lstlisting}
       Choose one, or omit both for the default UCAS cover.
     \end{column}
     \begin{column}{0.46\textwidth}
-      \includegraphics[width=\columnwidth]{src/gallery/brick.jpg}
+      \includegraphics[width=\columnwidth]{src/images/brick.jpg}
     \end{column}
   \end{columns}
 \end{frame}
-{\title{Side image}\subtitle{}\titleimage{src/gallery/brick.jpg}\maketitle}
-{\title{Full-page image}\subtitle{}\titleimage*{src/UCAS/background.png}\maketitle}
+{\title{Side image}\subtitle{}\titleimage{src/images/brick.jpg}\maketitle}
+{\title{Full-page image}\subtitle{}\titleimage*{src/images/background.png}\maketitle}
 
 \begin{frame}[fragile]{Language and typography options}
   \begin{lstlisting}[language=TeX,numbers=none]

@@ -84,7 +84,7 @@ def inspect_pptx(code, kind, lang):
         for p in range(1, PAGES[kind] + 1):
             slide = ET.fromstring(z.read(f"ppt/slides/slide{p}.xml"))
             notes = ET.fromstring(z.read(f"ppt/notesSlides/notesSlide{p}.xml"))
-            require(not re.search(r"/main/(gallery|figures|sources)(/|\s|$)", "".join(notes.itertext())),
+            require(not re.search(r"/main/(gallery|figures|sources|src/(gallery|originals|UCAS))(/|\s|$)", "".join(notes.itertext())),
                     f"{code} stale source link in notes {p}")
             require(len(notes.findall(".//{*}t")) >= 2, f"{code} missing notes {p}")
             require(slide.findall(".//{*}t"), f"{code} no editable text on {p}")

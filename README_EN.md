@@ -11,11 +11,13 @@ Presentation templates for UCAS · Unofficial bilingual PowerPoint and LaTeX Bea
 | [Campus outreach](templates/campus/) | [PPTX](https://raw.githubusercontent.com/Wechsels/ucas-beamer/main/templates/campus/campus-zh.pptx) · [TeX](templates/campus/campus-zh.tex) · [PDF](templates/campus/campus-zh.pdf) | [PPTX](https://raw.githubusercontent.com/Wechsels/ucas-beamer/main/templates/campus/campus-en.pptx) · [TeX](templates/campus/campus-en.tex) · [PDF](templates/campus/campus-en.pdf) |
 | [Group coursework](templates/course/) | [PPTX](https://raw.githubusercontent.com/Wechsels/ucas-beamer/main/templates/course/course-zh.pptx) · [TeX](templates/course/course-zh.tex) · [PDF](templates/course/course-zh.pdf) | [PPTX](https://raw.githubusercontent.com/Wechsels/ucas-beamer/main/templates/course/course-en.pptx) · [TeX](templates/course/course-en.tex) · [PDF](templates/course/course-en.pdf) |
 
-<a href="templates/default/"><img width="49%" alt="Default" src="docs/covers/default-en.jpg"></a> <a href="templates/research/"><img width="49%" alt="Research" src="docs/covers/research-en.jpg"></a>
+<a href="templates/default/"><img width="49%" alt="Default" src="docs/images/default-en.jpg"></a> <a href="templates/research/"><img width="49%" alt="Research" src="docs/images/research-en.jpg"></a>
 
-<a href="templates/campus/"><img width="49%" alt="Campus outreach" src="docs/covers/campus-en.jpg"></a> <a href="templates/course/"><img width="49%" alt="Group coursework" src="docs/covers/course-en.jpg"></a>
+<a href="templates/campus/"><img width="49%" alt="Campus outreach" src="docs/images/campus-en.jpg"></a> <a href="templates/course/"><img width="49%" alt="Group coursework" src="docs/images/course-en.jpg"></a>
 
 ## Getting started
+
+All v3 styles use `ucas.sty`. See the [migration guide](docs/build.md) for older projects.
 
 - **PowerPoint** Save a copy. Under Home → New Slide, choose a seal-only, white or solid theme-colour layout.
 - **LaTeX** Upload the ZIP to Overleaf and use XeLaTeX. Set the path in `main.tex` to e.g. `templates/research/research-en.tex`. Uncomment the last frame for a blank slide.

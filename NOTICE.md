@@ -28,11 +28,11 @@ From v2.0.0, Wechsels licenses the original contributions under the author's con
 
 | 素材 / Asset | 来源和使用范围 / Source and terms |
 | --- | --- |
-| `src/UCAS/*logo*.png` | 校名、院徽及组合标识的权利归中国科学院、中国科学院大学等相应权利人。请遵守[学校标识使用声明](https://onestop.ucas.ac.cn/Home/Info/6b9e95dc-5785-4eee-b25f-1f884698cfc3)。The project grants no rights in CAS or UCAS marks. |
-| `src/originals/`、`src/UCAS/*background.png`、`src/gallery/science-art.jpg` | 项目原有的科学与艺术大楼照片、素描和封面合成图。原照片及其衍生素材的权利另计。Existing building photograph, drawing and cover compositions. No additional rights in the underlying artwork are granted here. |
-| `src/gallery/img.jpg`、`src/gallery/brick.jpg` | 仓库原有建筑照片及缩小副本，摄影者未在原项目中注明。Existing photograph and resized copy. Original photographer unspecified. No new licence is asserted. |
-| `src/gallery/yanqihu.jpg` | [University of Chinese Academy of Sciences](https://commons.wikimedia.org/wiki/File:University_of_Chinese_Academy_of_Sciences.jpg), Sun Jiao (Interaccoonale), 2019, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 缩放并裁切。Resized and cropped. |
-| `src/gallery/clock.jpg` | [UCAS Yanqihu Campus (20160209163544)](https://commons.wikimedia.org/wiki/File:UCAS_Yanqihu_Campus_(20160209163544).jpg), N509FZ, 2016, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). 缩放并作拱形裁切。The photograph and its cropped versions remain under CC BY-SA 4.0. |
+| `src/images/*logo*.png` | 校名、院徽及组合标识的权利归中国科学院、中国科学院大学等相应权利人。请遵守[学校标识使用声明](https://onestop.ucas.ac.cn/Home/Info/6b9e95dc-5785-4eee-b25f-1f884698cfc3)。The project grants no rights in CAS or UCAS marks. |
+| `src/images/science-art-building*.png`、`src/images/*background.png`、`src/images/science-art.jpg` | 项目原有的科学与艺术大楼照片、素描和封面合成图。原照片及其衍生素材的权利另计。Existing building photograph, drawing and cover compositions. No additional rights in the underlying artwork are granted here. |
+| `src/images/img.jpg`、`src/images/brick.jpg` | 仓库原有建筑照片及缩小副本，摄影者未在原项目中注明。Existing photograph and resized copy. Original photographer unspecified. No new licence is asserted. |
+| `src/images/yanqihu.jpg` | [University of Chinese Academy of Sciences](https://commons.wikimedia.org/wiki/File:University_of_Chinese_Academy_of_Sciences.jpg), Sun Jiao (Interaccoonale), 2019, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 缩放并裁切。Resized and cropped. |
+| `src/images/clock.jpg` | [UCAS Yanqihu Campus (20160209163544)](https://commons.wikimedia.org/wiki/File:UCAS_Yanqihu_Campus_(20160209163544).jpg), N509FZ, 2016, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). 缩放并作拱形裁切。The photograph and its cropped versions remain under CC BY-SA 4.0. |
 
 同样的署名和例外适用于 PPTX、PDF、预览图和压缩包中的对应素材。These credits and exclusions follow the assets into PowerPoint, PDF, preview images and archives.
 

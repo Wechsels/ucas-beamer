@@ -18,7 +18,7 @@ $entries = foreach ($style in Get-ChildItem "$root/templates/*/style.json") {
 }
 $items += $entries
 $main = "% XeLaTeX / See README.txt for all paths" + [Environment]::NewLine + "\input{templates/default/default-zh.tex}"
-$guide = "UCAS Beamer 2.1 · Wechsels · See NOTICE.md and LICENSE.md
+$guide = "UCAS Beamer 3.0 · Wechsels · See NOTICE.md and LICENSE.md
 使用 XeLaTeX 编译 main.tex。替换 input 中的路径来切换模板。
 Compile main.tex with XeLaTeX. Replace the input path to switch templates.
 Classic guides / 经典指南  docs/classic/pre-zh.tex  docs/classic/pre.tex
